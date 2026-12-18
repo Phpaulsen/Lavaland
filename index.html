@@ -907,8 +907,8 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     { n: "ein Kristall", e: "💎", p: [[0.3, 0.1], [0.7, 0.1], [0.92, 0.38], [0.5, 0.94], [0.08, 0.38]] },
     { n: "eine Tanne", e: "🌲", p: [[0.5, 0.04], [0.78, 0.38], [0.64, 0.38], [0.9, 0.74], [0.56, 0.74], [0.56, 0.95], [0.44, 0.95], [0.44, 0.74], [0.1, 0.74], [0.36, 0.38], [0.22, 0.38]] }
   ];
-  function mkSternWith(rand, FS, lv) {
-    const N = [5, 6, 7, 8, 9, 10, 10, 11, 10, 10][lv], big = FS.u.m >= 2, two = big && lv >= 8, step = two ? 2 : 1;
+  function mkSternWith(rand, FS2, lv) {
+    const N = [5, 6, 7, 8, 9, 10, 10, 11, 10, 10][lv], big = FS2.u.m >= 2, two = big && lv >= 8, step = two ? 2 : 1;
     let n = big ? N : Math.min(N, 10), a = 1;
     if (two) a = 2;
     else if (big && lv >= 6) a = riWith(rand, 2, 20 - n + 1);
@@ -1017,7 +1017,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
   }
 
   // src/core/puzzles/waage.js
-  function mkWaageWith(rand, SCH, lv) {
+  function mkWaageWith(rand, SCH2, lv) {
     const st = (
       /** @type {WaageState} */
       { L: [], R: [], pal: null, items: null, box: 0, opts: null, over: false, ang: 0 }
@@ -1035,7 +1035,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return s;
       })
     );
-    if (SCH.on) lv = Math.min(lv, [0, 2, 3, 9][SCH.zr]);
+    if (SCH2.on) lv = Math.min(lv, [0, 2, 3, 9][SCH2.zr]);
     if (lv === 0) {
       st.pal = [1, 2];
       st.L = [riWith(rand, 3, 5)];
@@ -2340,6 +2340,43 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     if (m > 0 && m < 4) ext(cx, cy);
   }
 
+  // src/state/learn.js
+  var qcur = null;
+  var pending = null;
+  var battShown = -1;
+  var battLow = false;
+  var warnS = 0;
+  var FS = null;
+  var SCH = { on: false, zr: 3, l: "", at: 0 };
+  var retry = [];
+  var lastF = "";
+  var lastDom = "";
+  var kindHist = [];
+  function setQcur(v) {
+    qcur = v;
+  }
+  function setPending(v) {
+    pending = v;
+  }
+  function setBattShown(v) {
+    battShown = v;
+  }
+  function setBattLow(v) {
+    battLow = v;
+  }
+  function setWarnS(v) {
+    warnS = v;
+  }
+  function setFS(v) {
+    FS = v;
+  }
+  function setLastF(v) {
+    lastF = v;
+  }
+  function setLastDom(v) {
+    lastDom = v;
+  }
+
   // src/state/facade.js
   var ST = {
     get BIO() {
@@ -2563,6 +2600,54 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     },
     set pzGot(v) {
       setPzGot(v);
+    },
+    get qcur() {
+      return qcur;
+    },
+    set qcur(v) {
+      setQcur(v);
+    },
+    get pending() {
+      return pending;
+    },
+    set pending(v) {
+      setPending(v);
+    },
+    get battShown() {
+      return battShown;
+    },
+    set battShown(v) {
+      setBattShown(v);
+    },
+    get battLow() {
+      return battLow;
+    },
+    set battLow(v) {
+      setBattLow(v);
+    },
+    get warnS() {
+      return warnS;
+    },
+    set warnS(v) {
+      setWarnS(v);
+    },
+    get FS() {
+      return FS;
+    },
+    set FS(v) {
+      setFS(v);
+    },
+    get lastF() {
+      return lastF;
+    },
+    set lastF(v) {
+      setLastF(v);
+    },
+    get lastDom() {
+      return lastDom;
+    },
+    set lastDom(v) {
+      setLastDom(v);
     }
   };
 
@@ -4247,44 +4332,44 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
   var NEWDAY = 12;
   var FASTMS = 3e3;
   var DAYMISS = 3;
-  function schoolOkWith(SCH, k, s) {
-    if (!SCH.on) return true;
-    if (fDom(k) === "m") return s <= SCH.zr;
+  function schoolOkWith(SCH2, k, s) {
+    if (!SCH2.on) return true;
+    if (fDom(k) === "m") return s <= SCH2.zr;
     if (k.indexOf("syl:") === 0 || k.indexOf("rhy:") === 0) return true;
     const v = k.slice(k.indexOf(":") + 1).toUpperCase();
     if (k.indexOf("word:") === 0 || k.indexOf("lies:") === 0) return v.split("").every(function(c) {
-      return SCH.l.indexOf(c) >= 0;
+      return SCH2.l.indexOf(c) >= 0;
     });
-    return SCH.l.indexOf(v.charAt(0)) >= 0;
+    return SCH2.l.indexOf(v.charAt(0)) >= 0;
   }
-  function fUnlockWith(FS, d) {
-    const S = STAGES[d], top = FS.u[d];
+  function fUnlockWith(FS2, d) {
+    const S = STAGES[d], top = FS2.u[d];
     if (top >= S.length - 1) return;
     const st = S[top];
     let n = 0;
     st.forEach(function(k) {
-      const r = FS.f[k];
+      const r = FS2.f[k];
       if (r && r[0] >= 2) n++;
     });
-    if (n >= st.length * 0.6 || FS.ft[d] >= 4) {
-      FS.u[d] = top + 1;
-      FS.ft[d] = 0;
+    if (n >= st.length * 0.6 || FS2.ft[d] >= 4) {
+      FS2.u[d] = top + 1;
+      FS2.ft[d] = 0;
     }
   }
-  function mixPreferWith(rand, kindHist, a) {
-    if (kindHist.length < 2 || kindHist[0] !== kindHist[1]) {
+  function mixPreferWith(rand, kindHist2, a) {
+    if (kindHist2.length < 2 || kindHist2[0] !== kindHist2[1]) {
       const o2 = a.filter(function(k) {
-        return fKind(k) !== kindHist[0];
+        return fKind(k) !== kindHist2[0];
       });
       return o2.length && rand() < 0.5 ? o2 : a;
     }
     const o = a.filter(function(k) {
-      return fKind(k) !== kindHist[0];
+      return fKind(k) !== kindHist2[0];
     });
     return o.length ? o : a;
   }
-  function fParkedWith(FS, k, today) {
-    return !!FS.dm && FS.dm.d === today && FS.dm.c[k] >= DAYMISS;
+  function fParkedWith(FS2, k, today) {
+    return !!FS2.dm && FS2.dm.d === today && FS2.dm.c[k] >= DAYMISS;
   }
 
   // src/core/learn/tasks.js
@@ -4492,10 +4577,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     }
     return q;
   }
-  function mkSeqWith(rand, FS) {
-    const big = FS.u.m >= 2, st = big ? riWith(rand, 1, 2) : 1, max = big ? 20 : 10, a = riWith(rand, 1, max - 2 * st), gap = riWith(rand, 1, 2), seq = [a, a + st, a + 2 * st];
+  function mkSeqWith(rand, FS2) {
+    const big = FS2.u.m >= 2, st = big ? riWith(rand, 1, 2) : 1, max = big ? 20 : 10, a = riWith(rand, 1, max - 2 * st), gap = riWith(rand, 1, 2), seq = [a, a + st, a + 2 * st];
     return {
-      L: FS.u.m,
+      L: FS2.u.m,
       type: "seq",
       pad: true,
       inp: "",
@@ -13703,7 +13788,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     }
     const load = (
       /** @param {any} retry */
-      function(retry) {
+      function(retry2) {
         const away = APP.RLM[rl] ? APP.idbDo(
           "readonly",
           /** @param {any} st */
@@ -13766,7 +13851,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         ).catch(
           /** @param {any} e */
           function(e) {
-            if (!retry) return new Promise(function(res) {
+            if (!retry2) return new Promise(function(res) {
               setTimeout(res, 800);
             }).then(function() {
               return load(true);
@@ -17465,7 +17550,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     };
     const SV = {
       get FS() {
-        return FS;
+        return ST.FS;
       },
       get SEED() {
         return SEED;
@@ -20411,10 +20496,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return $;
       },
       get pending() {
-        return pending;
+        return ST.pending;
       },
       set pending(v) {
-        pending = v;
+        ST.pending = v;
       },
       get MAXE() {
         return MAXE;
@@ -20423,10 +20508,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return SEG;
       },
       get battShown() {
-        return battShown;
+        return ST.battShown;
       },
       set battShown(v) {
-        battShown = v;
+        ST.battShown = v;
       },
       get ARW() {
         return ARW;
@@ -20511,7 +20596,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
       return syMusterWith(PZ, st);
     }
     function mkStern(lv) {
-      return mkSternWith(Math.random, FS, lv);
+      return mkSternWith(Math.random, ST.FS, lv);
     }
     function drStern(st) {
       return drSternWith(PZ, st);
@@ -20720,7 +20805,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return FINDS;
       },
       get qcur() {
-        return qcur;
+        return ST.qcur;
       },
       get mapPg() {
         return mapPg;
@@ -20789,7 +20874,6 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     };
     uiBind();
     const SEG = 75, MAXE = 5 * SEG;
-    let qcur = null, pending = null, battShown = -1, battLow = false, warnS = 0;
     function renderBatt() {
       return renderBattWith(QZ);
     }
@@ -20817,7 +20901,6 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     function dayNo(t) {
       return dayNoWith(LK, t);
     }
-    let FS = null;
     const LK = {
       get HANDT() {
         return HANDT;
@@ -20826,25 +20909,25 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return PAINT;
       },
       get battLow() {
-        return battLow;
+        return ST.battLow;
       },
       set battLow(v) {
-        battLow = v;
+        ST.battLow = v;
       },
       get $() {
         return $;
       },
       get warnS() {
-        return warnS;
+        return ST.warnS;
       },
       set warnS(v) {
-        warnS = v;
+        ST.warnS = v;
       },
       get FS() {
-        return FS;
+        return ST.FS;
       },
       set FS(v) {
-        FS = v;
+        ST.FS = v;
       },
       get K_FACTS() {
         return K_FACTS;
@@ -20859,19 +20942,19 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return retry;
       },
       get lastF() {
-        return lastF;
+        return ST.lastF;
       },
       set lastF(v) {
-        lastF = v;
+        ST.lastF = v;
       },
       get MBOX() {
         return MBOX;
       },
       get lastDom() {
-        return lastDom;
+        return ST.lastDom;
       },
       set lastDom(v) {
-        lastDom = v;
+        ST.lastDom = v;
       },
       get SCH() {
         return SCH;
@@ -20905,11 +20988,11 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     }
     loadFacts();
     (function() {
-      if (FS.mg) return;
-      FS.mg = {};
+      if (ST.FS.mg) return;
+      ST.FS.mg = {};
       let n = 0;
-      for (const k in FS.f) if (FS.f[k][0] >= MBOX) {
-        FS.mg[k] = 1;
+      for (const k in ST.FS.f) if (ST.FS.f[k][0] >= MBOX) {
+        ST.FS.mg[k] = 1;
         n++;
       }
       if (n) {
@@ -20920,7 +21003,6 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
       saveFacts();
     })();
     const ZRN = ["bis 5", "bis 10", "bis 20 ohne Zehnerübergang", "bis 20 mit Zehnerübergang"], ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-    let SCH = { on: false, zr: 3, l: "", at: 0 };
     try {
       const o = JSON.parse(localStorage.getItem(K_SCHOOL) || "null");
       if (o && typeof o === "object") {
@@ -20938,11 +21020,8 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
       return schoolOkWith(SCH, k, s);
     }
     function fUnlock(d) {
-      return fUnlockWith(FS, d);
+      return fUnlockWith(ST.FS, d);
     }
-    const retry = [];
-    let lastF = "", lastDom = "";
-    let kindHist = [];
     function mixPrefer(a) {
       return mixPreferWith(Math.random, kindHist, a);
     }
@@ -20953,7 +21032,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
       return pickFact0With(LK);
     }
     function fParked(k, today) {
-      return fParkedWith(FS, k, today);
+      return fParkedWith(ST.FS, k, today);
     }
     function factDone(q, how, fast) {
       return factDoneWith(LK, q, how, fast);
@@ -20966,7 +21045,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
       return mkQWith(Math.random, IC, QI, k);
     }
     function mkSeq() {
-      return mkSeqWith(Math.random, FS);
+      return mkSeqWith(Math.random, ST.FS);
     }
     function genQ() {
       return genQWith(LK);
@@ -20977,19 +21056,19 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return SEG;
       },
       get battShown() {
-        return battShown;
+        return ST.battShown;
       },
       set battShown(v) {
-        battShown = v;
+        ST.battShown = v;
       },
       get $() {
         return $;
       },
       get pending() {
-        return pending;
+        return ST.pending;
       },
       set pending(v) {
-        pending = v;
+        ST.pending = v;
       },
       get LOG() {
         return LOG;
@@ -21007,10 +21086,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return HANDT;
       },
       get qcur() {
-        return qcur;
+        return ST.qcur;
       },
       set qcur(v) {
-        qcur = v;
+        ST.qcur = v;
       },
       get PADK() {
         return PADK;
@@ -21025,7 +21104,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return MAXE;
       },
       get FS() {
-        return FS;
+        return ST.FS;
       },
       get MBOX() {
         return MBOX;
@@ -21080,7 +21159,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     }
     const KB = {
       get qcur() {
-        return qcur;
+        return ST.qcur;
       },
       get $() {
         return $;
@@ -21533,7 +21612,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return SHEETN;
       },
       get FS() {
-        return FS;
+        return ST.FS;
       },
       get parStum() {
         return parStum;
@@ -21931,10 +22010,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return ctx;
       },
       get battShown() {
-        return battShown;
+        return ST.battShown;
       },
       set battShown(v) {
-        battShown = v;
+        ST.battShown = v;
       },
       QDEF,
       actIcon,

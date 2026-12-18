@@ -22,6 +22,7 @@ import { BOXD, NEWDAY, FASTMS, schoolOkWith, fUnlockWith, mixPreferWith, fParked
 import { mkQWith, mkSeqWith } from '../core/learn/tasks.js';
 import { g0, grid, stamp, LIFE, zS1, z4, zS2, zS3, grow0, rA, rB, rD, rH, rC, mtop, bio, bio2, bmx, bix, noCave, liqM, liqY } from '../state/world.js';
 import { ST } from '../state/facade.js';
+import { SCH, retry, kindHist } from '../state/learn.js';
 import { hero, P, parked, cam, pan, keys } from '../state/game.js';
 import { ERRK, SAVEKEY, K_HERO, K_FINDS, K_SKILL, K_FACTS, K_SCHOOL, K_LIMIT, K_DAY, K_REALM, K_FOG, K_MARKS, K_MUTE, K_LEFTY, K_NEWS, K_BAK_AT, K_VOICE, K_VMISS, K_OPT, realmKey } from '../persistence/keys.js';
 import { idbOpen, idbDoWith } from '../persistence/db.js';
@@ -104,7 +105,7 @@ const TP={
 };
 /* Port für persistence/save.js: was das Speichern vom übrigen Spiel braucht (Rückmeldung, Welt, Lernkern). */
 const SV={
-  get FS(){ return FS; },
+  get FS(){ return ST.FS; },
   get SEED(){ return SEED; },
   get genF(){ return genF; },
   get realm(){ return realm; },
@@ -1579,12 +1580,12 @@ const PZ={
   get PZI(){ return PZI; },
   get LOG(){ return LOG; },
   get $(){ return $; },
-  get pending(){ return pending; },
-  set pending(v){ pending=v; },
+  get pending(){ return ST.pending; },
+  set pending(v){ ST.pending=v; },
   get MAXE(){ return MAXE; },
   get SEG(){ return SEG; },
-  get battShown(){ return battShown; },
-  set battShown(v){ battShown=v; },
+  get battShown(){ return ST.battShown; },
+  set battShown(v){ ST.battShown=v; },
   get ARW(){ return ARW; },
   get RSVG(){ return RSVG; },
   banner,
@@ -1632,7 +1633,7 @@ function hiMuster(st){ return hiMusterWith(PZ,st); }
 function syMuster(st){ return syMusterWith(PZ,st); }
 
 /* ---------- Sternbild: Sterne mit Zahlen der Reihe nach verbinden, bis ein Bild entsteht. Zählt bis 10 oder bis 20, je nach Schulstand, später in Zweierschritten. ---------- */
-function mkStern(lv){ return mkSternWith(Math.random,FS,lv); }
+function mkStern(lv){ return mkSternWith(Math.random,ST.FS,lv); }
 function drStern(st){ return drSternWith(PZ,st); }
 function acStern(st,a,b){ return acSternWith(PZ,st,a,b); }
 function hiStern(st){ return hiSternWith(PZ,st); }
@@ -1733,7 +1734,7 @@ const UB={
   set ghostEl(v){ ghostEl=v; },
   get actEl(){ return actEl; },
   get FINDS(){ return FINDS; },
-  get qcur(){ return qcur; },
+  get qcur(){ return ST.qcur; },
   get mapPg(){ return mapPg; },
   set mapPg(v){ mapPg=v; },
   get quest(){ return quest; },
@@ -1779,7 +1780,6 @@ uiBind();
 
 /* ---------- Lernen: Der Akku wird mit richtig gelösten Aufgaben geladen und läuft leer, solange ein Fahrzeug oder Werkzeug benutzt wird. ---------- */
 const SEG=75, MAXE=5*SEG;
-let qcur=null, pending=null, battShown=-1, battLow=false, warnS=0;
 function renderBatt(){ return renderBattWith(QZ); }
 function need(fn){ return needWith(QZ,fn); }
 function openQuiz(then){ return openQuizWith(QZ,then); }
@@ -1792,27 +1792,26 @@ function numOpts(ans,n,max){ return numOptsWith(LK,ans,n,max); }
    Fach 1 kommt in derselben Runde wieder, Fach 2 morgen, dann nach 2, 4 und 8 Tagen. Fach 5 heißt: sitzt.
    Neue Fakten kommen in Schulbuch-Reihenfolge: bis 5, bis 10, bis 20 ohne und dann mit Zehnerübergang. ---------- */
 function dayNo(t){ return dayNoWith(LK,t); }
-let FS=null;
 /* Lernkern-Rest (systems/learn.js) */
 const LK={
   get HANDT(){ return HANDT; },
   get PAINT(){ return PAINT; },
-  get battLow(){ return battLow; },
-  set battLow(v){ battLow=v; },
+  get battLow(){ return ST.battLow; },
+  set battLow(v){ ST.battLow=v; },
   get $(){ return $; },
-  get warnS(){ return warnS; },
-  set warnS(v){ warnS=v; },
-  get FS(){ return FS; },
-  set FS(v){ FS=v; },
+  get warnS(){ return ST.warnS; },
+  set warnS(v){ ST.warnS=v; },
+  get FS(){ return ST.FS; },
+  set FS(v){ ST.FS=v; },
   get K_FACTS(){ return K_FACTS; },
   get K_SKILL(){ return K_SKILL; },
   get kindHist(){ return kindHist; },
   get retry(){ return retry; },
-  get lastF(){ return lastF; },
-  set lastF(v){ lastF=v; },
+  get lastF(){ return ST.lastF; },
+  set lastF(v){ ST.lastF=v; },
   get MBOX(){ return MBOX; },
-  get lastDom(){ return lastDom; },
-  set lastDom(v){ lastDom=v; },
+  get lastDom(){ return ST.lastDom; },
+  set lastDom(v){ ST.lastDom=v; },
   get SCH(){ return SCH; },
   get K_SCHOOL(){ return K_SCHOOL; },
   dayAdd,
@@ -1835,51 +1834,47 @@ function loadFacts(){ return loadFactsWith(LK); }
 function saveFacts(){ return saveFactsWith(SV); }
 loadFacts();
 /* Wer schon Fakten in Fach 4 oder 5 hat, bekommt die Meistersteine dafür beim ersten Start nachträglich. */
-(function(){ if(FS.mg) return; FS.mg={}; let n=0; for(const k in FS.f) if(FS.f[k][0]>=MBOX){ FS.mg[k]=1; n++; } if(n){ hero.mat.ms=(hero.mat.ms|0)+n; hero.mk.ms=1; saveHero(); } saveFacts(); })();
+(function(){ if(ST.FS.mg) return; ST.FS.mg={}; let n=0; for(const k in ST.FS.f) if(ST.FS.f[k][0]>=MBOX){ ST.FS.mg[k]=1; n++; } if(n){ hero.mat.ms=(hero.mat.ms|0)+n; hero.mk.ms=1; saveHero(); } saveFacts(); })();
 /* Schulstand: Eltern stellen ein, welcher Zahlenraum und welche Buchstaben in der Schule schon dran waren. Neue Fakten kommen dann nur daraus.
    Schon Geübtes wird weiter wiederholt. Ohne Eintrag gilt alles wie bisher. */
 const ZRN=['bis 5','bis 10','bis 20 ohne Zehnerübergang','bis 20 mit Zehnerübergang'], ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-let SCH={on:false,zr:3,l:'',at:0};
 try{ const o=JSON.parse(localStorage.getItem(K_SCHOOL)||'null'); if(o&&typeof o==='object'){ SCH.on=!!o.on; SCH.zr=clamp(o.zr|0,0,3); SCH.l=String(o.l||'').replace(/[^A-Z]/g,''); SCH.at=+o.at||0; } }catch(_){}
 function saveSchool(){ return saveSchoolWith(LK); }
 function schoolOk(k,s){ return schoolOkWith(SCH,k,s); }
-function fUnlock(d){ return fUnlockWith(FS,d); }
-const retry=[];
-let lastF='', lastDom='';
+function fUnlock(d){ return fUnlockWith(ST.FS,d); }
 /* Abwechslung: Aufgabenart (Plus, Minus, Zahlenhaus, Silben …). Gemischtes Üben hält wach und trainiert, die passende Strategie zu erkennen (Interleaving). Kommt dieselbe Art zweimal hintereinander, wird beim dritten Mal eine andere bevorzugt, wenn es eine gibt. */
-let kindHist=[];
 function mixPrefer(a){ return mixPreferWith(Math.random,kindHist,a); }
 function pickFact(){ return pickFactWith(LK); }
 function pickFact0(){ return pickFact0With(LK); }
-function fParked(k,today){ return fParkedWith(FS,k,today); }
+function fParked(k,today){ return fParkedWith(ST.FS,k,today); }
 function factDone(q,how,fast){ return factDoneWith(LK,q,how,fast); }
 /* Meisterschaft: Sitzt ein Fakt in Fach 4 (also an verschiedenen Tagen richtig), gibt es einmal einen Meisterstein. Fach 5 leuchtet auf der Rechentafel golden. */
 const MBOX=4;
 function masterGive(k){ return masterGiveWith(LK,k); }
 function mkQ(k){ return mkQWith(Math.random,IC,QI,k); }
-function mkSeq(){ return mkSeqWith(Math.random,FS); }
+function mkSeq(){ return mkSeqWith(Math.random,ST.FS); }
 function genQ(){ return genQWith(LK); }
 const PADK=['1','2','3','4','5','6','7','8','9','del','0','ok'];
 /* Port für ui/learn.js: Akku, Lernaufgabe und Rechentafel auf dem Bildschirm */
 const QZ={
   get SEG(){ return SEG; },
-  get battShown(){ return battShown; },
-  set battShown(v){ battShown=v; },
+  get battShown(){ return ST.battShown; },
+  set battShown(v){ ST.battShown=v; },
   get $(){ return $; },
-  get pending(){ return pending; },
-  set pending(v){ pending=v; },
+  get pending(){ return ST.pending; },
+  set pending(v){ ST.pending=v; },
   get LOG(){ return LOG; },
   get PZT(){ return PZT; },
   get doorQ(){ return doorQ; },
   set doorQ(v){ doorQ=v; },
   get HANDT(){ return HANDT; },
-  get qcur(){ return qcur; },
-  set qcur(v){ qcur=v; },
+  get qcur(){ return ST.qcur; },
+  set qcur(v){ ST.qcur=v; },
   get PADK(){ return PADK; },
   get QI(){ return QI; },
   get IC(){ return IC; },
   get MAXE(){ return MAXE; },
-  get FS(){ return FS; },
+  get FS(){ return ST.FS; },
   get MBOX(){ return MBOX; },
   get tafTab(){ return tafTab; },
   set tafTab(v){ tafTab=v; },
@@ -1914,7 +1909,7 @@ function canScroll(n){ return canScrollWith(KY,n); }
 function keysBind(){ return keysBindWith(KB); }
 /* Tastatur und Wischen verdrahten (ui/keys.js) */
 const KB={
-  get qcur(){ return qcur; },
+  get qcur(){ return ST.qcur; },
   get $(){ return $; },
   canScroll,
   closeQuiz,
@@ -2163,7 +2158,7 @@ const PV={
   set parStore(v){ parStore=v; },
   get K_VMISS(){ return K_VMISS; },
   get SHEETN(){ return SHEETN; },
-  get FS(){ return FS; },
+  get FS(){ return ST.FS; },
   get parStum(){ return parStum; },
   set parStum(v){ parStum=v; },
   dayLoad,
@@ -2354,8 +2349,8 @@ const APP={
   actEl:actEl,
   AI:AI,
   get ctx(){ return ctx; },
-  get battShown(){ return battShown; },
-  set battShown(v){ battShown=v; },
+  get battShown(){ return ST.battShown; },
+  set battShown(v){ ST.battShown=v; },
   QDEF:QDEF,
   actIcon,
   banner,
