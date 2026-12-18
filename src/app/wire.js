@@ -1163,7 +1163,6 @@ function shoot(wx,wy){ return shootWith(MP,wx,wy); }
 function monStrike(wx,wy,r){ return monStrikeWith(MP,wx,wy,r); }
 /* Sternwarte: Zwischen Missionsbrett und Zielscheiben steht ein Fernrohr. Ein Blick hinein zeigt ein Sternbild. Wie viele Sterne hat es? Drei große Zahlen zum Antippen. Bei einem Fehler zählt das Fernrohr die Sterne laut vor. Zahlenraum aus dem Schulstand. */
 const SCOPEX=1450;
-let SCQ=null;
 /* Spielen in der Welt (systems/play.js) */
 const TW={
   trees,
@@ -1212,8 +1211,8 @@ const TW={
   set tkT(v){ tkT=v; },
   N,
   SCOPEX,
-  get SCQ(){ return SCQ; },
-  set SCQ(v){ SCQ=v; },
+  get SCQ(){ return ST.SCQ; },
+  set SCQ(v){ ST.SCQ=v; },
   FX,
   banner,
   bore,
@@ -1317,8 +1316,8 @@ const ZO={
   get VAULTS(){ return VAULTS; },
   get DOORPZ(){ return DOORPZ; },
   get $(){ return $; },
-  get doorQ(){ return doorQ; },
-  set doorQ(v){ doorQ=v; },
+  get doorQ(){ return ST.doorQ; },
+  set doorQ(v){ ST.doorQ=v; },
   trees,
   get guide(){ return guide; },
   set guide(v){ guide=v; },
@@ -1417,7 +1416,7 @@ function shellOk(i){ return shellOkWith(ZO,i); }
 
 /* ---------- Wissenstüren: Tief unten liegen Schatzkammern mit fester Wand. Die Tür geht auf, wenn man drei Lernaufgaben richtig löst.
    Sie haben eine eigene Zufallsreihe, damit sich an allem anderen nichts ändert. ---------- */
-let VAULTS=[], doorQ=null;
+let VAULTS=[];
 function doorCols(v){ return doorColsWith(ZO,v); }
 function doorShut(v){ return doorShutWith(ZO,v); }
 function nearDoor(){ return nearDoorWith(ZO); }
@@ -1571,10 +1570,10 @@ const PZOLD=[{id:'echo',e:'🎵',n:'Echo'},{id:'sudoku',e:'🔢',n:'Sudoku'}];
 const PZ={
   get PSHP(){ return PSHP; },
   get PCOL(){ return PCOL; },
-  get pzc(){ return pzc; },
-  set pzc(v){ pzc=v; },
-  get pzTm(){ return pzTm; },
-  set pzTm(v){ pzTm=v; },
+  get pzc(){ return ST.pzc; },
+  set pzc(v){ ST.pzc=v; },
+  get pzTm(){ return ST.pzTm; },
+  set pzTm(v){ ST.pzTm=v; },
   get H(){ return H; },
   get W(){ return W; },
   get PZI(){ return PZI; },
@@ -1603,7 +1602,6 @@ const PZ={
   setTool,
   speak
 };
-let pzc=null, pzTm=[];
 /* Rohr-Maschinen mit Grotte (Backlog-Idee 6) öffnen kein Fenster: Davor beginnt der Nah-Modus von selbst, im Nah-Modus gibt der Knopf einen Tipp. */
 function pzOpen(m){ if(!m.quiz&&rwNah()){ rwHintWith(RQ); return; } if(!m.quiz&&rwHas(m)){ speak('Stell dich vor die Rohrwand.'); return; } return pzOpenWith(PZ,m); }
 function pzClose(){ return pzCloseWith(PZ); }
@@ -1614,7 +1612,7 @@ function pzBind(){ return pzBindWith(PQ); }
 /* Klicks im Rätselrahmen verdrahten (ui/puzzles.js) */
 const PQ={
   get $(){ return $; },
-  get pzc(){ return pzc; },
+  get pzc(){ return ST.pzc; },
   get LOG(){ return LOG; },
   get PZT(){ return PZT; },
   pzClose,
@@ -1865,8 +1863,8 @@ const QZ={
   set pending(v){ ST.pending=v; },
   get LOG(){ return LOG; },
   get PZT(){ return PZT; },
-  get doorQ(){ return doorQ; },
-  set doorQ(v){ doorQ=v; },
+  get doorQ(){ return ST.doorQ; },
+  set doorQ(v){ ST.doorQ=v; },
   get HANDT(){ return HANDT; },
   get qcur(){ return ST.qcur; },
   set qcur(v){ ST.qcur=v; },
@@ -2102,7 +2100,7 @@ const LP={
   get energy(){ return ST.energy; },
   get frozen(){ return ST.frozen; },
   get paused(){ return ST.paused; },
-  get pzc(){ return pzc; },
+  get pzc(){ return ST.pzc; },
   get ready(){ return ST.ready; },
   get realm(){ return realm; },
   get tool(){ return ST.tool; },
@@ -2531,7 +2529,7 @@ for(const s of rohrWith(RWP)) register(s.name,s.tick,s.draw);
 /* Rohrwand im Nah-Modus (ui/rohrwand.js): Zoom, Tippen auf Rohre, Tipp über den Aktionsknopf. */
 const RQ={
   get MACH(){ return MACH; }, get PZI(){ return PZI; }, get LOG(){ return LOG; }, get PZ(){ return PZ; },
-  get pzc(){ return pzc; }, set pzc(v){ pzc=v; },
+  get pzc(){ return ST.pzc; }, set pzc(v){ ST.pzc=v; },
   mkRohre, speak, say, uiOpen, rr, circle, emo, doorAt: rwDoorAt,
   got(/** @type {any} */ m){ return !!ST.pzGot[m.id]; },
   solved(/** @type {any} */ m,/** @type {number} */ k){ return rwSolvedWith(RWP,m,k); },

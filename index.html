@@ -2377,6 +2377,24 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     lastDom = v;
   }
 
+  // src/state/puzzles.js
+  var pzc = null;
+  var pzTm = [];
+  var doorQ = null;
+  var SCQ = null;
+  function setPzc(v) {
+    pzc = v;
+  }
+  function setPzTm(v) {
+    pzTm = v;
+  }
+  function setDoorQ(v) {
+    doorQ = v;
+  }
+  function setSCQ(v) {
+    SCQ = v;
+  }
+
   // src/state/facade.js
   var ST = {
     get BIO() {
@@ -2648,6 +2666,30 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     },
     set lastDom(v) {
       setLastDom(v);
+    },
+    get pzc() {
+      return pzc;
+    },
+    set pzc(v) {
+      setPzc(v);
+    },
+    get pzTm() {
+      return pzTm;
+    },
+    set pzTm(v) {
+      setPzTm(v);
+    },
+    get doorQ() {
+      return doorQ;
+    },
+    set doorQ(v) {
+      setDoorQ(v);
+    },
+    get SCQ() {
+      return SCQ;
+    },
+    set SCQ(v) {
+      setSCQ(v);
     }
   };
 
@@ -19705,7 +19747,6 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
       return monStrikeWith(MP, wx, wy, r);
     }
     const SCOPEX = 1450;
-    let SCQ = null;
     const TW = {
       trees,
       clouds,
@@ -19828,10 +19869,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
       N,
       SCOPEX,
       get SCQ() {
-        return SCQ;
+        return ST.SCQ;
       },
       set SCQ(v) {
-        SCQ = v;
+        ST.SCQ = v;
       },
       FX,
       banner,
@@ -20009,10 +20050,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return $;
       },
       get doorQ() {
-        return doorQ;
+        return ST.doorQ;
       },
       set doorQ(v) {
-        doorQ = v;
+        ST.doorQ = v;
       },
       trees,
       get guide() {
@@ -20179,7 +20220,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     function shellOk(i) {
       return shellOkWith(ZO, i);
     }
-    let VAULTS = [], doorQ = null;
+    let VAULTS = [];
     function doorCols(v) {
       return doorColsWith(ZO, v);
     }
@@ -20469,16 +20510,16 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return PCOL;
       },
       get pzc() {
-        return pzc;
+        return ST.pzc;
       },
       set pzc(v) {
-        pzc = v;
+        ST.pzc = v;
       },
       get pzTm() {
-        return pzTm;
+        return ST.pzTm;
       },
       set pzTm(v) {
-        pzTm = v;
+        ST.pzTm = v;
       },
       get H() {
         return H;
@@ -20534,7 +20575,6 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
       setTool,
       speak
     };
-    let pzc = null, pzTm = [];
     function pzOpen(m) {
       if (!m.quiz && rwNah()) {
         rwHintWith(RQ);
@@ -20563,7 +20603,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return $;
       },
       get pzc() {
-        return pzc;
+        return ST.pzc;
       },
       get LOG() {
         return LOG;
@@ -21077,10 +21117,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return PZT;
       },
       get doorQ() {
-        return doorQ;
+        return ST.doorQ;
       },
       set doorQ(v) {
-        doorQ = v;
+        ST.doorQ = v;
       },
       get HANDT() {
         return HANDT;
@@ -21456,7 +21496,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return ST.paused;
       },
       get pzc() {
-        return pzc;
+        return ST.pzc;
       },
       get ready() {
         return ST.ready;
@@ -22297,10 +22337,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return PZ;
       },
       get pzc() {
-        return pzc;
+        return ST.pzc;
       },
       set pzc(v) {
-        pzc = v;
+        ST.pzc = v;
       },
       mkRohre,
       speak,
