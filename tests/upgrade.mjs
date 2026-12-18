@@ -1,6 +1,6 @@
 // Update-Test: Ein Spielstand der Live-Version (main) muss nach dem Update unverändert weiterlaufen.
 // Aufruf: OLD=/pfad/zur/alten/index.html node tests/upgrade.mjs
-// Im CI: node tools/old.mjs FETCH_HEAD /tmp/old.html (Testbuild von main, siehe dort)
+// Im CI: git show origin/main:index.html > /tmp/old.html
 import { createRequire } from 'module';
 import fs from 'fs';
 import { serve } from './server.mjs';
