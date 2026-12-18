@@ -126,6 +126,7 @@ body.lefty #mark{left:auto;right:15px}
 #q{min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-family:var(--font-learn);color:var(--ink)}
 .eq{font-size:46px;font-weight:700;line-height:1.15;letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .eq.big{font-size:64px}
+.eq.read{font-size:54px;letter-spacing:.06em}
 .hole{display:inline-block;min-width:.9em;padding:0 .1em;border:3px dashed var(--ink);border-radius:10px;color:var(--lava);text-align:center}
 .objs{--ob:36px;display:grid;grid-template-columns:repeat(5,var(--ob));justify-content:center;gap:4px}
 .objs svg{width:36px;height:36px}
@@ -476,6 +477,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
   #ans{grid-area:ans}
   .eq{font-size:38px}
   .eq.big{font-size:52px}
+  .eq.read{font-size:44px}
   .qpic{width:70px;height:70px}
   .objs{--ob:30px}
   .objs svg{width:30px;height:30px}
@@ -4285,13 +4287,19 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
   });
   var LETTERS = "AEIOUMLRSTNFBHWKDP";
   var CASES = "ABDEFGHLMNRT";
+  function icOf(w) {
+    const wd = WORDS.find(function(x) {
+      return x.w === w;
+    });
+    return wd ? wd.ic : "";
+  }
   var STAGES = (function() {
     const m = (
       /** @type {string[][]} */
       [[], [], [], []]
     ), l = (
       /** @type {string[][]} */
-      [[], [], []]
+      [[], [], [], []]
     );
     for (let n = 1; n <= 10; n++) m[n <= 6 ? 0 : 1].push("count:" + n);
     for (let a = 1; a <= 9; a++) for (let b = 1; b <= 9; b++) {
@@ -4321,6 +4329,9 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     CASES.split("").forEach(function(c) {
       l[1].push("case:" + c);
     });
+    WORDS.forEach(function(wd) {
+      l[3].push("lies:" + wd.w);
+    });
     for (let n = 4; n <= 10; n++) for (let a = 1; a < n; a++) m[n <= 5 ? 0 : 1].push("zl:" + n + ":" + a);
     for (let n = 2; n <= 10; n++) m[n <= 5 ? 0 : 1].push("fb:" + n);
     for (let n = 1; n <= 19; n++) {
@@ -4330,7 +4341,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     return { m, l };
   })();
   function fDom(k) {
-    return /^(anlaut|case|word|syl|rhy):/.test(k) ? "l" : "m";
+    return /^(anlaut|case|word|lies|syl|rhy):/.test(k) ? "l" : "m";
   }
   function fStage(k) {
     const d = fDom(k), S = STAGES[d];
@@ -4353,6 +4364,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     if (m = /^anlaut:(.+)$/.exec(k)) return "der Anfang von " + m[1];
     if (m = /^syl:(.+)$/.exec(k)) return "die Silben von " + m[1];
     if (m = /^rhy:(.+)$/.exec(k)) return "der Reim auf " + m[1];
+    if (m = /^lies:(.+)$/.exec(k)) return "das Wort " + m[1] + " lesen";
     if (m = /^case:(.)$/.exec(k)) return "das kleine " + m[1].toLowerCase();
     return "das Wort " + k.slice(5);
   }
@@ -4367,7 +4379,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     if (fDom(k) === "m") return s <= SCH2.zr;
     if (k.indexOf("syl:") === 0 || k.indexOf("rhy:") === 0) return true;
     const v = k.slice(k.indexOf(":") + 1).toUpperCase();
-    if (k.indexOf("word:") === 0) return v.split("").every(function(c) {
+    if (k.indexOf("word:") === 0 || k.indexOf("lies:") === 0) return v.split("").every(function(c) {
       return SCH2.l.indexOf(c) >= 0;
     });
     return SCH2.l.indexOf(v.charAt(0)) >= 0;
@@ -4429,6 +4441,39 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     return shuffleWith(rand, [c].concat(shuffleWith(rand, LETTERS.split("").filter(function(ch) {
       return ch !== c && wd.no.indexOf(ch) < 0;
     })).slice(0, n - 1)));
+  }
+  function readFoilsWith(rand, wd) {
+    const w = wd.w, c = w.charAt(0), out = (
+      /** @type {string[]} */
+      []
+    );
+    const rest2 = shuffleWith(rand, WORDS.filter(function(x) {
+      return x.w !== w;
+    }).map(function(x) {
+      return x.w;
+    }));
+    const sim = function(v) {
+      let n = -Math.abs(v.length - w.length);
+      for (let i = 0; i < Math.min(v.length, w.length); i++) if (v.charAt(i) === w.charAt(i)) n++;
+      return n;
+    };
+    const same = rest2.filter(function(v) {
+      return v.charAt(0) === c;
+    }).sort(function(a, b) {
+      return sim(b) - sim(a);
+    });
+    if (same.length) out.push(same[0]);
+    if (RHYW[w] && out.indexOf(RHYW[w].to) < 0) out.push(RHYW[w].to);
+    const near = rest2.filter(function(v) {
+      return out.indexOf(v) < 0;
+    }).sort(function(a, b) {
+      return sim(b) - sim(a);
+    });
+    while (out.length < 2) out.push(
+      /** @type {string} */
+      near.shift()
+    );
+    return out.slice(0, 2);
   }
   var HOLE = '<span class="hole">?</span>';
   function solAdd(a, b) {
@@ -4535,6 +4580,17 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
       q.html = qpicWith(IC2, QI2, wd.ic) + '<div class="eq">' + HOLE + wd.w.slice(1) + "</div>";
       q.say = "Womit fängt " + wd.w + " an?";
       q.sol = wd.w + " fängt mit " + c + " an.";
+    } else if (m = /^lies:(.+)$/.exec(k)) {
+      const wd = WORDS.find(function(w) {
+        return w.w === m[1];
+      }) || WORDS[0];
+      q.type = "lies";
+      q.ans = wd.w;
+      q.opts = shuffleWith(rand, [wd.w].concat(readFoilsWith(rand, wd)));
+      q.pics = true;
+      q.html = '<div class="eq big read">' + wd.w + "</div>";
+      q.say = "Lies das Wort. Welches Bild passt?";
+      q.sol = "Hier steht " + wd.w + ".";
     } else if (m = /^case:(.)$/.exec(k)) {
       const c = m[1], lc = c.toLowerCase();
       q.type = "case";
@@ -10278,7 +10334,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
           b.className = "opt" + (q.word ? " word" : "") + (q.type === "syl" ? " clap" : "") + (q.pics ? " pic" : "");
           b.dataset.v = v;
           if (q.pics) {
-            b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + QZ.QI[RHYW[v].ic] + "</svg>";
+            b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (QZ.IC[icOf(v)] || QZ.QI[icOf(v)]) + "</svg>";
             b.setAttribute("aria-label", v);
           } else b.textContent = v;
           b.addEventListener("click", function() {
@@ -10467,6 +10523,9 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
       });
       Object.keys(RHYW).forEach(function(w) {
         h += tafCellWith(QZ, "rhy:" + w, w + "~");
+      });
+      WORDS.forEach(function(wd) {
+        h += tafCellWith(QZ, "lies:" + wd.w, "📖 " + wd.w);
       });
       CASES.split("").forEach(function(c) {
         h += tafCellWith(QZ, "case:" + c, c + " " + c.toLowerCase());
@@ -11307,7 +11366,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     if (m = /^fb:(\d+)$/.exec(k)) return m[1] + " Punkte (Blitzblick)";
     if (m = /^nb:([+-]):(\d+)$/.exec(k)) return m[1] === "+" ? m[2] + " → ?" : "? ← " + m[2];
     if (m = /^count:(\d+)$/.exec(k)) return m[1] + " Sterne zählen";
-    if (m = /^(anlaut|syl|rhy|word|case):(.+)$/.exec(k)) return { anlaut: "Anlaut ", syl: "Silben ", rhy: "Reim auf ", word: "Wort ", case: "Klein zu " }[m[1]] + m[2];
+    if (m = /^(anlaut|syl|rhy|word|lies|case):(.+)$/.exec(k)) return { anlaut: "Anlaut ", lies: "Lesen ", syl: "Silben ", rhy: "Reim auf ", word: "Wort ", case: "Klein zu " }[m[1]] + m[2];
     return k;
   }
   function parStumbleWith(PV, qs) {
@@ -21078,6 +21137,9 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
       get QI() {
         return QI;
       },
+      get IC() {
+        return IC;
+      },
       get MAXE() {
         return MAXE;
       },
@@ -21606,7 +21668,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
       ri,
       schoolOk
     };
-    const QNAME = { count: "Zählen", fb: "Blitzblick", nb: "Nachbarzahl", zl: "Zerlegen", syl: "Silben", rhy: "Reime", add: "Plus", sub: "Minus", seq: "Zahlenfolge", anlaut: "Anlaut", case: "Groß/klein", word: "Wort zum Bild" };
+    const QNAME = { count: "Zählen", fb: "Blitzblick", nb: "Nachbarzahl", zl: "Zerlegen", syl: "Silben", rhy: "Reime", add: "Plus", sub: "Minus", seq: "Zahlenfolge", anlaut: "Anlaut", case: "Groß/klein", word: "Wort zum Bild", lies: "Wort lesen" };
     const SNAME = { quiz: "Rechnen/Buchstaben", pz: "Rätsel", play: "Sandbox", empty: "Sandbox, Akku leer", ui: "Menüs" };
     const SCOL = { quiz: "#2f6fd6", pz: "#7b4fd6", play: "#58b548", empty: "#ff5a1f", ui: "#c4bca6" };
     const PMIN = 20;
