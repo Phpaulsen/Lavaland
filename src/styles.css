@@ -123,6 +123,7 @@ body.lefty #mark{left:auto;right:15px}
 #q{min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-family:var(--font-learn);color:var(--ink)}
 .eq{font-size:46px;font-weight:700;line-height:1.15;letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .eq.big{font-size:64px}
+.eq.read{font-size:54px;letter-spacing:.06em}
 .hole{display:inline-block;min-width:.9em;padding:0 .1em;border:3px dashed var(--ink);border-radius:10px;color:var(--lava);text-align:center}
 .objs{--ob:36px;display:grid;grid-template-columns:repeat(5,var(--ob));justify-content:center;gap:4px}
 .objs svg{width:36px;height:36px}
@@ -473,6 +474,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
   #ans{grid-area:ans}
   .eq{font-size:38px}
   .eq.big{font-size:52px}
+  .eq.read{font-size:44px}
   .qpic{width:70px;height:70px}
   .objs{--ob:30px}
   .objs svg{width:30px;height:30px}

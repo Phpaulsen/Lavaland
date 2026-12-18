@@ -39,6 +39,20 @@ test('Lernaufgabe mit Ziffernblock richtig lösen', async ({ ev, page }) => {
   if (!(e > 0)) throw new Error('Akku nicht geladen: ' + e);
 });
 
+test('Wort lesen: Wort steht da, Bilder zur Wahl, Ablenker nicht über den Anlaut lösbar', async ({ ev, page }) => {
+  await ev("OVS.forEach(o=>o.hidden=true); ST.paused=false; ST.energy=0; window.__pf=pickFact; pickFact=function(){return 'lies:Tonne'}; openQuiz(); for(let i=0;i<20&&lastF!=='lies:Tonne';i++) nextQ()");
+  await page.waitForTimeout(400);
+  const q = await ev("({t:$('q').textContent, say:qcur.say, o:qcur.opts, pics:$('ans').querySelectorAll('.opt.pic svg path,.opt.pic svg *').length>0})");
+  if (q.t.trim() !== 'Tonne') throw new Error('Wort fehlt: ' + q.t);
+  if (/Tonne/.test(q.say)) throw new Error('Wort wird vorgelesen: ' + q.say);
+  if (q.o.length !== 3 || q.o.indexOf('Tanne') < 0 || q.o.indexOf('Sonne') < 0) throw new Error('Ablenker: ' + q.o.join(','));
+  if (!q.pics) throw new Error('Keine Bilder in den Antworten');
+  await ev("[...$('ans').children].find(b=>b.dataset.v==='Tonne').click()");
+  await page.waitForTimeout(1200);
+  if (!(await ev('ST.energy') > 0)) throw new Error('Akku nicht geladen');
+  await ev("pickFact=window.__pf; OVS.forEach(o=>o.hidden=true); ST.paused=false");
+});
+
 test('Zurück-Geste verlässt das Spiel nicht, sondern schließt nur das Fenster', async ({ ev, page }) => {
   await ev("OVS.forEach(o=>o.hidden=true); ST.paused=false");
   await page.mouse.click(200, 400); await page.waitForTimeout(200);
