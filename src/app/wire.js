@@ -410,8 +410,8 @@ const HU={
   IC,
   QI,
   get PAINT(){ return PAINT; },
-  get bannerT(){ return bannerT; },
-  set bannerT(v){ bannerT=v; },
+  get bannerT(){ return ST.bannerT; },
+  set bannerT(v){ ST.bannerT=v; },
   get SCH(){ return SCH; },
   get OVS(){ return OVS; },
   get FLX(){ return FLX; },
@@ -419,7 +419,7 @@ const HU={
   set sayT(v){ sayT=v; },
   get stq(){ return stq; },
   get DIGT(){ return DIGT; },
-  get heliLoad(){ return heliLoad; },
+  get heliLoad(){ return ST.heliLoad; },
   boatWet,
   confetti,
   deepIcon,
@@ -669,15 +669,15 @@ const QP={
   get realm(){ return realm; },
   get GEAR(){ return GEAR; },
   get QDEEP(){ return QDEEP; },
-  get quest(){ return quest; },
-  set quest(v){ quest=v; },
+  get quest(){ return ST.quest; },
+  set quest(v){ ST.quest=v; },
   get QSCRIPT(){ return QSCRIPT; },
   get QDEF(){ return QDEF; },
   get $(){ return $; },
-  get qShown(){ return qShown; },
-  set qShown(v){ qShown=v; },
-  get qDoneT(){ return qDoneT; },
-  set qDoneT(v){ qDoneT=v; },
+  get qShown(){ return ST.qShown; },
+  set qShown(v){ ST.qShown=v; },
+  get qDoneT(){ return ST.qDoneT; },
+  set qDoneT(v){ ST.qDoneT=v; },
   get SPACE(){ return SPACE; },
   get LIFT0(){ return LIFT0; },
   banner,
@@ -732,21 +732,21 @@ const WP={
 /* Port für systems/deep.js: Welt, Tiefe (Maschinen, Planetenkerne, Zonen), Funde, Erkundungsnebel, Leuchtmarken und Oberflächenhelfer für Tiefe, Funde, Nebel und Leuchtmarken. */
 const DP={
   get trees(){ return trees; },
-  get nearF(){ return nearF; },
-  set nearF(v){ nearF=v; },
-  get nearD(){ return nearD; },
-  set nearD(v){ nearD=v; },
-  get nearT(){ return nearT; },
-  set nearT(v){ nearT=v; },
+  get nearF(){ return ST.nearF; },
+  set nearF(v){ ST.nearF=v; },
+  get nearD(){ return ST.nearD; },
+  set nearD(v){ ST.nearD=v; },
+  get nearT(){ return ST.nearT; },
+  set nearT(v){ ST.nearT=v; },
   get $(){ return $; },
   get fogT(){ return fogT; },
   set fogT(v){ fogT=v; },
   get FGT(){ return FGT; },
-  get mkShown(){ return mkShown; },
-  set mkShown(v){ mkShown=v; },
+  get mkShown(){ return ST.mkShown; },
+  set mkShown(v){ ST.mkShown=v; },
   get MKMAX(){ return MKMAX; },
   get ZGIFT(){ return ZGIFT; },
-  get quest(){ return quest; },
+  get quest(){ return ST.quest; },
   get mhT(){ return mhT; },
   set mhT(v){ mhT=v; },
   get genF(){ return genF; },
@@ -887,7 +887,6 @@ const FINDS=[
   ['rainbow','🌈','einen Regenbogen','sky'],['unicorn','🦄','ein Einhorn','sky'],
   ['robot','🤖','einen Roboter','volcano'],['trophy','🏆','einen Pokal','house'],['statue','🗿','eine Steinfigur','edge'],['gift','🎁','ein Geschenk','edge']
 ];
-let nearT=0;
 try{ const o=JSON.parse(localStorage.getItem(K_FINDS)||'{}')||{}; ST.found=o.ids||{}; ST.gold=o.gold|0; ST.gems=o.gems|0; }catch(_){ ST.found={}; }
 function saveFinds(){ return saveFindsWith(SV); }
 function placeFind(zone,r){ return placeFindWith(TW,zone,r); }
@@ -930,7 +929,6 @@ try{
   const o=JSON.parse(localStorage.getItem(K_HERO)||'null');
   if(o&&o.up){ for(const k in hero.up) hero.up[k]=clamp(o.up[k]|0,0,3); hero.xp=o.xp|0; hero.lvl=Math.max(1,o.lvl|0); hero.own=o.own||{}; hero.pet=''; hero.hat=''; hero.tnt=o.tnt|0; hero.qn=o.qn|0; hero.quest=o.quest||null; hero.day=o.day||'';  hero.eggs=o.eggs|0; hero.trail=!!o.trail; hero.ext=!!o.ext; hero.big=!!o.big; hero.dr=clamp(o.dr|0,0,3); hero.rk=clamp(o.rk|0,0,3); hero.lp=clamp(o.lp|0,0,3); hero.zn=clamp(o.zn|0,0,6); hero.mat=o.mat||{}; hero.mk=o.mk||{}; hero.pz=o.pz||{}; hero.pzn=o.pzn|0; hero.deep=!!o.deep; hero.fin=o.fin|0; }
 }catch(_){}
-let nearF=null, nearD=1e9;
 const bombs=[], pet={x:820,y:0};
 function saveHero(){ return saveHeroWith(SV); }
 function hudLoot(){ return hudLootWith(CT); }
@@ -975,7 +973,6 @@ const QSKY={moon:[1,'🌙','Lande mit der Rakete auf dem Mond.',0],stn:[2,'🛰�
   ice:[4,'🧊','Flieg mit der Rakete weit hinauf und lande auf dem Eisplaneten.',2],jun:[8,'🟣','Flieg mit der Rakete weit hinauf und lande auf dem Blubberplaneten.',2],
   gate:[16,'🌀','Flieg mit der Rakete bis zum Sternentor am Ende des Weltraums.',3]};
 function skyMark(k){ return skyMarkWith(QP,k); }
-let quest=null, qShown='', qDoneT=0, bannerT=0;
 function banner(html,ms){ return bannerWith(HU,html,ms); }
 function qEvent(type,n){ return qEventWith(QP,type,n); }
 function newQuest(){ return newQuestWith(QP); }
@@ -1104,10 +1101,9 @@ function updSub(dt,ix,u,d){ return updSubWith(VH,dt,ix,u,d); }
 const BALLOON_TOP=-1250;
 function updBalloon(dt,ix,u,d){ return updBalloonWith(VH,dt,ix,u,d); }
 /* Hubschrauber: steht in der Luft still, wenn man nichts drückt. Mit der Aktionstaste hängt er ein geparktes Fahrzeug unter sich an den Haken und lässt es wieder los. So kommt das U-Boot zum Meer und der Bagger auf den Berg. */
-let heliLoad='';
 /* Port für systems/player/vehicles.js: Fahrzeuge (Bagger, Radlader, Kipper, Bohrer, Auto, Flugzeug, Rakete, Achterbahn, Ski, Drache, U-Boot, Ballon, Hubschrauber, Boot, Kletterkäfer). heliLoad bleibt hier, weil update, setMode, Laden und Zeichnen ihn lesen; geschrieben wird er über den Setter. */
 const VH={
-  get quest(){ return quest; },
+  get quest(){ return ST.quest; },
   get shake(){ return shake; },
   set shake(v){ shake=v; },
   get swishT(){ return swishT; },
@@ -1116,8 +1112,8 @@ const VH={
   get time(){ return time; },
   get reduced(){ return reduced; },
   get BALLOON_TOP(){ return BALLOON_TOP; },
-  get heliLoad(){ return heliLoad; },
-  set heliLoad(v){ heliLoad=v; },
+  get heliLoad(){ return ST.heliLoad; },
+  set heliLoad(v){ ST.heliLoad=v; },
   bucket,
   colTop,
   drillHead,
@@ -1158,7 +1154,6 @@ function zipNear(){ return zipNearWith(PL); }
 function drawZips(x0,x1){ return drawZipsWith(VR,ctx,x0,x1); }
 /* Schaufel und Spitzhacke: zu Fuß graben, ohne Akku. Die Schaufel ist schnell, schafft aber nur Erde, Sand und Schnee. Die Spitzhacke schafft auch Fels und Eis, nur langsamer. Harte Schichten bleiben wie beim Bagger dem Bohrer vorbehalten. Aktionstaste gräbt in die Richtung, die man drückt: nach vorn, oben, unten oder schräg. */
 const HANDT={shovel:1,pick:1,bow:1}, DIGT={shovel:1,pick:1}, SOFT={4:1,14:1};
-let handT=0, handHint=0;
 function handDig(wx,wy){ return handDigWith(PL,wx,wy); }
 function shoot(wx,wy){ return shootWith(MP,wx,wy); }
 function monStrike(wx,wy,r){ return monStrikeWith(MP,wx,wy,r); }
@@ -1279,7 +1274,7 @@ const VR={
   FX,
   get time(){ return time; },
   get reduced(){ return reduced; },
-  get heliLoad(){ return heliLoad; },
+  get heliLoad(){ return ST.heliLoad; },
   pointers,
   HANDT,
   circle,
@@ -1523,7 +1518,6 @@ const MKMAX=8, MKS={};
 function mkKey(){ return mkKeyWith(ZO); }
 function marks(){ return marksLoadWith(PF); }
 function mkSave(){ return mkSaveWith(ZO); }
-let mkShown=null;
 function mkTap(){ return mkTapWith(DP); }
 function drawDeep(x0,x1,y0,y1){ return drawDeepWith(RP,ctx,x0,x1,y0,y1); }
 function darkAt(y){ return darkAtWith(ZO,y); }
@@ -1735,7 +1729,7 @@ const UB={
   get qcur(){ return ST.qcur; },
   get mapPg(){ return mapPg; },
   set mapPg(v){ mapPg=v; },
-  get quest(){ return quest; },
+  get quest(){ return ST.quest; },
   get QDEF(){ return QDEF; },
   get OPT(){ return OPT; },
   get lefty(){ return ST.lefty; },
@@ -2034,8 +2028,8 @@ const DR={
   parts:parts,
   INK:INK,
   FX:FX,
-  get nearF(){ return nearF; },
-  get nearD(){ return nearD; },
+  get nearF(){ return ST.nearF; },
+  get nearD(){ return ST.nearD; },
   boatWet,
   circle,
   colTop,
@@ -2302,8 +2296,8 @@ const APP={
   trees:trees,
   ZIPMAX:ZIPMAX,
   bombs:bombs,
-  get heliLoad(){ return heliLoad; },
-  set heliLoad(v){ heliLoad=v; },
+  get heliLoad(){ return ST.heliLoad; },
+  set heliLoad(v){ ST.heliLoad=v; },
   get guide(){ return guide; },
   set guide(v){ guide=v; },
   get realm(){ return realm; },
@@ -2311,7 +2305,7 @@ const APP={
   get portalT(){ return portalT; },
   set portalT(v){ portalT=v; },
   $:$,
-  get quest(){ return quest; },
+  get quest(){ return ST.quest; },
   get portO(){ return portO; },
   set portO(v){ portO=v; },
   get portalOff(){ return portalOff; },
@@ -2401,7 +2395,7 @@ const APP={
 };
 /* Port für systems/player/player.js: Spielfigur, Laufen, Werkzeuge zu Fuß, Lift, Seilrutsche und das Bild-Update. Steht direkt vor frame, nach allen Konstanten: Konstanten als Werte (heißer Pfad, update läuft jedes Bild), veränderliche Namen (let) als Getter, die update schreibt, mit Setter. */
 const PL={
-  get heliLoad(){ return heliLoad; },
+  get heliLoad(){ return ST.heliLoad; },
   get ghost(){ return ghost; },
   set ghost(v){ ghost=v; },
   DIGT:DIGT,
@@ -2438,11 +2432,11 @@ const PL={
   LIFT0:LIFT0,
   LIFT:LIFT,
   ZIPMAX:ZIPMAX,
-  get handT(){ return handT; },
-  set handT(v){ handT=v; },
+  get handT(){ return ST.handT; },
+  set handT(v){ ST.handT=v; },
   SOFT:SOFT,
-  get handHint(){ return handHint; },
-  set handHint(v){ handHint=v; },
+  get handHint(){ return ST.handHint; },
+  set handHint(v){ ST.handHint=v; },
   baggerAct,
   banner,
   blast,

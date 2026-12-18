@@ -2438,6 +2438,52 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     bakIn = v;
   }
 
+  // src/state/hero.js
+  var quest = null;
+  var qShown = "";
+  var qDoneT = 0;
+  var bannerT = 0;
+  var handT = 0;
+  var handHint = 0;
+  var heliLoad = "";
+  var nearF = null;
+  var nearD = 1e9;
+  var nearT = 0;
+  var mkShown = null;
+  function setQuest(v) {
+    quest = v;
+  }
+  function setQShown(v) {
+    qShown = v;
+  }
+  function setQDoneT(v) {
+    qDoneT = v;
+  }
+  function setBannerT(v) {
+    bannerT = v;
+  }
+  function setHandT(v) {
+    handT = v;
+  }
+  function setHandHint(v) {
+    handHint = v;
+  }
+  function setHeliLoad(v) {
+    heliLoad = v;
+  }
+  function setNearF(v) {
+    nearF = v;
+  }
+  function setNearD(v) {
+    nearD = v;
+  }
+  function setNearT(v) {
+    nearT = v;
+  }
+  function setMkShown(v) {
+    mkShown = v;
+  }
+
   // src/state/facade.js
   var ST = {
     get BIO() {
@@ -2793,6 +2839,72 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     },
     set bakIn(v) {
       setBakIn(v);
+    },
+    get quest() {
+      return quest;
+    },
+    set quest(v) {
+      setQuest(v);
+    },
+    get qShown() {
+      return qShown;
+    },
+    set qShown(v) {
+      setQShown(v);
+    },
+    get qDoneT() {
+      return qDoneT;
+    },
+    set qDoneT(v) {
+      setQDoneT(v);
+    },
+    get bannerT() {
+      return bannerT;
+    },
+    set bannerT(v) {
+      setBannerT(v);
+    },
+    get handT() {
+      return handT;
+    },
+    set handT(v) {
+      setHandT(v);
+    },
+    get handHint() {
+      return handHint;
+    },
+    set handHint(v) {
+      setHandHint(v);
+    },
+    get heliLoad() {
+      return heliLoad;
+    },
+    set heliLoad(v) {
+      setHeliLoad(v);
+    },
+    get nearF() {
+      return nearF;
+    },
+    set nearF(v) {
+      setNearF(v);
+    },
+    get nearD() {
+      return nearD;
+    },
+    set nearD(v) {
+      setNearD(v);
+    },
+    get nearT() {
+      return nearT;
+    },
+    set nearT(v) {
+      setNearT(v);
+    },
+    get mkShown() {
+      return mkShown;
+    },
+    set mkShown(v) {
+      setMkShown(v);
     }
   };
 
@@ -18283,10 +18395,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return PAINT;
       },
       get bannerT() {
-        return bannerT;
+        return ST.bannerT;
       },
       set bannerT(v) {
-        bannerT = v;
+        ST.bannerT = v;
       },
       get SCH() {
         return SCH;
@@ -18310,7 +18422,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return DIGT;
       },
       get heliLoad() {
-        return heliLoad;
+        return ST.heliLoad;
       },
       boatWet,
       confetti,
@@ -18790,10 +18902,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return QDEEP;
       },
       get quest() {
-        return quest;
+        return ST.quest;
       },
       set quest(v) {
-        quest = v;
+        ST.quest = v;
       },
       get QSCRIPT() {
         return QSCRIPT;
@@ -18805,16 +18917,16 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return $;
       },
       get qShown() {
-        return qShown;
+        return ST.qShown;
       },
       set qShown(v) {
-        qShown = v;
+        ST.qShown = v;
       },
       get qDoneT() {
-        return qDoneT;
+        return ST.qDoneT;
       },
       set qDoneT(v) {
-        qDoneT = v;
+        ST.qDoneT = v;
       },
       get SPACE() {
         return SPACE;
@@ -18909,22 +19021,22 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return trees;
       },
       get nearF() {
-        return nearF;
+        return ST.nearF;
       },
       set nearF(v) {
-        nearF = v;
+        ST.nearF = v;
       },
       get nearD() {
-        return nearD;
+        return ST.nearD;
       },
       set nearD(v) {
-        nearD = v;
+        ST.nearD = v;
       },
       get nearT() {
-        return nearT;
+        return ST.nearT;
       },
       set nearT(v) {
-        nearT = v;
+        ST.nearT = v;
       },
       get $() {
         return $;
@@ -18939,10 +19051,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return FGT;
       },
       get mkShown() {
-        return mkShown;
+        return ST.mkShown;
       },
       set mkShown(v) {
-        mkShown = v;
+        ST.mkShown = v;
       },
       get MKMAX() {
         return MKMAX;
@@ -18951,7 +19063,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return ZGIFT;
       },
       get quest() {
-        return quest;
+        return ST.quest;
       },
       get mhT() {
         return mhT;
@@ -19231,7 +19343,6 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
       ["statue", "🗿", "eine Steinfigur", "edge"],
       ["gift", "🎁", "ein Geschenk", "edge"]
     ];
-    let nearT = 0;
     try {
       const o = JSON.parse(localStorage.getItem(K_FINDS) || "{}") || {};
       ST.found = o.ids || {};
@@ -19350,7 +19461,6 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
       }
     } catch (_) {
     }
-    let nearF = null, nearD = 1e9;
     const bombs = [], pet = { x: 820, y: 0 };
     function saveHero() {
       return saveHeroWith(SV);
@@ -19522,7 +19632,6 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     function skyMark(k) {
       return skyMarkWith(QP, k);
     }
-    let quest = null, qShown = "", qDoneT = 0, bannerT = 0;
     function banner(html, ms) {
       return bannerWith(HU, html, ms);
     }
@@ -19745,10 +19854,9 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     function updBalloon(dt, ix, u, d) {
       return updBalloonWith(VH, dt, ix, u, d);
     }
-    let heliLoad = "";
     const VH = {
       get quest() {
-        return quest;
+        return ST.quest;
       },
       get shake() {
         return shake;
@@ -19775,10 +19883,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return BALLOON_TOP;
       },
       get heliLoad() {
-        return heliLoad;
+        return ST.heliLoad;
       },
       set heliLoad(v) {
-        heliLoad = v;
+        ST.heliLoad = v;
       },
       bucket,
       colTop,
@@ -19838,7 +19946,6 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
       return drawZipsWith(VR, ctx, x0, x1);
     }
     const HANDT = { shovel: 1, pick: 1, bow: 1 }, DIGT = { shovel: 1, pick: 1 }, SOFT = { 4: 1, 14: 1 };
-    let handT = 0, handHint = 0;
     function handDig(wx, wy) {
       return handDigWith(PL, wx, wy);
     }
@@ -20080,7 +20187,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return reduced;
       },
       get heliLoad() {
-        return heliLoad;
+        return ST.heliLoad;
       },
       pointers,
       HANDT,
@@ -20535,7 +20642,6 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     function mkSave() {
       return mkSaveWith(ZO);
     }
-    let mkShown = null;
     function mkTap() {
       return mkTapWith(DP);
     }
@@ -20954,7 +21060,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         mapPg = v;
       },
       get quest() {
-        return quest;
+        return ST.quest;
       },
       get QDEF() {
         return QDEF;
@@ -21519,10 +21625,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
       INK,
       FX,
       get nearF() {
-        return nearF;
+        return ST.nearF;
       },
       get nearD() {
-        return nearD;
+        return ST.nearD;
       },
       boatWet,
       circle,
@@ -22042,10 +22148,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
       ZIPMAX,
       bombs,
       get heliLoad() {
-        return heliLoad;
+        return ST.heliLoad;
       },
       set heliLoad(v) {
-        heliLoad = v;
+        ST.heliLoad = v;
       },
       get guide() {
         return guide;
@@ -22065,7 +22171,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
       },
       $,
       get quest() {
-        return quest;
+        return ST.quest;
       },
       get portO() {
         return portO;
@@ -22206,7 +22312,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     };
     const PL = {
       get heliLoad() {
-        return heliLoad;
+        return ST.heliLoad;
       },
       get ghost() {
         return ghost;
@@ -22297,17 +22403,17 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
       LIFT,
       ZIPMAX,
       get handT() {
-        return handT;
+        return ST.handT;
       },
       set handT(v) {
-        handT = v;
+        ST.handT = v;
       },
       SOFT,
       get handHint() {
-        return handHint;
+        return ST.handHint;
       },
       set handHint(v) {
-        handHint = v;
+        ST.handHint = v;
       },
       baggerAct,
       banner,

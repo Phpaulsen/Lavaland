@@ -56,6 +56,7 @@ Wurzel: `index.html` (gebaut), `sw.js` (Offline-Cache, Version `CACHE`), `manife
 | `src/state/facade.js` | Übergangsfassade ST (ADR 0001 Punkt 9): ein Objekt mit get/set je neu zugewiesenem Namen, der aus legacy.js umgezogen ist (Welt: world.js, Spielzustand: game.js, Lernkern … |
 | `src/state/fx.js` | Wirkungen auf die Spielfigur: laufende Effekte (Rutschen, Scharf, Zucker, Riesig, Winzig …), Tempo und Größe daraus. |
 | `src/state/game.js` | Spielzustand (PR 14a/b): Held, Gold, Edelsteine, Merker fürs Speichern; Spielfigur P, geparkte Fahrzeuge, Kamera, Verschieben, Tasten. |
+| `src/state/hero.js` | Zustand rund um den Helden (Aufräumen B, Schritt 4): Auftrag, Hinweise, Handwerkzeug, Hubschrauber-Last, nächster Fund, gezeigte Leuchtmarke. |
 | `src/state/home.js` | Heimat beim Laden: Bäume und Wolken der Heimatwelt (fester Zufallsstrom rng(20261004)) und ihre Kopien für die Rückkehr. |
 | `src/state/learn.js` | Lernkern-Zustand (Aufräumen B, Schritt 1): aktuelle Aufgabe, wartende Aktion, Akku-Anzeige, Faktenstand, Schulstand, Wiederholung und Abwechslung. |
 | `src/state/progress.js` | Fortschritt: Höhengrenze der Rakete, nächstes unentdecktes Land, Land mit noch verstecktem Ei. |
@@ -150,7 +151,7 @@ Zeile importiert Spalte: Zahl = Importe heute, · = erlaubt und ungenutzt, leer 
 | von \ nach | core | state | persistence | log | audio | systems | render | ui | app | testing |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **core** | 21 |  |  |  |  |  |  |  |  |  |
-| **state** | 13 | 16 |  |  |  |  |  |  |  |  |
+| **state** | 13 | 17 |  |  |  |  |  |  |  |  |
 | **persistence** | 1 | 5 | 4 |  |  |  |  |  |  |  |
 | **log** | 1 |  |  | · |  |  |  |  |  |  |
 | **audio** | · |  |  |  | · |  |  |  |  |  |
@@ -221,6 +222,8 @@ Erzeugt aus den Exporten. `export let` ist Zustand, den das Modul besitzt und nu
   Funktionen: `fxSpeed`, `kidScale`. Werte: `FX`.
 - `src/state/game.js`: Spielzustand (PR 14a/b): Held, Gold, Edelsteine, Merker fürs Speichern; Spielfigur P, geparkte Fahrzeuge, Kamera, Verschieben, Tasten.
   Funktionen: `setGold`, `setGems`, `setLootDirty`, `setHeroDirty`, `setReady`, `setSaving`, `setFrozen`, `setDiskLock`, `setTraveling`, `setPaused`, `setToolV`, `setTask`, `setTalkLock`, `setEnergy`, `setFound`, `setHidden`, `setProps`, `setTracks`, `setZips`, `setMatGot`, `setPzGot`. Werte: `P`, `parked`, `cam`, `pan`, `keys`. Zustand (`export let`): `hero`, `gold`, `gems`, `lootDirty`, `heroDirty`, `ready`, `saving`, `frozen`, `diskLock`, `traveling`, `paused`, `tool`, `task`, `talkLock`, `energy`, `found`, `hidden`, `props`, `tracks`, `zips`, `matGot`, `pzGot`.
+- `src/state/hero.js`: Zustand rund um den Helden (Aufräumen B, Schritt 4): Auftrag, Hinweise, Handwerkzeug, Hubschrauber-Last, nächster Fund, gezeigte Leuchtmarke.
+  Funktionen: `setQuest`, `setQShown`, `setQDoneT`, `setBannerT`, `setHandT`, `setHandHint`, `setHeliLoad`, `setNearF`, `setNearD`, `setNearT`, `setMkShown`. Zustand (`export let`): `quest`, `qShown`, `qDoneT`, `bannerT`, `handT`, `handHint`, `heliLoad`, `nearF`, `nearD`, `nearT`, `mkShown`.
 - `src/state/home.js`: Heimat beim Laden: Bäume und Wolken der Heimatwelt (fester Zufallsstrom rng(20261004)) und ihre Kopien für die Rückkehr.
   Werte: `HOME_T`, `HOME_C`, `trees`, `clouds`.
 - `src/state/learn.js`: Lernkern-Zustand (Aufräumen B, Schritt 1): aktuelle Aufgabe, wartende Aktion, Akku-Anzeige, Faktenstand, Schulstand, Wiederholung und Abwechslung.
