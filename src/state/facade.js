@@ -1,4 +1,4 @@
-// Übergangsfassade ST (ADR 0001 Punkt 9): ein Objekt mit get/set je neu zugewiesenem Namen, der aus legacy.js umgezogen ist (Welt: world.js, Spielzustand: game.js, Lernkern: learn.js, Rätsel: puzzles.js).
+// Übergangsfassade ST (ADR 0001 Punkt 9): ein Objekt mit get/set je neu zugewiesenem Namen, der aus legacy.js umgezogen ist (Welt: world.js, Spielzustand: game.js, Lernkern: learn.js, Rätsel: puzzles.js, Sitzung: session.js).
 // app/wire.js schreibt x als ST.x (Codemod, tools/arch/codemod.mjs). Lesen gibt den aktuellen Wert des Moduls, Schreiben ruft den Setter.
 // Name ST statt G: G ist die Schwerkraft (core/world/const.js). Die Fassade bleibt, bis der Zustand aus app/wire.js nach state/ gezogen ist (Aufräumen B, migration-plan.md).
 import { BIO, STR, CRE, PICKS, PADS, DECO, EGGS, LOOT, DROPS, stI, NT0, NC0, seen, eggGot, lootGot, orbGot,
@@ -6,8 +6,9 @@ import { BIO, STR, CRE, PICKS, PADS, DECO, EGGS, LOOT, DROPS, stI, NT0, NC0, see
 import { gold, gems, lootDirty, heroDirty, setGold, setGems, setLootDirty, setHeroDirty, ready, saving, frozen, diskLock, traveling, paused, tool, task, talkLock, setReady, setSaving, setFrozen, setDiskLock, setTraveling, setPaused, setToolV, setTask, setTalkLock, energy, found, hidden, props, tracks, zips, matGot, pzGot, setEnergy, setFound, setHidden, setProps, setTracks, setZips, setMatGot, setPzGot } from './game.js';
 import { qcur, pending, battShown, battLow, warnS, FS, lastF, lastDom, setQcur, setPending, setBattShown, setBattLow, setWarnS, setFS, setLastF, setLastDom } from './learn.js';
 import { pzc, pzTm, doorQ, SCQ, setPzc, setPzTm, setDoorQ, setSCQ } from './puzzles.js';
+import { lefty, DAY, dayT, LIM, campT, newsOpen, parStore, parStum, tafTab, bakIn, setLefty, setDAY, setDayT, setLIM, setCampT, setNewsOpen, setParStore, setParStum, setTafTab, setBakIn } from './session.js';
 
-/** @type {{ BIO: any[], STR: any[], CRE: any[], PICKS: any[], PADS: any[], DECO: any[], EGGS: any[], LOOT: any[], DROPS: any[], stI: number, NT0: number, NC0: number, seen: Record<string, any>, eggGot: Record<string, any>, lootGot: Record<string, any>, orbGot: Record<string, any>, gold: number, gems: number, lootDirty: boolean, heroDirty: boolean, ready: boolean, saving: boolean, frozen: boolean, diskLock: boolean, traveling: boolean, paused: boolean, tool: any, task: any, talkLock: number, energy: number, found: any, hidden: any[], props: any[], tracks: any[], zips: any[], matGot: any, pzGot: any, qcur: any, pending: any, battShown: number, battLow: boolean, warnS: number, FS: any, lastF: string, lastDom: string, pzc: any, pzTm: any[], doorQ: any, SCQ: any }} */
+/** @type {{ BIO: any[], STR: any[], CRE: any[], PICKS: any[], PADS: any[], DECO: any[], EGGS: any[], LOOT: any[], DROPS: any[], stI: number, NT0: number, NC0: number, seen: Record<string, any>, eggGot: Record<string, any>, lootGot: Record<string, any>, orbGot: Record<string, any>, gold: number, gems: number, lootDirty: boolean, heroDirty: boolean, ready: boolean, saving: boolean, frozen: boolean, diskLock: boolean, traveling: boolean, paused: boolean, tool: any, task: any, talkLock: number, energy: number, found: any, hidden: any[], props: any[], tracks: any[], zips: any[], matGot: any, pzGot: any, qcur: any, pending: any, battShown: number, battLow: boolean, warnS: number, FS: any, lastF: string, lastDom: string, pzc: any, pzTm: any[], doorQ: any, SCQ: any, lefty: boolean, DAY: any, dayT: number, LIM: number, campT: any, newsOpen: any, parStore: string, parStum: any[], tafTab: string, bakIn: any }} */
 export const ST={
   get BIO(){ return BIO; }, set BIO(v){ setBIO(v); },
   get STR(){ return STR; }, set STR(v){ setSTR(v); },
@@ -57,5 +58,15 @@ export const ST={
   get pzc(){ return pzc; }, set pzc(v){ setPzc(v); },
   get pzTm(){ return pzTm; }, set pzTm(v){ setPzTm(v); },
   get doorQ(){ return doorQ; }, set doorQ(v){ setDoorQ(v); },
-  get SCQ(){ return SCQ; }, set SCQ(v){ setSCQ(v); }
+  get SCQ(){ return SCQ; }, set SCQ(v){ setSCQ(v); },
+  get lefty(){ return lefty; }, set lefty(v){ setLefty(v); },
+  get DAY(){ return DAY; }, set DAY(v){ setDAY(v); },
+  get dayT(){ return dayT; }, set dayT(v){ setDayT(v); },
+  get LIM(){ return LIM; }, set LIM(v){ setLIM(v); },
+  get campT(){ return campT; }, set campT(v){ setCampT(v); },
+  get newsOpen(){ return newsOpen; }, set newsOpen(v){ setNewsOpen(v); },
+  get parStore(){ return parStore; }, set parStore(v){ setParStore(v); },
+  get parStum(){ return parStum; }, set parStum(v){ setParStum(v); },
+  get tafTab(){ return tafTab; }, set tafTab(v){ setTafTab(v); },
+  get bakIn(){ return bakIn; }, set bakIn(v){ setBakIn(v); }
 };

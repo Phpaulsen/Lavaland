@@ -23,9 +23,11 @@ export const RHY=[['Haus','haus','Maus','maus'],['Fisch','fisch','Tisch','tisch'
 /** Reimwort je Wort, in beide Richtungen. */
 export const RHYW=/** @type {Record<string, {ic: string, to: string}>} */ ({}); RHY.forEach(function(r){ RHYW[r[0]]={ic:r[1],to:r[2]}; RHYW[r[2]]={ic:r[3],to:r[0]}; });
 export const LETTERS='AEIOUMLRSTNFBHWKDP', CASES='ABDEFGHLMNRT';
+/** Bildschlüssel zu einem Wort aus WORDS. @param {string} w @returns {string} */
+export function icOf(w){ const wd=WORDS.find(function(x){ return x.w===w; }); return wd?wd.ic:''; }
 /** Fakten je Fachgebiet und Stufe, in Schulbuch-Reihenfolge. @type {Record<Domain, string[][]>} */
 export const STAGES=(function(){
-  const m=/** @type {string[][]} */ ([[],[],[],[]]), l=/** @type {string[][]} */ ([[],[],[]]);
+  const m=/** @type {string[][]} */ ([[],[],[],[]]), l=/** @type {string[][]} */ ([[],[],[],[]]);
   for(let n=1;n<=10;n++) m[n<=6?0:1].push('count:'+n);
   for(let a=1;a<=9;a++) for(let b=1;b<=9;b++){ const s=a+b; if(s<=5) m[0].push(a+'+'+b); else if(s<=10) m[1].push(a+'+'+b); else m[3].push(a+'+'+b); }
   for(let a=2;a<=10;a++) for(let b=1;b<a;b++) m[a<=5?0:1].push(a+'-'+b);
@@ -35,6 +37,8 @@ export const STAGES=(function(){
   Object.keys(RHYW).forEach(function(w){ l[0].push('rhy:'+w); });
   WORDS.forEach(function(wd){ l[0].push('anlaut:'+wd.w); l[2].push('word:'+wd.w); });
   CASES.split('').forEach(function(c){ l[1].push('case:'+c); });
+  /* Wort lesen: Das Wort steht da und wird nicht vorgelesen, dazu drei Bilder. Eigene Stufe am Ende, damit die Reihenfolge der älteren Fakten bleibt. */
+  WORDS.forEach(function(wd){ l[3].push('lies:'+wd.w); });
   /* Zahlzerlegung (Zahlenhaus): 4 und 5 zuerst, dann 6 bis 10. Die Zehnerfreunde sind die Grundlage für den Zehnerübergang. */
   for(let n=4;n<=10;n++) for(let a=1;a<n;a++) m[n<=5?0:1].push('zl:'+n+':'+a);
   /* Blitzblick: Punkte im Zehnerfeld kurz sehen und ohne Abzählen erkennen (Kraft der 5). */
@@ -44,7 +48,7 @@ export const STAGES=(function(){
   return {m:m,l:l};
 })();
 /** @param {string} k Faktschlüssel @returns {Domain} */
-export function fDom(k){ return /^(anlaut|case|word|syl|rhy):/.test(k)?'l':'m'; }
+export function fDom(k){ return /^(anlaut|case|word|lies|syl|rhy):/.test(k)?'l':'m'; }
 /** Stufe eines Fakts in STAGES, 0 wenn unbekannt. @param {string} k @returns {number} */
 export function fStage(k){ const d=fDom(k), S=STAGES[d]; for(let i=0;i<S.length;i++) if(S[i].indexOf(k)>=0) return i; return 0; }
 /** Aufgabenart (add, sub, count, syl …) für die Abwechslung. @param {string} k @returns {string} */
@@ -60,6 +64,7 @@ export function fName(k){
   if((m=/^anlaut:(.+)$/.exec(k))) return 'der Anfang von '+m[1];
   if((m=/^syl:(.+)$/.exec(k))) return 'die Silben von '+m[1];
   if((m=/^rhy:(.+)$/.exec(k))) return 'der Reim auf '+m[1];
+  if((m=/^lies:(.+)$/.exec(k))) return 'das Wort '+m[1]+' lesen';
   if((m=/^case:(.)$/.exec(k))) return 'das kleine '+m[1].toLowerCase();
   return 'das Wort '+k.slice(5);
 }

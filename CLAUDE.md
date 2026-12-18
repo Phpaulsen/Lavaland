@@ -34,7 +34,7 @@ BROWSER=firefox node tests/smoke.mjs  # Firefox zählt: Darin spielt das Kind
 
 - **Spielstand nie brechen.** Namen in `src/persistence/keys.js` nie ändern. Formate nur rückwärtskompatibel; neue Daten bekommen neue Schlüssel.
 - **Welt-Determinismus und Zufallsreihenfolge.** Gleicher Seed, gleiche Welt. Neue Dinge bekommen einen eigenen Zufallsstrom; die Reihenfolge der Zufallsaufrufe bleibt.
-- **Golden-Master-Fixtures (`tests/fixtures/`) werden nie aktualisiert.** Wird `golden.mjs` rot, ist die Änderung falsch. Einzige Ausnahme: ausdrücklich verhaltensändernde Streich-PRs, die jeden geänderten Hash im PR-Text nennen (ADR 0001).
+- **Golden-Master-Fixtures (`tests/fixtures/`) werden nie aktualisiert.** Wird `golden.mjs` rot, ist die Änderung falsch. Einzige Ausnahme: ausdrücklich verhaltensändernde Streich-PRs, die jeden geänderten Hash im PR-Text nennen (ADR 0001). Neue Lernfakten brauchen keine Ausnahme: Sie sind erlaubt, solange kein alter Fakt seinen Hash ändert (ADR 0001, Nachtrag 18.12.2026).
 - **Fehlerschutz.** Das nächste Bild wird zuerst bestellt; Nebensysteme laufen über `safe()`, nach drei Fehlern schaltet sich nur das eine ab.
 - **CSP** in `src/index.html` bleibt: keine fremden Quellen, kein `eval` im Produktionsbuild.
 - **Größenbudget** 530 KB roh, 178 KB gzip, Produktionsbuild minifiziert (ADR 0003; Ratsche: nach Streich-PRs senken, nie still anheben).

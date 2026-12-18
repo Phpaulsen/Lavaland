@@ -10,7 +10,9 @@
 //              Top-Level-Namen, die von der Weltgenerierung erreichbare Funktionen schreiben (Liste: analyze.mjs --json, gen.writes).
 //   speichern  Die Eingabe-Sicherung wird in IndexedDB und localStorage gelegt, das Spiel startet daraus (Erde, Mond, alte Formate v4,
 //              leerer Speicher, Import über „Spielstand laden“). Danach schreiben alle Speicherfunktionen einmal, und die Sicherung bakMake() wird je Teil gehasht.
-//   generatoren  Je Rätseltyp und Stufe 0–9 zwanzig Rätsel (T.make), je Lernfakt eine Aufgabe (mkQ), mit Math.random = rng(99).
+//   generatoren  Je Rätseltyp und Stufe 0–9 zwanzig Rätsel (T.make) mit Math.random = rng(99+Stufe), je Lernfakt eine Aufgabe (mkQ) mit eigenem Zufallsstrom.
+//              Lernfakten sind append-only (ADR 0001, Nachtrag 18.12.2026): Ein neuer Fakt ohne Eintrag in golden.json ist erlaubt und wird gemeldet,
+//              ein geänderter oder fehlender alter Fakt ist rot.
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
@@ -216,9 +218,8 @@ async function run() {
   res.generatoren = await fresh.page.evaluate(() => window.__ev(`(async function(){
     const o={};
     for(const T of PZT) for(let lv=0;lv<10;lv++){ Math.random=rng(99+lv); const a=[]; for(let i=0;i<20;i++) a.push(T.make(lv)); o['pz '+T.id+' '+lv]=await window.__gm(a); }
-    Math.random=rng(99); const ks=STAGES.m.concat(STAGES.l).flat();
-    for(let i=0;i<ks.length;i+=25){ const a=[]; for(const k of ks.slice(i,i+25)) a.push(mkQ(k)); o['mkQ '+ks[i]+' …']=await window.__gm(a); }
-    o['mkQ Anzahl']=String(ks.length);
+    // Je Lernfakt ein eigener Zufallsstrom aus dem Faktschlüssel: Neue Fakten ändern keinen alten Hash, egal wo sie in STAGES stehen.
+    for(const k of STAGES.m.concat(STAGES.l).flat()){ let h=2166136261; for(let i=0;i<k.length;i++) h=Math.imul(h^k.charCodeAt(i),16777619); Math.random=rng(h>>>0); o['mkQ '+k]=await window.__gm(mkQ(k)); }
     return o;
   })()`));
 
@@ -240,11 +241,13 @@ async function run() {
   return res;
 }
 
+const added = [];
 function diff(a, b, p = '') {
   const out = [];
   for (const k of new Set([...Object.keys(a || {}), ...Object.keys(b || {})])) {
     const x = a && a[k], y = b && b[k];
     if (x && typeof x === 'object' && y && typeof y === 'object') out.push(...diff(x, y, p + k + ' / '));
+    else if (x === undefined && /^generatoren \/ mkQ /.test(p + k)) added.push(k.slice(4));
     else if (x !== y) out.push(p + k + ': erwartet ' + x + ', jetzt ' + y);
   }
   return out;
@@ -262,7 +265,8 @@ try {
     } else {
       const d = diff(JSON.parse(fs.readFileSync(EXP, 'utf8')), res);
       if (d.length) { console.log('FAIL Golden Master weicht ab (' + d.length + '):\n  ' + d.slice(0, 40).join('\n  ') + (d.length > 40 ? '\n  …' : '')); process.exitCode = 1; }
-      else console.log('ok   Golden Master gleich: ' + n(res) + ' Hashes (' + Math.round((Date.now() - t) / 1000) + ' s)');
+      if (added.length) console.log('neu  ' + added.length + ' Lernfakten ohne Eintrag in golden.json (erlaubt): ' + added.slice(0, 12).join(', ') + (added.length > 12 ? ' …' : ''));
+      if (!d.length) console.log('ok   Golden Master gleich: ' + n(res) + ' Hashes (' + Math.round((Date.now() - t) / 1000) + ' s)');
     }
   }
 } finally { await browser.close(); srv.close(); }
