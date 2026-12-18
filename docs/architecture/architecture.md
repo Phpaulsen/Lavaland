@@ -53,10 +53,11 @@ Wurzel: `index.html` (gebaut), `sw.js` (Offline-Cache, Version `CACHE`), `manife
 | `src/render/vehicles.js` | Fahrzeuge und Held malen: Kopf, Kind, Fallschirm, Auto, Bagger, Radlader, Kipper, Tunnelbohrer, Rakete, Flugzeug, Lore, U-Boot, Ballon, Hubschrauber, Boot, Käfer, Seilrutschen … |
 | `src/render/winter.js` | Winter malen: Schneemänner, Yeti, Drachen, Iglu, Lift mit Gondeln, Skifahrer, Schneeball-Rolle, Figuren am Berg, Schneebälle, Feuerwerk und Schneefall. |
 | `src/render/world.js` | Die große Welt malen: Stimmung, Pflanzen, Deko, Sprungpilze, Geheimnisse, Planeten, Werkstatt, Aufzug, Maschinen und Leuchtmarken in der Tiefe. |
-| `src/state/facade.js` | Übergangsfassade ST (ADR 0001 Punkt 9): ein Objekt mit get/set je neu zugewiesenem Namen, der aus legacy.js umgezogen ist (Welt: world.js, Spielzustand: game.js). |
+| `src/state/facade.js` | Übergangsfassade ST (ADR 0001 Punkt 9): ein Objekt mit get/set je neu zugewiesenem Namen, der aus legacy.js umgezogen ist (Welt: world.js, Spielzustand: game.js, Lernkern … |
 | `src/state/fx.js` | Wirkungen auf die Spielfigur: laufende Effekte (Rutschen, Scharf, Zucker, Riesig, Winzig …), Tempo und Größe daraus. |
 | `src/state/game.js` | Spielzustand (PR 14a/b): Held, Gold, Edelsteine, Merker fürs Speichern; Spielfigur P, geparkte Fahrzeuge, Kamera, Verschieben, Tasten. |
 | `src/state/home.js` | Heimat beim Laden: Bäume und Wolken der Heimatwelt (fester Zufallsstrom rng(20261004)) und ihre Kopien für die Rückkehr. |
+| `src/state/learn.js` | Lernkern-Zustand (Aufräumen B, Schritt 1): aktuelle Aufgabe, wartende Aktion, Akku-Anzeige, Faktenstand, Schulstand, Wiederholung und Abwechslung. |
 | `src/state/progress.js` | Fortschritt: Höhengrenze der Rakete, nächstes unentdecktes Land, Land mit noch verstecktem Ei. |
 | `src/state/queries.js` | Weltabfragen: Boden, fest, Mond, brennt, Säulenoberkante, Boden unter einem Punkt, Oberfläche, Zelle setzen. |
 | `src/state/realm.js` | Aktuelle Welt: Erde oder Mond/Planet (realm), ihre Breite und Lage im Gitter, Randspalten. |
@@ -147,14 +148,14 @@ Zeile importiert Spalte: Zahl = Importe heute, · = erlaubt und ungenutzt, leer 
 | von \ nach | core | state | persistence | log | audio | systems | render | ui | app | testing |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **core** | 21 |  |  |  |  |  |  |  |  |  |
-| **state** | 13 | 13 |  |  |  |  |  |  |  |  |
+| **state** | 13 | 14 |  |  |  |  |  |  |  |  |
 | **persistence** | 1 | 5 | 4 |  |  |  |  |  |  |  |
 | **log** | 1 |  |  | · |  |  |  |  |  |  |
 | **audio** | · |  |  |  | · |  |  |  |  |  |
 | **systems** | 29 | 54 |  |  | 15 | 2 |  |  |  |  |
 | **render** | 12 | 18 |  |  |  |  | · |  |  |  |
 | **ui** | 15 | 22 |  |  | 8 |  | · | 2 |  |  |
-| **app** | 21 | 14 | 7 | 1 | 2 | 21 | 7 | 17 | 1 |  |
+| **app** | 21 | 15 | 7 | 1 | 2 | 21 | 7 | 17 | 1 |  |
 | **testing** | · | · | · | · | · | · | · | · | · | · |
 | **main** | · | · | · | · | · | · | · | · | 1 | · |
 <!-- /doc.mjs -->
@@ -212,7 +213,7 @@ Erzeugt aus den Exporten. `export let` ist Zustand, den das Modul besitzt und nu
 
 #### state
 
-- `src/state/facade.js`: Übergangsfassade ST (ADR 0001 Punkt 9): ein Objekt mit get/set je neu zugewiesenem Namen, der aus legacy.js umgezogen ist (Welt: world.js, Spielzustand: game.js).
+- `src/state/facade.js`: Übergangsfassade ST (ADR 0001 Punkt 9): ein Objekt mit get/set je neu zugewiesenem Namen, der aus legacy.js umgezogen ist (Welt: world.js, Spielzustand: game.js, Lernkern …
   Werte: `ST`.
 - `src/state/fx.js`: Wirkungen auf die Spielfigur: laufende Effekte (Rutschen, Scharf, Zucker, Riesig, Winzig …), Tempo und Größe daraus.
   Funktionen: `fxSpeed`, `kidScale`. Werte: `FX`.
@@ -220,6 +221,8 @@ Erzeugt aus den Exporten. `export let` ist Zustand, den das Modul besitzt und nu
   Funktionen: `setGold`, `setGems`, `setLootDirty`, `setHeroDirty`, `setReady`, `setSaving`, `setFrozen`, `setDiskLock`, `setTraveling`, `setPaused`, `setToolV`, `setTask`, `setTalkLock`, `setEnergy`, `setFound`, `setHidden`, `setProps`, `setTracks`, `setZips`, `setMatGot`, `setPzGot`. Werte: `P`, `parked`, `cam`, `pan`, `keys`. Zustand (`export let`): `hero`, `gold`, `gems`, `lootDirty`, `heroDirty`, `ready`, `saving`, `frozen`, `diskLock`, `traveling`, `paused`, `tool`, `task`, `talkLock`, `energy`, `found`, `hidden`, `props`, `tracks`, `zips`, `matGot`, `pzGot`.
 - `src/state/home.js`: Heimat beim Laden: Bäume und Wolken der Heimatwelt (fester Zufallsstrom rng(20261004)) und ihre Kopien für die Rückkehr.
   Werte: `HOME_T`, `HOME_C`, `trees`, `clouds`.
+- `src/state/learn.js`: Lernkern-Zustand (Aufräumen B, Schritt 1): aktuelle Aufgabe, wartende Aktion, Akku-Anzeige, Faktenstand, Schulstand, Wiederholung und Abwechslung.
+  Funktionen: `setQcur`, `setPending`, `setBattShown`, `setBattLow`, `setWarnS`, `setFS`, `setLastF`, `setLastDom`. Werte: `retry`. Zustand (`export let`): `qcur`, `pending`, `battShown`, `battLow`, `warnS`, `FS`, `SCH`, `lastF`, `lastDom`, `kindHist`.
 - `src/state/progress.js`: Fortschritt: Höhengrenze der Rakete, nächstes unentdecktes Land, Land mit noch verstecktem Ei.
   Funktionen: `skyLim`, `nextLand`, `eggLand`.
 - `src/state/queries.js`: Weltabfragen: Boden, fest, Mond, brennt, Säulenoberkante, Boden unter einem Punkt, Oberfläche, Zelle setzen.
