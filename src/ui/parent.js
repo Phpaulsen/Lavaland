@@ -235,7 +235,7 @@ export function fLabelWith(PV,k){
   if((m=/^fb:(\d+)$/.exec(k))) return m[1]+' Punkte (Blitzblick)';
   if((m=/^nb:([+-]):(\d+)$/.exec(k))) return m[1]==='+'?m[2]+' → ?':'? ← '+m[2];
   if((m=/^count:(\d+)$/.exec(k))) return m[1]+' Sterne zählen';
-  if((m=/^(anlaut|syl|rhy|word|case):(.+)$/.exec(k))) return ({anlaut:'Anlaut ',syl:'Silben ',rhy:'Reim auf ',word:'Wort ',case:'Klein zu '})[m[1]]+m[2];
+  if((m=/^(anlaut|syl|rhy|word|lies|case):(.+)$/.exec(k))) return ({anlaut:'Anlaut ',lies:'Lesen ',syl:'Silben ',rhy:'Reim auf ',word:'Wort ',case:'Klein zu '})[m[1]]+m[2];
   return k;
 }
 /** @param {Port} PV @param {any} qs */

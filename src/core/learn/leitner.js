@@ -18,7 +18,7 @@ export function schoolOkWith(SCH,k,s){
   if(fDom(k)==='m') return s<=SCH.zr;
   if(k.indexOf('syl:')===0||k.indexOf('rhy:')===0) return true;
   const v=k.slice(k.indexOf(':')+1).toUpperCase();
-  if(k.indexOf('word:')===0) return v.split('').every(function(c){ return SCH.l.indexOf(c)>=0; });
+  if(k.indexOf('word:')===0||k.indexOf('lies:')===0) return v.split('').every(function(c){ return SCH.l.indexOf(c)>=0; });
   return SCH.l.indexOf(v.charAt(0))>=0;
 }
 /* Eine Stufe öffnet die nächste, wenn 60 % ihrer Fakten mindestens in Fach 2 sind, oder sofort, wenn die letzten vier neuen Fakten alle auf Anhieb und schnell saßen (Einstufung). */
