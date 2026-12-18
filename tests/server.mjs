@@ -9,8 +9,6 @@ export const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'
 export const TESTPAGE = path.join(ROOT, 'dist', 'index.test.html');
 const ANCHOR = "document.addEventListener('visibilitychange',function(){ if(document.hidden) saveGame(false); });";
 const BUNDLE = /\n([ \t]*)document\.addEventListener\("visibilitychange", function\(\) \{\n[ \t]*if \(document\.hidden\) saveGame\(false\);\n[ \t]*\}\);/;
-// Seit ADR 0003 ist index.html auf main minifiziert: dieselbe Stelle in einer Zeile.
-const MINI = 'document.addEventListener("visibilitychange",function(){document.hidden&&saveGame(!1)});';
 const HOOK = 'window.__ev=function(s){return eval(s);};';
 const TYPES = { '.html': 'text/html', '.json': 'application/json', '.js': 'text/javascript', '.png': 'image/png', '.woff2': 'font/woff2', '.ogg': 'audio/ogg' };
 
@@ -31,10 +29,10 @@ export function serve(extra = {}) {
       if (p.endsWith('/index.html') && net.status) { r.writeHead(net.status); r.end(); return; }
       if (p === '/index.html' && !b.toString().includes('window.__ev')) throw new Error('dist/index.test.html ohne Testzugang, bitte node tools/build.mjs');
       if (extra[p] && p.endsWith('/index.html')) {
-        // Vor PR 1 steht die Stelle so im Quelltext, ab PR 1 kommt main aus esbuild und ist neu formatiert (BUNDLE), ab ADR 0003 minifiziert (MINI).
-        const s = b.toString(), hits = s.split(ANCHOR).length - 1, m = s.match(new RegExp(BUNDLE.source, 'g')), mini = s.split(MINI).length - 1;
-        if (hits + (m ? m.length : 0) + mini !== 1) throw new Error('Testanker in index.html nicht genau einmal');
-        b = Buffer.from(hits ? s.replace(ANCHOR, HOOK + '\n' + ANCHOR) : mini ? s.replace(MINI, () => HOOK + MINI) : s.replace(BUNDLE, (a, ind) => '\n' + ind + HOOK + a));
+        // Vor PR 1 steht die Stelle so im Quelltext, ab PR 1 kommt main aus esbuild und ist neu formatiert (BUNDLE).
+        const s = b.toString(), hits = s.split(ANCHOR).length - 1, m = s.match(new RegExp(BUNDLE.source, 'g'));
+        if (hits + (m ? m.length : 0) !== 1) throw new Error('Testanker in index.html nicht genau einmal');
+        b = Buffer.from(hits ? s.replace(ANCHOR, HOOK + '\n' + ANCHOR) : s.replace(BUNDLE, (a, ind) => '\n' + ind + HOOK + a));
       }
       const send = () => { r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); r.end(b); };
       if (p.endsWith('/index.html') && net.delay) setTimeout(send, net.delay); else send();
