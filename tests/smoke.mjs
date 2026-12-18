@@ -589,6 +589,19 @@ test('Dreimal am Tag falsch: Fakt ruht bis morgen', async ({ ev }) => {
   if (r[1] !== 1) throw new Error('Geparkter Fakt nicht morgen fällig: ' + r[1]);
 });
 
+test('Nichts fällig: Neues statt immer derselben paar Fakten (Protokoll 18.12.)', async ({ ev }) => {
+  const r = await ev(`(function(){
+    var bak=JSON.stringify(FS), lf=lastF, seen={}, n=0;
+    FS={v:1,u:{m:0,l:0},f:{},nd:0,nn:{m:0,l:0},ft:{m:0,l:0}}; retry.length=0;
+    for(var i=0;i<150;i++){ var k=pickFact0(); lastF=k; factDone({f:k},'ok',false); if(i>=90){ if(!seen[k]) n++; seen[k]=1; } }
+    var u=[FS.u.m,FS.u.l];
+    FS=JSON.parse(bak); lastF=lf; retry.length=0; saveFacts();
+    return [n,u];
+  })()`);
+  if (r[0] < 40) throw new Error('Nur ' + r[0] + ' verschiedene Fakten in 60 Aufgaben');
+  if (!(r[1][0] > 0 && r[1][1] > 0)) throw new Error('Keine Stufe aufgestiegen: ' + r[1]);
+});
+
 test('Rätsel aus der Welt bleibt nach dem Antippen offen (kein Geister-Klick)', async ({ ev, page }) => {
   // Die Kamera schaut tiefer, damit die Maschine oben im Bild über dem Rätselblatt steht. Dort trifft der Klick nach dem Loslassen den Hintergrund, der das Fenster schließt.
   await ev("OVS.forEach(o=>o.hidden=true); ST.paused=false; setTool(null,true); setMode('walk'); var m=MACH.find(m=>m.y===m.y); P.x=m.x+20; P.y=m.y; P.vx=P.vy=0; window.__m=m; window.__po=0; if(!window.__pzO){ window.__pzO=pzOpen; pzOpen=function(x){ __po++; return __pzO(x); }; } window.__pan=setInterval(function(){ pan.y=380; },10)");

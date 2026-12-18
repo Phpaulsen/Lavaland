@@ -15584,7 +15584,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         }
         let open = 0;
         for (const k in LK.FS.f) if (fDom(k) === d && LK.FS.f[k][0] === 1) open++;
-        if (fresh.length && LK.FS.nn[d] < NEWDAY && open < 4) {
+        if (fresh.length && (LK.FS.nn[d] < NEWDAY || p) && open < 4) {
           const top = fresh.filter(function(x) {
             return x[1] === LK.FS.u[d];
           }), pool = top.length && Math.random() < 0.7 ? top : fresh;
@@ -15602,7 +15602,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
       any.sort(function(a, b) {
         return LK.FS.f[a][1] - LK.FS.f[b][1];
       });
-      return any[LK.ri(0, Math.min(4, any.length - 1))];
+      return any[LK.ri(0, Math.min(11, any.length - 1))];
     }
     return STAGES.m[0][LK.ri(0, STAGES.m[0].length - 1)];
   }

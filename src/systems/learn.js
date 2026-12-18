@@ -74,7 +74,9 @@ export function pickFact0With(LK){
         return dv[LK.ri(0,Math.min(2,dv.length-1))];
       }
       let open=0; for(const k in LK.FS.f) if(fDom(k)===d&&LK.FS.f[k][0]===1) open++;
-      if(fresh.length&&LK.FS.nn[d]<NEWDAY&&open<4){
+      /* Die Tagesgrenze für Neues gilt nur, solange noch etwas fällig ist. Ist nichts mehr fällig (zweiter Durchgang), kommt lieber Neues
+         als immer dieselben fünf Fakten früh wiederholt (Protokoll 18.12.: rund 100 Aufgaben aus 6 Fakten, alle gekonnt). */
+      if(fresh.length&&(LK.FS.nn[d]<NEWDAY||p)&&open<4){
         /* Meist aus der höchsten offenen Stufe, damit nach der Einstufung nicht das längst Gekonnte drankommt. */
         const top=fresh.filter(function(x){ return x[1]===LK.FS.u[d]; }), pool=top.length&&Math.random()<.7?top:fresh;
         const pv=LK.mixPrefer(pool.map(function(x){ return x[0]; }));
@@ -84,7 +86,8 @@ export function pickFact0With(LK){
   }
   /* Nichts fällig und nichts Neues: früh wiederholen, ohne dass das Fach steigt. */
   const any=Object.keys(LK.FS.f).filter(function(k){ return k!==LK.lastF&&!LK.fParked(k,today); });
-  if(any.length){ any.sort(function(a,b){ return LK.FS.f[a][1]-LK.FS.f[b][1]; }); return any[LK.ri(0,Math.min(4,any.length-1))]; }
+  /* Aus den zwölf am frühesten fälligen, damit nicht immer dieselben fünf drankommen. */
+  if(any.length){ any.sort(function(a,b){ return LK.FS.f[a][1]-LK.FS.f[b][1]; }); return any[LK.ri(0,Math.min(11,any.length-1))]; }
   return STAGES.m[0][LK.ri(0,STAGES.m[0].length-1)];
 }
 /* how: 'ok' beim ersten Versuch, 'ok2' beim zweiten Versuch am Ziffernblock, 'miss' falsch. */
