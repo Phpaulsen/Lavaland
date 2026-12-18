@@ -22,6 +22,7 @@ import { BOXD, NEWDAY, FASTMS, schoolOkWith, fUnlockWith, mixPreferWith, fParked
 import { mkQWith, mkSeqWith } from '../core/learn/tasks.js';
 import { g0, grid, stamp, LIFE, zS1, z4, zS2, zS3, grow0, rA, rB, rD, rH, rC, mtop, bio, bio2, bmx, bix, noCave, liqM, liqY } from '../state/world.js';
 import { ST } from '../state/facade.js';
+import { OPT } from '../state/session.js';
 import { SCH, retry, kindHist } from '../state/learn.js';
 import { hero, P, parked, cam, pan, keys } from '../state/game.js';
 import { ERRK, SAVEKEY, K_HERO, K_FINDS, K_SKILL, K_FACTS, K_SCHOOL, K_LIMIT, K_DAY, K_REALM, K_FOG, K_MARKS, K_MUTE, K_LEFTY, K_NEWS, K_BAK_AT, K_VOICE, K_VMISS, K_OPT, realmKey } from '../persistence/keys.js';
@@ -95,7 +96,7 @@ const SP={
 /* Port für persistence/transfer.js (Spielstand umziehen): Speichern, Ton, aktuelle Welt, bakIn (setzt bakPick), Herzschlag-Schlüssel aus log/. */
 const TP={
   get realm(){ return realm; },
-  get bakIn(){ return bakIn; }, set bakIn(v){ bakIn=v; },
+  get bakIn(){ return ST.bakIn; }, set bakIn(v){ ST.bakIn=v; },
   idbDo,
   tone,
   get K_ALIVE(){ return K_ALIVE; },
@@ -165,7 +166,7 @@ window.addEventListener('error',function(e){ if(e&&e.message) errAdd(e.message,(
 window.addEventListener('unhandledrejection',function(e){ const r=e&&e.reason; errAdd('Promise: '+(r&&r.message||r),''); });
 const cv=$('c'); let ctx=cv.getContext('2d');
 /* Elternoptionen: Höhlenmonster an/aus, ruhige Darstellung (wie „Bewegung reduzieren“ im System). */
-let OPT={mon:true,calm:false}; try{ const o=JSON.parse(localStorage.getItem(K_OPT)||'{}')||{}; OPT.mon=o.mon!==false; OPT.calm=o.calm===true; }catch(_){}
+try{ const o=JSON.parse(localStorage.getItem(K_OPT)||'{}')||{}; OPT.mon=o.mon!==false; OPT.calm=o.calm===true; }catch(_){}
 function optSave(){ return optSaveWith(PF); }
 /* Einstellungen und Leuchtmarken speichern (persistence/prefs.js) */
 const PF={
@@ -1675,7 +1676,7 @@ const CT={
   get $(){ return $; },
   get ghostEl(){ return ghostEl; },
   set ghostEl(v){ ghostEl=v; },
-  get lefty(){ return lefty; },
+  get lefty(){ return ST.lefty; },
   get QI(){ return QI; },
   get DE(){ return DE; },
   flash,
@@ -1694,10 +1695,9 @@ function armGhost(el){ return armGhostWith(CT,el); }
 function tap(el,fn){ return tapWith(CT,el,fn); }
 function hold(id,k){ return holdWith(CT,id,k); }
 const actEl=$('act');
-let lefty=false; try{ lefty=localStorage.getItem(K_LEFTY)==='1'; }catch(_){}
+try{ ST.lefty=localStorage.getItem(K_LEFTY)==='1'; }catch(_){}
 function syncHand(){ return syncHandWith(CT); }
 /* ---------- Spielstand umziehen: Alles aus diesem Browser (Welt, Held, Funde, Einstellungen, Protokoll) als eine Datei. Der Speicher gehört zur Adresse, darum braucht der Umzug vom Artefakt auf eine eigene Seite oder in die Homescreen-App diesen Weg. ---------- */
-let bakIn=null;
 function bakMake(){ return bakMakeWith(TP); }
 function bakDone(ok){ return bakDoneWith(BK,ok); }
 /* Spielstand als Datei sichern und wählen (ui/backup.js) */
@@ -1705,8 +1705,8 @@ const BK={
   get K_BAK_AT(){ return K_BAK_AT; },
   get BAK_MAX(){ return BAK_MAX; },
   get bakOk(){ return bakOk; },
-  get bakIn(){ return bakIn; },
-  set bakIn(v){ bakIn=v; },
+  get bakIn(){ return ST.bakIn; },
+  set bakIn(v){ ST.bakIn=v; },
   get $(){ return $; },
   bakMake,
   flash,
@@ -1738,13 +1738,13 @@ const UB={
   get quest(){ return quest; },
   get QDEF(){ return QDEF; },
   get OPT(){ return OPT; },
-  get lefty(){ return lefty; },
-  set lefty(v){ lefty=v; },
+  get lefty(){ return ST.lefty; },
+  set lefty(v){ ST.lefty=v; },
   get K_LEFTY(){ return K_LEFTY; },
   get K_MUTE(){ return K_MUTE; },
   get DE(){ return DE; },
-  get bakIn(){ return bakIn; },
-  set bakIn(v){ bakIn=v; },
+  get bakIn(){ return ST.bakIn; },
+  set bakIn(v){ ST.bakIn=v; },
   bakLoad,
   bakPick,
   bakSave,
@@ -1873,8 +1873,8 @@ const QZ={
   get MAXE(){ return MAXE; },
   get FS(){ return ST.FS; },
   get MBOX(){ return MBOX; },
-  get tafTab(){ return tafTab; },
-  set tafTab(v){ tafTab=v; },
+  get tafTab(){ return ST.tafTab; },
+  set tafTab(v){ ST.tafTab=v; },
   banner,
   dayAdd,
   doorOpen,
@@ -2140,24 +2140,24 @@ const PV={
   get SCH(){ return SCH; },
   get ZRN(){ return ZRN; },
   get ABC(){ return ABC; },
-  get DAY(){ return DAY; },
+  get DAY(){ return ST.DAY; },
   get LIMS(){ return LIMS; },
-  get LIM(){ return LIM; },
+  get LIM(){ return ST.LIM; },
   get OPT(){ return OPT; },
   get reducedSys(){ return reducedSys; },
   get reduced(){ return reduced; },
-  get newsOpen(){ return newsOpen; },
-  set newsOpen(v){ newsOpen=v; },
+  get newsOpen(){ return ST.newsOpen; },
+  set newsOpen(v){ ST.newsOpen=v; },
   get K_NEWS(){ return K_NEWS; },
   get NEWS(){ return NEWS; },
   get K_BAK_AT(){ return K_BAK_AT; },
-  get parStore(){ return parStore; },
-  set parStore(v){ parStore=v; },
+  get parStore(){ return ST.parStore; },
+  set parStore(v){ ST.parStore=v; },
   get K_VMISS(){ return K_VMISS; },
   get SHEETN(){ return SHEETN; },
   get FS(){ return ST.FS; },
-  get parStum(){ return parStum; },
-  set parStum(v){ parStum=v; },
+  get parStum(){ return ST.parStum; },
+  set parStum(v){ ST.parStum=v; },
   dayLoad,
   errLoad,
   guessed,
@@ -2186,32 +2186,27 @@ const NEWS={v:4,t:'Fahrzeuge, Missionen, Werkzeuge',items:[
   'Neues zum Entdecken: Geysire, Sternschnuppen mit Sternsteinen, Schiffswrack im Inselmeer, Sternwarte zum Sternezählen, Glühwürmchen in der Nacht, Kristallharfe, Vulkanausbruch.',
   'Für Eltern: ruhige Darstellung ohne Wackeln und Blinken (hier unten), Sandbox-Zeit je Fahrzeug und Werkzeug, Tastenkürzel am Rechner (Taste ? zeigt sie).',
   'Unter der Haube: Fehler in einem Teil des Spiels halten nicht mehr das ganze Spiel an, weniger Rechenlast bei vielen Funken.']};
-let newsOpen=null;
 /* Spielstand absichern: Der Stand liegt nur in diesem Browser. Wann zuletzt gesichert wurde und ob der Browser den Speicher schützt, steht hier. */
-let parStore='';
 /* Übungsblatt: Die gerade wackligen Rechenaufgaben (Fach 0 bis 2, Stolperaufgaben zuerst) als Blatt zum Ausdrucken, für Üben mit Stift am Küchentisch. Reicht das nicht für ein Blatt, kommen die nächsten neuen Aufgaben dazu. */
 const SHEETN=16;
 function sheetPrint(stumble){ return sheetPrintWith(PV,stumble); }
-let parStum=[];
 /* ---------- Rechentafel: Alle Plus- und Minusaufgaben bis 20 und die Buchstaben. Die Farbe zeigt, wie gut eine Aufgabe sitzt; 💠 heißt Meisterstein, ⭐ heißt ganz sicher. ---------- */
-let tafTab='p';
 function tafCell(k,t){ return tafCellWith(QZ,k,t); }
 function renderTafel(){ return renderTafelWith(QZ); }
 function openTafel(){ return openTafelWith(QZ); }
 /* Tagesbilanz und Lagerfeuer: Nach einem neuen Ort lädt ein Lagerfeuer zur Pause ein. Weiterspielen ist immer erlaubt. */
-let DAY=null;
 /* Tagesbilanz und Lagerfeuer (systems/day.js) */
 const DY={
-  get DAY(){ return DAY; },
-  set DAY(v){ DAY=v; },
+  get DAY(){ return ST.DAY; },
+  set DAY(v){ ST.DAY=v; },
   get K_DAY(){ return K_DAY; },
-  get dayT(){ return dayT; },
-  set dayT(v){ dayT=v; },
-  get LIM(){ return LIM; },
+  get dayT(){ return ST.dayT; },
+  set dayT(v){ ST.dayT=v; },
+  get LIM(){ return ST.LIM; },
   get $(){ return $; },
   get CAMPGAP(){ return CAMPGAP; },
-  get campT(){ return campT; },
-  set campT(v){ campT=v; },
+  get campT(){ return ST.campT; },
+  set campT(v){ ST.campT=v; },
   get GOLDZ(){ return GOLDZ; },
   get GEMZ(){ return GEMZ; },
   banner,
@@ -2226,14 +2221,12 @@ const DY={
 function dayLoad(){ return dayLoadWith(DY); }
 function daySave(){ return daySaveWith(DY); }
 function dayAdd(k,v){ return dayAddWith(DY,k,v); }
-let dayT=0;
 function dayTick(dt){ return dayTickWith(DY,dt); }
 /* Elternlimit (optional): Ist die eingestellte Zeit erreicht, kommt das Lagerfeuer mit Gute-Nacht-Ansage, danach alle zehn Minuten wieder. Gesperrt wird nichts. */
 const LIMS=[0,20,30,45,60,90];
-let LIM=0; try{ LIM=LIMS.indexOf(+localStorage.getItem(K_LIMIT))>0?+localStorage.getItem(K_LIMIT):0; }catch(_){}
+try{ ST.LIM=LIMS.indexOf(+localStorage.getItem(K_LIMIT))>0?+localStorage.getItem(K_LIMIT):0; }catch(_){}
 function limCheck(){ return limCheckWith(DY); }
 const CAMPGAP=600;
-let campT=null;
 function campSoon(){ return campSoonWith(DY); }
 function plural(n,a,b){ return pluralWith(DY,n,a,b); }
 function openCamp(why){ return openCampWith(DY,why); }
@@ -2252,23 +2245,23 @@ const PB={
   set pgB(v){ pgB=v; },
   get pgMiss(){ return pgMiss; },
   set pgMiss(v){ pgMiss=v; },
-  get tafTab(){ return tafTab; },
-  set tafTab(v){ tafTab=v; },
+  get tafTab(){ return ST.tafTab; },
+  set tafTab(v){ ST.tafTab=v; },
   get parRange(){ return parRange; },
   set parRange(v){ parRange=v; },
   get SCH(){ return SCH; },
   get errLoad(){ return errLoad; },
   get ERRK(){ return ERRK; },
   get K_VMISS(){ return K_VMISS; },
-  get parStum(){ return parStum; },
+  get parStum(){ return ST.parStum; },
   get OPT(){ return OPT; },
   get reduced(){ return reduced; },
   set reduced(v){ reduced=v; },
   get reducedSys(){ return reducedSys; },
-  get LIM(){ return LIM; },
-  set LIM(v){ LIM=v; },
+  get LIM(){ return ST.LIM; },
+  set LIM(v){ ST.LIM=v; },
   get K_LIMIT(){ return K_LIMIT; },
-  get DAY(){ return DAY; },
+  get DAY(){ return ST.DAY; },
   get LOG(){ return LOG; },
   get parDel(){ return parDel; },
   set parDel(v){ parDel=v; },

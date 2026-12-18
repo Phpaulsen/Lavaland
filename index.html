@@ -2393,6 +2393,49 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     SCQ = v;
   }
 
+  // src/state/session.js
+  var OPT = { mon: true, calm: false };
+  var lefty = false;
+  var DAY = null;
+  var dayT = 0;
+  var LIM = 0;
+  var campT = null;
+  var newsOpen = null;
+  var parStore = "";
+  var parStum = [];
+  var tafTab = "p";
+  var bakIn = null;
+  function setLefty(v) {
+    lefty = v;
+  }
+  function setDAY(v) {
+    DAY = v;
+  }
+  function setDayT(v) {
+    dayT = v;
+  }
+  function setLIM(v) {
+    LIM = v;
+  }
+  function setCampT(v) {
+    campT = v;
+  }
+  function setNewsOpen(v) {
+    newsOpen = v;
+  }
+  function setParStore(v) {
+    parStore = v;
+  }
+  function setParStum(v) {
+    parStum = v;
+  }
+  function setTafTab(v) {
+    tafTab = v;
+  }
+  function setBakIn(v) {
+    bakIn = v;
+  }
+
   // src/state/facade.js
   var ST = {
     get BIO() {
@@ -2688,6 +2731,66 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     },
     set SCQ(v) {
       setSCQ(v);
+    },
+    get lefty() {
+      return lefty;
+    },
+    set lefty(v) {
+      setLefty(v);
+    },
+    get DAY() {
+      return DAY;
+    },
+    set DAY(v) {
+      setDAY(v);
+    },
+    get dayT() {
+      return dayT;
+    },
+    set dayT(v) {
+      setDayT(v);
+    },
+    get LIM() {
+      return LIM;
+    },
+    set LIM(v) {
+      setLIM(v);
+    },
+    get campT() {
+      return campT;
+    },
+    set campT(v) {
+      setCampT(v);
+    },
+    get newsOpen() {
+      return newsOpen;
+    },
+    set newsOpen(v) {
+      setNewsOpen(v);
+    },
+    get parStore() {
+      return parStore;
+    },
+    set parStore(v) {
+      setParStore(v);
+    },
+    get parStum() {
+      return parStum;
+    },
+    set parStum(v) {
+      setParStum(v);
+    },
+    get tafTab() {
+      return tafTab;
+    },
+    set tafTab(v) {
+      setTafTab(v);
+    },
+    get bakIn() {
+      return bakIn;
+    },
+    set bakIn(v) {
+      setBakIn(v);
     }
   };
 
@@ -17517,10 +17620,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return realm;
       },
       get bakIn() {
-        return bakIn;
+        return ST.bakIn;
       },
       set bakIn(v) {
-        bakIn = v;
+        ST.bakIn = v;
       },
       idbDo,
       tone,
@@ -17755,7 +17858,6 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     });
     const cv = $("c");
     let ctx = cv.getContext("2d");
-    let OPT = { mon: true, calm: false };
     try {
       const o = JSON.parse(localStorage.getItem(K_OPT) || "{}") || {};
       OPT.mon = o.mon !== false;
@@ -20667,7 +20769,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         ghostEl = v;
       },
       get lefty() {
-        return lefty;
+        return ST.lefty;
       },
       get QI() {
         return QI;
@@ -20700,15 +20802,13 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
       return holdWith(CT, id, k);
     }
     const actEl = $("act");
-    let lefty = false;
     try {
-      lefty = localStorage.getItem(K_LEFTY) === "1";
+      ST.lefty = localStorage.getItem(K_LEFTY) === "1";
     } catch (_) {
     }
     function syncHand() {
       return syncHandWith(CT);
     }
-    let bakIn = null;
     function bakMake() {
       return bakMakeWith(TP);
     }
@@ -20726,10 +20826,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return bakOk;
       },
       get bakIn() {
-        return bakIn;
+        return ST.bakIn;
       },
       set bakIn(v) {
-        bakIn = v;
+        ST.bakIn = v;
       },
       get $() {
         return $;
@@ -20804,10 +20904,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return OPT;
       },
       get lefty() {
-        return lefty;
+        return ST.lefty;
       },
       set lefty(v) {
-        lefty = v;
+        ST.lefty = v;
       },
       get K_LEFTY() {
         return K_LEFTY;
@@ -20819,10 +20919,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return DE;
       },
       get bakIn() {
-        return bakIn;
+        return ST.bakIn;
       },
       set bakIn(v) {
-        bakIn = v;
+        ST.bakIn = v;
       },
       bakLoad,
       bakPick,
@@ -21088,10 +21188,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return MBOX;
       },
       get tafTab() {
-        return tafTab;
+        return ST.tafTab;
       },
       set tafTab(v) {
-        tafTab = v;
+        ST.tafTab = v;
       },
       banner,
       dayAdd,
@@ -21545,13 +21645,13 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return ABC;
       },
       get DAY() {
-        return DAY;
+        return ST.DAY;
       },
       get LIMS() {
         return LIMS;
       },
       get LIM() {
-        return LIM;
+        return ST.LIM;
       },
       get OPT() {
         return OPT;
@@ -21563,10 +21663,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return reduced;
       },
       get newsOpen() {
-        return newsOpen;
+        return ST.newsOpen;
       },
       set newsOpen(v) {
-        newsOpen = v;
+        ST.newsOpen = v;
       },
       get K_NEWS() {
         return K_NEWS;
@@ -21578,10 +21678,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return K_BAK_AT;
       },
       get parStore() {
-        return parStore;
+        return ST.parStore;
       },
       set parStore(v) {
-        parStore = v;
+        ST.parStore = v;
       },
       get K_VMISS() {
         return K_VMISS;
@@ -21593,10 +21693,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return ST.FS;
       },
       get parStum() {
-        return parStum;
+        return ST.parStum;
       },
       set parStum(v) {
-        parStum = v;
+        ST.parStum = v;
       },
       dayLoad,
       errLoad,
@@ -21640,14 +21740,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
       "Für Eltern: ruhige Darstellung ohne Wackeln und Blinken (hier unten), Sandbox-Zeit je Fahrzeug und Werkzeug, Tastenkürzel am Rechner (Taste ? zeigt sie).",
       "Unter der Haube: Fehler in einem Teil des Spiels halten nicht mehr das ganze Spiel an, weniger Rechenlast bei vielen Funken."
     ] };
-    let newsOpen = null;
-    let parStore = "";
     const SHEETN = 16;
     function sheetPrint(stumble) {
       return sheetPrintWith(PV, stumble);
     }
-    let parStum = [];
-    let tafTab = "p";
     function tafCell(k, t) {
       return tafCellWith(QZ, k, t);
     }
@@ -21657,25 +21753,24 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     function openTafel() {
       return openTafelWith(QZ);
     }
-    let DAY = null;
     const DY = {
       get DAY() {
-        return DAY;
+        return ST.DAY;
       },
       set DAY(v) {
-        DAY = v;
+        ST.DAY = v;
       },
       get K_DAY() {
         return K_DAY;
       },
       get dayT() {
-        return dayT;
+        return ST.dayT;
       },
       set dayT(v) {
-        dayT = v;
+        ST.dayT = v;
       },
       get LIM() {
-        return LIM;
+        return ST.LIM;
       },
       get $() {
         return $;
@@ -21684,10 +21779,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return CAMPGAP;
       },
       get campT() {
-        return campT;
+        return ST.campT;
       },
       set campT(v) {
-        campT = v;
+        ST.campT = v;
       },
       get GOLDZ() {
         return GOLDZ;
@@ -21713,21 +21808,18 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     function dayAdd(k, v) {
       return dayAddWith(DY, k, v);
     }
-    let dayT = 0;
     function dayTick(dt) {
       return dayTickWith(DY, dt);
     }
     const LIMS = [0, 20, 30, 45, 60, 90];
-    let LIM = 0;
     try {
-      LIM = LIMS.indexOf(+localStorage.getItem(K_LIMIT)) > 0 ? +localStorage.getItem(K_LIMIT) : 0;
+      ST.LIM = LIMS.indexOf(+localStorage.getItem(K_LIMIT)) > 0 ? +localStorage.getItem(K_LIMIT) : 0;
     } catch (_) {
     }
     function limCheck() {
       return limCheckWith(DY);
     }
     const CAMPGAP = 600;
-    let campT = null;
     function campSoon() {
       return campSoonWith(DY);
     }
@@ -21778,10 +21870,10 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         pgMiss = v;
       },
       get tafTab() {
-        return tafTab;
+        return ST.tafTab;
       },
       set tafTab(v) {
-        tafTab = v;
+        ST.tafTab = v;
       },
       get parRange() {
         return parRange;
@@ -21802,7 +21894,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return K_VMISS;
       },
       get parStum() {
-        return parStum;
+        return ST.parStum;
       },
       get OPT() {
         return OPT;
@@ -21817,16 +21909,16 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
         return reducedSys;
       },
       get LIM() {
-        return LIM;
+        return ST.LIM;
       },
       set LIM(v) {
-        LIM = v;
+        ST.LIM = v;
       },
       get K_LIMIT() {
         return K_LIMIT;
       },
       get DAY() {
-        return DAY;
+        return ST.DAY;
       },
       get LOG() {
         return LOG;

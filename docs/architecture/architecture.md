@@ -63,6 +63,7 @@ Wurzel: `index.html` (gebaut), `sw.js` (Offline-Cache, Version `CACHE`), `manife
 | `src/state/queries.js` | Weltabfragen: Boden, fest, Mond, brennt, Säulenoberkante, Boden unter einem Punkt, Oberfläche, Zelle setzen. |
 | `src/state/realm.js` | Aktuelle Welt: Erde oder Mond/Planet (realm), ihre Breite und Lage im Gitter, Randspalten. |
 | `src/state/rohrwand.js` | Rohrwand-Orte der aktuellen Welt (Backlog-Idee 6): je Maschinen-id {mc, fr, s, dp, st} (gebaut, st 0 = verschlossen) oder {no: 1} (kein Platz, Maschine bleibt Fenster-Rätsel). |
+| `src/state/session.js` | Sitzungs-Zustand (Aufräumen B, Schritt 3): Elternoptionen, Händigkeit, Tagesbilanz, Elternlimit, Lagerfeuer, Elternansicht, Spielstand-Umzug. |
 | `src/state/sim.js` | Zellautomat: Lava, Wasser, Feuer und Dampf, das Rechenfenster um die Kamera und das Setzen einzelner Zellen. |
 | `src/state/terrain.js` | Welt beim Laden: Boden der Heimat (g0), harte Schichten und Zonen je Spalte, Oberkante des Schneebergs. |
 | `src/state/world.js` | Welt-Felder: die Zellen und die Spaltenwerte der Welt als Typed Arrays mit fester Größe. |
@@ -149,14 +150,14 @@ Zeile importiert Spalte: Zahl = Importe heute, · = erlaubt und ungenutzt, leer 
 | von \ nach | core | state | persistence | log | audio | systems | render | ui | app | testing |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **core** | 21 |  |  |  |  |  |  |  |  |  |
-| **state** | 13 | 15 |  |  |  |  |  |  |  |  |
+| **state** | 13 | 16 |  |  |  |  |  |  |  |  |
 | **persistence** | 1 | 5 | 4 |  |  |  |  |  |  |  |
 | **log** | 1 |  |  | · |  |  |  |  |  |  |
 | **audio** | · |  |  |  | · |  |  |  |  |  |
 | **systems** | 29 | 54 |  |  | 15 | 2 |  |  |  |  |
 | **render** | 12 | 18 |  |  |  |  | · |  |  |  |
 | **ui** | 15 | 22 |  |  | 8 |  | · | 2 |  |  |
-| **app** | 21 | 15 | 7 | 1 | 2 | 21 | 7 | 17 | 1 |  |
+| **app** | 21 | 16 | 7 | 1 | 2 | 21 | 7 | 17 | 1 |  |
 | **testing** | · | · | · | · | · | · | · | · | · | · |
 | **main** | · | · | · | · | · | · | · | · | 1 | · |
 <!-- /doc.mjs -->
@@ -234,6 +235,8 @@ Erzeugt aus den Exporten. `export let` ist Zustand, den das Modul besitzt und nu
   Funktionen: `rlmWith`, `setRealmWith`, `wcWith`, `newSeed`. Zustand (`export let`): `realm`, `RW`, `RX0`, `RC0`, `RC1`.
 - `src/state/rohrwand.js`: Rohrwand-Orte der aktuellen Welt (Backlog-Idee 6): je Maschinen-id {mc, fr, s, dp, st} (gebaut, st 0 = verschlossen) oder {no: 1} (kein Platz, Maschine bleibt Fenster-Rätsel).
   Funktionen: `setRw`. Zustand (`export let`): `rw`.
+- `src/state/session.js`: Sitzungs-Zustand (Aufräumen B, Schritt 3): Elternoptionen, Händigkeit, Tagesbilanz, Elternlimit, Lagerfeuer, Elternansicht, Spielstand-Umzug.
+  Funktionen: `setLefty`, `setDAY`, `setDayT`, `setLIM`, `setCampT`, `setNewsOpen`, `setParStore`, `setParStum`, `setTafTab`, `setBakIn`. Zustand (`export let`): `OPT`, `lefty`, `DAY`, `dayT`, `LIM`, `campT`, `newsOpen`, `parStore`, `parStum`, `tafTab`, `bakIn`.
 - `src/state/sim.js`: Zellautomat: Lava, Wasser, Feuer und Dampf, das Rechenfenster um die Kamera und das Setzen einzelner Zellen.
   Funktionen: `lifeS`, `ext`, `extI`, `scanMobileWith`, `put`, `cellAt`, `hotAt`, `react`, `steamWith`, `stepWith`. Zustand (`export let`): `bx0`, `bx1`, `by0`, `by1`, `lavaCount`, `waterCount`, `fireCount`, `tick`, `sx0`, `winR`, `rx0`, `rx1`, `qx0`, `qx1`, `px0`, `px1`, `py0`, `py1`, `winC`.
 - `src/state/terrain.js`: Welt beim Laden: Boden der Heimat (g0), harte Schichten und Zonen je Spalte, Oberkante des Schneebergs.
