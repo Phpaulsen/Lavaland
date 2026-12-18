@@ -75,7 +75,9 @@ async function bundle(test) {
     target: 'es2020',
     charset: 'utf8',
     legalComments: 'none',
-    minify: false,
+    // ADR 0003: Produktionsbuild ohne Leerraum und mit vereinfachter Syntax, Namen bleiben. Der Testbuild bleibt lesbar, weil __lv und __ev an Quellnamen hängen.
+    minifyWhitespace: !test,
+    minifySyntax: !test,
     write: false,
     metafile: true,
     logLevel: 'silent',
