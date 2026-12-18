@@ -177,11 +177,11 @@ Erzeugt aus den Exporten. `export let` ist Zustand, den das Modul besitzt und nu
 #### core
 
 - `src/core/learn/facts.js`: Lernfakten: Wort-, Silben- und Reimlisten, die Stufen (Schulbuch-Reihenfolge) und reine Hilfen über Faktschlüssel.
-  Funktionen: `fDom`, `fStage`, `fKind`, `fName`. Werte: `WORDS`, `SYL`, `CLAP`, `RHY`, `RHYW`, `LETTERS`, `CASES`, `STAGES`.
+  Funktionen: `icOf`, `fDom`, `fStage`, `fKind`, `fName`. Werte: `WORDS`, `SYL`, `CLAP`, `RHY`, `RHYW`, `LETTERS`, `CASES`, `STAGES`.
 - `src/core/learn/leitner.js`: Leitner-Regeln ohne Speicher und Uhr: Konstanten, Stufenaufstieg, Schulstand-Filter, Abwechslung, Ruhen nach Fehlern.
   Funktionen: `schoolOkWith`, `fUnlockWith`, `mixPreferWith`, `fParkedWith`. Werte: `BOXD`, `NEWDAY`, `FASTMS`, `DAYMISS`.
 - `src/core/learn/tasks.js`: Lernaufgaben: aus einem Faktschlüssel die Aufgabe bauen (mkQWith), dazu Zahlenfolgen (mkSeqWith) und die Text- und Bildbausteine.
-  Funktionen: `dots`, `zw`, `qpicWith`, `lettersForWith`, `solAdd`, `solSub`, `mkQWith`, `mkSeqWith`. Werte: `HOLE`.
+  Funktionen: `dots`, `zw`, `qpicWith`, `lettersForWith`, `readFoilsWith`, `solAdd`, `solSub`, `mkQWith`, `mkSeqWith`. Werte: `HOLE`.
 - `src/core/puzzles/muster.js`: Rätsel „Muster“: Welches Bild fehlt in der Reihe?
   Funktionen: `tkKey`, `mkMusterWith`.
 - `src/core/puzzles/robo.js`: Rätsel „Roboter“: Weg mit den wenigsten Richtungswechseln.

@@ -5,7 +5,7 @@ import { ST } from '../state/facade.js';
 import { clamp } from '../core/world/const.js';
 import { keys, hero, P } from '../state/game.js';
 import { speakStop, tone, jingle } from '../audio/sound.js';
-import { RHYW, fName, STAGES, WORDS, SYL, CASES } from '../core/learn/facts.js';
+import { RHYW, icOf, fName, STAGES, WORDS, SYL, CASES } from '../core/learn/facts.js';
 import { FASTMS } from '../core/learn/leitner.js';
 
 /** @typedef {Record<string, any>} Port */
@@ -64,7 +64,7 @@ export function nextQWith(QZ){
     q.opts.forEach(/** @param {any} v */ function(v){
       const b=document.createElement('button');
       b.className='opt'+(q.word?' word':'')+(q.type==='syl'?' clap':'')+(q.pics?' pic':''); b.dataset.v=v;
-      if(q.pics){ b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+QZ.QI[RHYW[v].ic]+'</svg>'; b.setAttribute('aria-label',v); } else b.textContent=v;
+      if(q.pics){ b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(QZ.IC[icOf(v)]||QZ.QI[icOf(v)])+'</svg>'; b.setAttribute('aria-label',v); } else b.textContent=v;
       b.addEventListener('click',function(){ answerWith(QZ,b,v); });
       ans.appendChild(b);
     });
@@ -157,6 +157,7 @@ export function renderTafelWith(QZ){
     WORDS.forEach(function(wd){ h+=tafCellWith(QZ,'anlaut:'+wd.w,wd.w.charAt(0)+'…')+tafCellWith(QZ,'word:'+wd.w,wd.w); });
     SYL.forEach(function(x){ h+=tafCellWith(QZ,'syl:'+x[0],x[2].replace(/-/g,'·')); });
     Object.keys(RHYW).forEach(function(w){ h+=tafCellWith(QZ,'rhy:'+w,w+'~'); });
+    WORDS.forEach(function(wd){ h+=tafCellWith(QZ,'lies:'+wd.w,'📖 '+wd.w); });
     CASES.split('').forEach(function(c){ h+=tafCellWith(QZ,'case:'+c,c+' '+c.toLowerCase()); });
   }else{
     const op=QZ.tafTab==='p'?'+':'-';

@@ -1870,6 +1870,7 @@ const QZ={
   set qcur(v){ ST.qcur=v; },
   get PADK(){ return PADK; },
   get QI(){ return QI; },
+  get IC(){ return IC; },
   get MAXE(){ return MAXE; },
   get FS(){ return ST.FS; },
   get MBOX(){ return MBOX; },
@@ -2166,7 +2167,7 @@ const PV={
   ri,
   schoolOk
 };
-const QNAME={count:'Zählen',fb:'Blitzblick',nb:'Nachbarzahl',zl:'Zerlegen',syl:'Silben',rhy:'Reime',add:'Plus',sub:'Minus',seq:'Zahlenfolge',anlaut:'Anlaut',case:'Groß/klein',word:'Wort zum Bild'};
+const QNAME={count:'Zählen',fb:'Blitzblick',nb:'Nachbarzahl',zl:'Zerlegen',syl:'Silben',rhy:'Reime',add:'Plus',sub:'Minus',seq:'Zahlenfolge',anlaut:'Anlaut',case:'Groß/klein',word:'Wort zum Bild',lies:'Wort lesen'};
 const SNAME={quiz:'Rechnen/Buchstaben',pz:'Rätsel',play:'Sandbox',empty:'Sandbox, Akku leer',ui:'Menüs'};
 const SCOL={quiz:'#2f6fd6',pz:'#7b4fd6',play:'#58b548',empty:'#ff5a1f',ui:'#c4bca6'};
 const PMIN=20;

@@ -27,6 +27,21 @@ export function lettersForWith(rand,wd,n){
   const c=wd.w.charAt(0);
   return shuffleWith(rand,[c].concat(shuffleWith(rand,LETTERS.split('').filter(function(ch){ return ch!==c&&wd.no.indexOf(ch)<0; })).slice(0,n-1)));
 }
+/* Ablenker beim Wortlesen: Mit dem Anfangsbuchstaben allein soll es nicht gehen. Darum ein Wort mit gleichem Anfang (möglichst ähnlich, Tonne zu Tanne)
+   und das Reimwort (Hose zu Rose), bei dem nur der Anfang anders ist. Fehlt eins davon, ein Wort ähnlicher Länge. */
+/** @param {() => number} rand @param {import('./facts.js').Word} wd @returns {string[]} zwei Ablenker */
+export function readFoilsWith(rand,wd){
+  const w=wd.w, c=w.charAt(0), out=/** @type {string[]} */ ([]);
+  const rest=shuffleWith(rand,WORDS.filter(function(x){ return x.w!==w; }).map(function(x){ return x.w; }));
+  /* Ähnlichkeit: gleiche Buchstaben an gleicher Stelle, abzüglich Längenunterschied (Tonne zu Tanne 4, Tonne zu Tisch 1). */
+  const sim=function(/** @type {string} */ v){ let n=-Math.abs(v.length-w.length); for(let i=0;i<Math.min(v.length,w.length);i++) if(v.charAt(i)===w.charAt(i)) n++; return n; };
+  const same=rest.filter(function(v){ return v.charAt(0)===c; }).sort(function(a,b){ return sim(b)-sim(a); });
+  if(same.length) out.push(same[0]);
+  if(RHYW[w]&&out.indexOf(RHYW[w].to)<0) out.push(RHYW[w].to);
+  const near=rest.filter(function(v){ return out.indexOf(v)<0; }).sort(function(a,b){ return sim(b)-sim(a); });
+  while(out.length<2) out.push(/** @type {string} */ (near.shift()));
+  return out.slice(0,2);
+}
 export const HOLE='<span class="hole">?</span>';
 /* Zehnerübergang wird in zwei Schritten erklärt: erst bis zur 10, dann der Rest. */
 /** @param {number} a @param {number} b @returns {string} */
@@ -99,6 +114,11 @@ export function mkQWith(rand,IC,QI,k){
     q.type='anlaut'; q.ans=c; q.opts=lettersForWith(rand,wd,6);
     q.html=qpicWith(IC,QI,wd.ic)+'<div class="eq">'+HOLE+wd.w.slice(1)+'</div>';
     q.say='Womit fängt '+wd.w+' an?'; q.sol=wd.w+' fängt mit '+c+' an.';
+  }else if((m=/^lies:(.+)$/.exec(k))){
+    const wd=WORDS.find(function(w){ return w.w===m[1]; })||WORDS[0];
+    q.type='lies'; q.ans=wd.w; q.opts=shuffleWith(rand,[wd.w].concat(readFoilsWith(rand,wd))); q.pics=true;
+    q.html='<div class="eq big read">'+wd.w+'</div>';
+    q.say='Lies das Wort. Welches Bild passt?'; q.sol='Hier steht '+wd.w+'.';
   }else if((m=/^case:(.)$/.exec(k))){
     const c=m[1], lc=c.toLowerCase();
     q.type='case'; q.ans=lc; q.opts=shuffleWith(rand,[lc].concat(shuffleWith(rand,'abdefghklmnrtu'.split('').filter(function(ch){ return ch!==lc; })).slice(0,5)));
