@@ -7542,7 +7542,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
     }
   }
   function creTickWith(CR, dt) {
-    const hx = P.x, hy = P.y, foot = P.mode === "walk" || P.mode === "ski";
+    const calm = CR.calm(), hx = P.x, hy = P.y, foot = (P.mode === "walk" || P.mode === "ski") && !calm;
     for (const c of ST.CRE) {
       if (Math.abs(c.x - cam.x) > 1150 || c.gone > CR.time) continue;
       if (!c.ok) {
@@ -7677,7 +7677,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
           }
         }
       }
-      if (P.mode === "coaster") continue;
+      if (P.mode === "coaster" || calm) continue;
       const top = c.y - c.sz;
       if (f === "bront" && P.vy > 60 && Math.abs(dx) < c.sz * 0.55 && hy > top - 8 && hy < top + c.sz * 0.6) {
         P.vy = -760;
@@ -18598,6 +18598,7 @@ body.calm .near,body.calm .hot{outline:4px solid #3aa0e8;outline-offset:1px}
       spawn
     };
     const CR = {
+      calm: rwNah,
       get genF() {
         return genF;
       },
