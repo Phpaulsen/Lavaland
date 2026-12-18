@@ -376,6 +376,8 @@ Danach folgt der Schluss als 29g. Ports zwischen Modulen aufzulösen ist dort Um
 
 **Umgesetzt B1 (moves.json pr 31):** Lernkern-Zustand (`qcur`, `pending`, `battShown`, `battLow`, `warnS`, `FS`, `SCH`, `retry`, `lastF`, `lastDom`, `kindHist`) unverändert nach `state/learn.js`. Neu zugewiesene Namen über die Fassade `ST` (Codemod), die übrigen als Live-Binding importiert. Ports unverändert; sie schrumpfen in einem eigenen Schritt. Absicherung: movecheck, Golden Master, Bildvergleich, Rauch-, Spielstand-, Upgrade-, Zufalls- und Knopftest, Messung.
 
+**Umgesetzt B2 (moves.json pr 32):** Rätsel-Zustand (`pzc`, `pzTm`, `doorQ`, `SCQ`) unverändert nach `state/puzzles.js`, alle über die Fassade `ST` (Codemod). Absicherung wie B1.
+
 ### PR 29g: Schluss
 
 - `legacy.js` ist leer und gelöscht. `G` ist leer und gelöscht. Testzugang ist die benannte API `window.__lv` im Testbuild, kein `eval`.

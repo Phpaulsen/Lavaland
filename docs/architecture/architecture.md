@@ -59,6 +59,7 @@ Wurzel: `index.html` (gebaut), `sw.js` (Offline-Cache, Version `CACHE`), `manife
 | `src/state/home.js` | Heimat beim Laden: Bäume und Wolken der Heimatwelt (fester Zufallsstrom rng(20261004)) und ihre Kopien für die Rückkehr. |
 | `src/state/learn.js` | Lernkern-Zustand (Aufräumen B, Schritt 1): aktuelle Aufgabe, wartende Aktion, Akku-Anzeige, Faktenstand, Schulstand, Wiederholung und Abwechslung. |
 | `src/state/progress.js` | Fortschritt: Höhengrenze der Rakete, nächstes unentdecktes Land, Land mit noch verstecktem Ei. |
+| `src/state/puzzles.js` | Rätsel-Zustand (Aufräumen B, Schritt 2): offenes Rätsel, Rätsel-Zeitgeber, Frage an der Wissenstür, Frage am Fernrohr. |
 | `src/state/queries.js` | Weltabfragen: Boden, fest, Mond, brennt, Säulenoberkante, Boden unter einem Punkt, Oberfläche, Zelle setzen. |
 | `src/state/realm.js` | Aktuelle Welt: Erde oder Mond/Planet (realm), ihre Breite und Lage im Gitter, Randspalten. |
 | `src/state/rohrwand.js` | Rohrwand-Orte der aktuellen Welt (Backlog-Idee 6): je Maschinen-id {mc, fr, s, dp, st} (gebaut, st 0 = verschlossen) oder {no: 1} (kein Platz, Maschine bleibt Fenster-Rätsel). |
@@ -148,7 +149,7 @@ Zeile importiert Spalte: Zahl = Importe heute, · = erlaubt und ungenutzt, leer 
 | von \ nach | core | state | persistence | log | audio | systems | render | ui | app | testing |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **core** | 21 |  |  |  |  |  |  |  |  |  |
-| **state** | 13 | 14 |  |  |  |  |  |  |  |  |
+| **state** | 13 | 15 |  |  |  |  |  |  |  |  |
 | **persistence** | 1 | 5 | 4 |  |  |  |  |  |  |  |
 | **log** | 1 |  |  | · |  |  |  |  |  |  |
 | **audio** | · |  |  |  | · |  |  |  |  |  |
@@ -225,6 +226,8 @@ Erzeugt aus den Exporten. `export let` ist Zustand, den das Modul besitzt und nu
   Funktionen: `setQcur`, `setPending`, `setBattShown`, `setBattLow`, `setWarnS`, `setFS`, `setLastF`, `setLastDom`. Werte: `retry`. Zustand (`export let`): `qcur`, `pending`, `battShown`, `battLow`, `warnS`, `FS`, `SCH`, `lastF`, `lastDom`, `kindHist`.
 - `src/state/progress.js`: Fortschritt: Höhengrenze der Rakete, nächstes unentdecktes Land, Land mit noch verstecktem Ei.
   Funktionen: `skyLim`, `nextLand`, `eggLand`.
+- `src/state/puzzles.js`: Rätsel-Zustand (Aufräumen B, Schritt 2): offenes Rätsel, Rätsel-Zeitgeber, Frage an der Wissenstür, Frage am Fernrohr.
+  Funktionen: `setPzc`, `setPzTm`, `setDoorQ`, `setSCQ`. Zustand (`export let`): `pzc`, `pzTm`, `doorQ`, `SCQ`.
 - `src/state/queries.js`: Weltabfragen: Boden, fest, Mond, brennt, Säulenoberkante, Boden unter einem Punkt, Oberfläche, Zelle setzen.
   Funktionen: `ground`, `inMoon`, `solidW`, `burns`, `colTop`, `floorAt`, `surfaceY`, `putUp`, `setCell`. Werte: `ORBS`.
 - `src/state/realm.js`: Aktuelle Welt: Erde oder Mond/Planet (realm), ihre Breite und Lage im Gitter, Randspalten.
