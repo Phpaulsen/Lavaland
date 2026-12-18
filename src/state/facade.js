@@ -1,11 +1,12 @@
-// Übergangsfassade ST (ADR 0001 Punkt 9): ein Objekt mit get/set je neu zugewiesenem Namen, der aus legacy.js umgezogen ist (Welt: world.js, Spielzustand: game.js).
+// Übergangsfassade ST (ADR 0001 Punkt 9): ein Objekt mit get/set je neu zugewiesenem Namen, der aus legacy.js umgezogen ist (Welt: world.js, Spielzustand: game.js, Lernkern: learn.js).
 // app/wire.js schreibt x als ST.x (Codemod, tools/arch/codemod.mjs). Lesen gibt den aktuellen Wert des Moduls, Schreiben ruft den Setter.
 // Name ST statt G: G ist die Schwerkraft (core/world/const.js). Die Fassade bleibt, bis der Zustand aus app/wire.js nach state/ gezogen ist (Aufräumen B, migration-plan.md).
 import { BIO, STR, CRE, PICKS, PADS, DECO, EGGS, LOOT, DROPS, stI, NT0, NC0, seen, eggGot, lootGot, orbGot,
   setBIO, setSTR, setCRE, setPICKS, setPADS, setDECO, setEGGS, setLOOT, setDROPS, setStI, setNT0, setNC0, setSeen, setEggGot, setLootGot, setOrbGot } from './world.js';
 import { gold, gems, lootDirty, heroDirty, setGold, setGems, setLootDirty, setHeroDirty, ready, saving, frozen, diskLock, traveling, paused, tool, task, talkLock, setReady, setSaving, setFrozen, setDiskLock, setTraveling, setPaused, setToolV, setTask, setTalkLock, energy, found, hidden, props, tracks, zips, matGot, pzGot, setEnergy, setFound, setHidden, setProps, setTracks, setZips, setMatGot, setPzGot } from './game.js';
+import { qcur, pending, battShown, battLow, warnS, FS, lastF, lastDom, setQcur, setPending, setBattShown, setBattLow, setWarnS, setFS, setLastF, setLastDom } from './learn.js';
 
-/** @type {{ BIO: any[], STR: any[], CRE: any[], PICKS: any[], PADS: any[], DECO: any[], EGGS: any[], LOOT: any[], DROPS: any[], stI: number, NT0: number, NC0: number, seen: Record<string, any>, eggGot: Record<string, any>, lootGot: Record<string, any>, orbGot: Record<string, any>, gold: number, gems: number, lootDirty: boolean, heroDirty: boolean, ready: boolean, saving: boolean, frozen: boolean, diskLock: boolean, traveling: boolean, paused: boolean, tool: any, task: any, talkLock: number, energy: number, found: any, hidden: any[], props: any[], tracks: any[], zips: any[], matGot: any, pzGot: any }} */
+/** @type {{ BIO: any[], STR: any[], CRE: any[], PICKS: any[], PADS: any[], DECO: any[], EGGS: any[], LOOT: any[], DROPS: any[], stI: number, NT0: number, NC0: number, seen: Record<string, any>, eggGot: Record<string, any>, lootGot: Record<string, any>, orbGot: Record<string, any>, gold: number, gems: number, lootDirty: boolean, heroDirty: boolean, ready: boolean, saving: boolean, frozen: boolean, diskLock: boolean, traveling: boolean, paused: boolean, tool: any, task: any, talkLock: number, energy: number, found: any, hidden: any[], props: any[], tracks: any[], zips: any[], matGot: any, pzGot: any, qcur: any, pending: any, battShown: number, battLow: boolean, warnS: number, FS: any, lastF: string, lastDom: string }} */
 export const ST={
   get BIO(){ return BIO; }, set BIO(v){ setBIO(v); },
   get STR(){ return STR; }, set STR(v){ setSTR(v); },
@@ -43,5 +44,13 @@ export const ST={
   get tracks(){ return tracks; }, set tracks(v){ setTracks(v); },
   get zips(){ return zips; }, set zips(v){ setZips(v); },
   get matGot(){ return matGot; }, set matGot(v){ setMatGot(v); },
-  get pzGot(){ return pzGot; }, set pzGot(v){ setPzGot(v); }
+  get pzGot(){ return pzGot; }, set pzGot(v){ setPzGot(v); },
+  get qcur(){ return qcur; }, set qcur(v){ setQcur(v); },
+  get pending(){ return pending; }, set pending(v){ setPending(v); },
+  get battShown(){ return battShown; }, set battShown(v){ setBattShown(v); },
+  get battLow(){ return battLow; }, set battLow(v){ setBattLow(v); },
+  get warnS(){ return warnS; }, set warnS(v){ setWarnS(v); },
+  get FS(){ return FS; }, set FS(v){ setFS(v); },
+  get lastF(){ return lastF; }, set lastF(v){ setLastF(v); },
+  get lastDom(){ return lastDom; }, set lastDom(v){ setLastDom(v); }
 };
