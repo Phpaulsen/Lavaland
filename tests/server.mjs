@@ -28,7 +28,8 @@ export function serve(extra = {}) {
       let b = fs.readFileSync(f);
       if (p.endsWith('/index.html') && net.status) { r.writeHead(net.status); r.end(); return; }
       if (p === '/index.html' && !b.toString().includes('window.__ev')) throw new Error('dist/index.test.html ohne Testzugang, bitte node tools/build.mjs');
-      if (extra[p] && p.endsWith('/index.html')) {
+      // Testbuilds (tools/old.mjs) bringen window.__ev selbst mit; nur ausgelieferte Stände bekommen den Haken.
+      if (extra[p] && p.endsWith('/index.html') && !b.toString().includes('window.__ev')) {
         // Vor PR 1 steht die Stelle so im Quelltext, ab PR 1 kommt main aus esbuild und ist neu formatiert (BUNDLE).
         const s = b.toString(), hits = s.split(ANCHOR).length - 1, m = s.match(new RegExp(BUNDLE.source, 'g'));
         if (hits + (m ? m.length : 0) !== 1) throw new Error('Testanker in index.html nicht genau einmal');

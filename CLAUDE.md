@@ -21,7 +21,8 @@ node tools/arch/deps.mjs             # Schichtregeln
 node tools/arch/doc.mjs              # Tabellen in architecture.md neu (CI prüft mit --check)
 node tools/arch/movecheck.mjs        # bei Umzügen: AST-gleich gegen origin/main (tools/arch/moves.json)
 node tests/smoke.mjs; node tests/golden.mjs; node tests/save.mjs; node tests/offline.mjs; node tests/prod.mjs
-OLD=alt.html node tests/upgrade.mjs; OLD=alt.html node tests/pixels.mjs   # alt.html = git show origin/main:index.html
+node tools/old.mjs origin/main alt.html   # Testbuild von main (Produktionsbuild ist minifiziert, ADR 0003)
+OLD=alt.html node tests/upgrade.mjs; OLD=alt.html node tests/pixels.mjs
 FUZZ_SEC=45 node tests/fuzz.mjs; CRAWL_N=300 node tests/crawl.mjs; node tests/perf.mjs
 BROWSER=firefox node tests/smoke.mjs  # Firefox zählt: Darin spielt das Kind
 ```
