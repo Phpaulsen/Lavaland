@@ -15,6 +15,7 @@ import { mkWaageWith } from '../core/puzzles/waage.js';
 import { rhFlow, rhDone, mkRohreWith } from '../core/puzzles/rohre.js';
 import { rwBuildWith, rohrWith, rwRand, rwSolvedWith, rwDoorAt } from '../systems/rohrwand.js';
 import { rw } from '../state/rohrwand.js';
+import { sprengWith } from '../systems/spreng.js';
 import { rwUiTickWith, rwTapWith, rwHintWith, rwDrawWith, rwNah, rwHas } from '../ui/rohrwand.js';
 import { rwPlan } from '../core/world/rohrwand.js';
 import { WORDS, SYL, RHYW, CASES, STAGES, fDom, fStage, fKind, fName } from '../core/learn/facts.js';
@@ -447,7 +448,7 @@ function take(i){ return takeWith(VH,i); }
 function baggerAct(){ return baggerActWith(VH); }
 function loaderAct(){ return loaderActWith(VH); }
 function dumperAct(){ return dumperActWith(VH); }
-function bore(x,y,r){ return boreWith(VH,x,y,r); }
+function bore(x,y,r,boom){ return boreWith(VH,x,y,r,boom); }
 function doAction(){ return doActionWith(PL); }
 function burn(){ return burnWith(PL); }
 function mover(dt,hw,h,step,half){ return moverWith(PL,dt,hw,h,step,half); }
@@ -2530,6 +2531,13 @@ const RQ={
 };
 function wallTap(sx,sy){ if(!rwNah()) return false; const w=toWorld(sx,sy); return rwTapWith(RQ,w[0],w[1]); }
 register('rohrWand',function(dt){ rwUiTickWith(RQ,dt); },function(c,layer,x0,x1){ rwDrawWith(RQ,c,layer,x0,x1); });
+/* Sprengkammern (Backlog-Idee 7): Lunte brennt, Pulver explodiert (systems/spreng.js). */
+const SK={
+  blast,
+  steam,
+  spark(/** @type {number} */ x,/** @type {number} */ y){ for(let k=0;k<3;k++) spawn(1,x,y,(Math.random()-.5)*90,-40-Math.random()*70,.35,3); },
+};
+for(const s of sprengWith(SK)) register(s.name,s.tick);
 function safe(s,dt){ safeWith(errAdd,s,dt); }
 
 /* Gold und Edelsteine gibt es nicht mehr (Vereinfachungsplan Schritt 2). Was noch da ist, wird einmal in Zahnräder getauscht:
