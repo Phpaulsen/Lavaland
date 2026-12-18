@@ -106,7 +106,7 @@ Heute gibt es schon eine Liste: `SIDE` (`index.html:9127`), 18 Tick-Funktionen, 
 
 `tools/build.mjs`:
 
-- esbuild `bundle: true`, `format: 'iife'`, `target: 'es2020'`, `minify: false`, `charset: 'utf8'`, `legalComments: 'none'`, `metafile: true`.
+- esbuild `bundle: true`, `format: 'iife'`, `target: 'es2020'`, `minifyWhitespace`/`minifySyntax` nur im Produktionsbuild (ADR 0003), `charset: 'utf8'`, `legalComments: 'none'`, `metafile: true`.
 - **Kein `keepNames`** (geändert in PR 1, vorher geplant). Gemessen: esbuild benennt im Bundle nur lokale Namen um, die einen äußeren verdecken (`last` → `last2`, 38 Namen). Die Top-Level-Namen der IIFE, darunter alle Funktionen in `SIDE`, deren `f.name` ins Fehlerprotokoll geht, bleiben gleich; `tools/arch/samecode.mjs` prüft genau das. `keepNames` hätte jede Funktion in `__name(…)` gewickelt und den AST-Vergleich mit dem alten Stand unmöglich gemacht. Ab PR 16 trägt jedes System seinen Namen ohnehin als Feld.
 - Kein Minify: 572 KB liegen unter dem Budget von 800 KB, und lesbarer Code im Bundle hält Fehlerzeilen in `lavaland-err` und Diffs nachvollziehbar.
 - Das Bundle darf `</script` nicht enthalten (Build bricht ab). Jede esbuild-Warnung bricht ab, außer direktem `eval` im Testbuild.

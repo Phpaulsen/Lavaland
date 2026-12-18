@@ -37,7 +37,7 @@ BROWSER=firefox node tests/smoke.mjs  # Firefox zählt: Darin spielt das Kind
 - **Golden-Master-Fixtures (`tests/fixtures/`) werden nie aktualisiert.** Wird `golden.mjs` rot, ist die Änderung falsch. Einzige Ausnahme: ausdrücklich verhaltensändernde Streich-PRs, die jeden geänderten Hash im PR-Text nennen (ADR 0001). Neue Lernfakten brauchen keine Ausnahme: Sie sind erlaubt, solange kein alter Fakt seinen Hash ändert (ADR 0001, Nachtrag 18.12.2026).
 - **Fehlerschutz.** Das nächste Bild wird zuerst bestellt; Nebensysteme laufen über `safe()`, nach drei Fehlern schaltet sich nur das eine ab.
 - **CSP** in `src/index.html` bleibt: keine fremden Quellen, kein `eval` im Produktionsbuild.
-- **Größenbudget** 750 KB roh, 195 KB gzip (Ratsche: nach Streich-PRs senken, nie still anheben).
+- **Größenbudget** 530 KB roh, 178 KB gzip, Produktionsbuild minifiziert (ADR 0003; Ratsche: nach Streich-PRs senken, nie still anheben).
 - **`CACHE` in `sw.js`** hochzählen, wenn sich die Dateiliste ändert.
 - **Heiße Pfade** (`step`, `update`, `draw`, Zellautomat) nie über Getter, `ST` oder ein Weltobjekt, ohne vorher mit `tests/perf.mjs` zu messen.
 - Die Fassade heißt `ST`, nie `G` (`G` ist die Schwerkraft).
