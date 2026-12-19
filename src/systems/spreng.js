@@ -89,8 +89,9 @@ export function skBuildWith(SK,k){
   if(sk[k]) return null;
   const pc=Math.floor(P.x/CELL), pr=Math.floor((P.y-2-TOP)/CELL);
   let wait=false;
-  for(const c of skCands(skRand(SK.SEED,k))){
-    const sp={cx:c.cx,cy:skRow(SK,k,c.cx),s:c.s}, pl=skPlan(sp);
+  /* Je Kandidat auch 30 und 60 Zeilen höher: In manchen Welten liegt die harte Schale genau in der Tiefe eines Ortes. */
+  for(const c of skCands(skRand(SK.SEED,k))) for(const dy of [0,-30,-60]){
+    const sp={cx:c.cx,cy:skRow(SK,k,c.cx)+dy,s:c.s}, pl=skPlan(sp);
     if(pl.x0<1||pl.x1>=SK.genF-8||pl.y0<1||pl.y1>=GY-4) continue;
     if(blocked(SK,{x:-1e9},pl)) continue;
     let ok=true;
