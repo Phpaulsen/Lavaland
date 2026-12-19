@@ -210,11 +210,17 @@ test('Rohrwand: Grotte wird eingebaut, im Spielstand gemerkt und wiederhergestel
   if (r.cleared !== 0 || r.back !== r.saved || !/"st":0/.test(r.saved)) throw new Error('Spielstand: ' + JSON.stringify(r));
 });
 
+// Ort für die Rohrwand-Tests: zuerst ein schon gebauter, noch nie gelöster (z. B. aus dem Test davor), sonst ein neuer.
+// Wie viele Rohr-Maschinen Platz haben, hängt von der zufälligen Welt ab (manchmal nur zwei); jeder Test einen eigenen Ort ließe die Tests sonst je nach Welt scheitern.
+const RWSITE = `(function(){ const ok=q=>q.t==='rohre'&&q.y===q.y&&q.y>-3000;
+  for(const q of MACH) if(ok(q)&&rw[q.id]&&rw[q.id].mc!==undefined&&rw[q.id].st===0) return q;
+  for(const q of MACH) if(ok(q)&&!rw[q.id]){ const o=rwBuild(q); if(o&&o!=='wait') return q; }
+  return null; })()`;
+
 test('Rohrwand: Nah-Modus zoomt, Tippen dreht ein Rohr, kein Fenster, Weggehen beendet ihn', async ({ ev, page }) => {
   const m = await ev(`(function(){ OVS.forEach(o=>o.hidden=true); ST.paused=false; setMode('walk'); OPT.mon=false; ST.tool=null;
     grow(WORLD_W-100); for(const q of MACH) if(q.sf) q.y=surfaceY(q.x); fogArr().fill(0); P.x=30000; P.y=-3500;
-    for(const q of MACH) if(q.t==='rohre'&&q.y===q.y&&q.y>-3000&&!rw[q.id]){ const o=rwBuild(q); if(o&&o!=='wait'){ window.__rwm=q; P.x=q.x; P.y=q.y-2; P.vx=P.vy=0; P.on=false; return q.id; } }
-    return ''; })()`);
+    const q=${RWSITE}; if(!q) return ''; window.__rwm=q; P.x=q.x; P.y=q.y-2; P.vx=P.vy=0; P.on=false; return q.id; })()`);
   if (!m) throw new Error('keine Rohr-Maschine mit Platz gefunden');
   await page.waitForFunction(() => window.__ev('rwNah()&&S/S0>1.8'), null, { timeout: 6000 }).catch(() => {});
   const a = await ev(`JSON.stringify({nah:rwNah(), wall:!!(pzc&&pzc.wall), z:S/S0, pzc:!!pzc, ui:uiOpen(), mode:P.mode, on:P.on, dx:P.x-window.__rwm.x|0, dy:P.y-window.__rwm.y|0, m:window.__rwm.id, rw:JSON.stringify(rw[window.__rwm.id])})`);
@@ -243,8 +249,7 @@ const RWSOLVE = `(function(){ const c=pzc, st=c.st, a=c.a, lx0=-st.w*11, top=a.y
 test('Rohrwand: Lösen öffnet Sperre und Grotte, die zweite Wand die Nebenkammer', async ({ ev, page }) => {
   const id = await ev(`(function(){ OVS.forEach(o=>o.hidden=true); ST.paused=false; setMode('walk'); OPT.mon=false; ST.tool=null;
     grow(WORLD_W-100); for(const q of MACH) if(q.sf) q.y=surfaceY(q.x); fogArr().fill(0); P.x=30000; P.y=-3500;
-    for(const q of MACH) if(q.t==='rohre'&&q.y===q.y&&q.y>-3000&&!rw[q.id]){ const o=rwBuild(q); if(o&&o!=='wait'){ window.__rwm=q; P.x=q.x; P.y=q.y-2; P.vx=P.vy=0; return q.id; } }
-    return ''; })()`);
+    const q=${RWSITE}; if(!q) return ''; window.__rwm=q; P.x=q.x; P.y=q.y-2; P.vx=P.vy=0; return q.id; })()`);
   if (!id) throw new Error('keine Rohr-Maschine mit Platz gefunden');
   const state = () => ev(`(function(){ const m=window.__rwm, o=rw[m.id], sp={mc:o.mc,fr:o.fr,s:o.s,dp:o.dp}, pl=rwPlan(sp,rwRand(SEED,m.id,sp)), keep=new Set(pl.keep);
     let bed=0, bedFree=0; for(let k=0;k<pl.cells.length;k+=2){ const i=pl.cells[k]; if(grid[i]===8){ bed++; if(!keep.has(i)) bedFree++; } }

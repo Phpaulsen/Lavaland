@@ -46,7 +46,8 @@ export function creHitWith(CR,c,tap){
 }
 /** @param {Port} CR @param {any} dt */
 export function creTickWith(CR,dt){
-  const hx=P.x, hy=P.y, foot=P.mode==='walk'||P.mode==='ski';
+  /* calm: Der Held löst gerade eine Rohrwand. Dann schubst, wirft und federt kein Tier ihn weg, sonst endet das Rätsel mitten im Lösen. */
+  const calm=CR.calm(), hx=P.x, hy=P.y, foot=(P.mode==='walk'||P.mode==='ski')&&!calm;
   for(const c of ST.CRE){
     if(Math.abs(c.x-cam.x)>1150||c.gone>CR.time) continue;
     if(!c.ok){ if(!creInitWith(CR,c)) continue; c.ok=true; }
@@ -101,7 +102,7 @@ export function creTickWith(CR,dt){
       c.next-=dt;
       if(c.next<=0){ c.next=.4; if(CR.boxCount(c.x-44,c.x+44,c.y-54,c.y+10,/** @param {any} m */ function(m){return m===FIRE||m===LAVA;})>1){ c.warm=(c.warm||0)+.4; CR.spawn(8,c.x,c.y-36,0,-26,.8,12,'❤️'); if(c.warm>=2.8) hatchWith(CR,c); } }
     }
-    if(P.mode==='coaster') continue;
+    if(P.mode==='coaster'||calm) continue;
     const top=c.y-c.sz;
     if(f==='bront'&&P.vy>60&&Math.abs(dx)<c.sz*.55&&hy>top-8&&hy<top+c.sz*.6){ P.vy=-760; P.on=false; P.air=0; P.chute=false; CR.shout(hx,hy-56,'HUIII!'); sfx('jump'); c.hop=.3; }
     else if(c.cd<=0&&Math.abs(dx)<9+c.sz*.4&&hy>top-4&&hy<c.y+22&&!(f==='bury'&&CR.solidW(c.x,c.y-8))) creHitWith(CR,c,false);
