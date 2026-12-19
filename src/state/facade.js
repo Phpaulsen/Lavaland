@@ -1,4 +1,4 @@
-// Übergangsfassade ST (ADR 0001 Punkt 9): ein Objekt mit get/set je neu zugewiesenem Namen, der aus legacy.js umgezogen ist (Welt: world.js, Spielzustand: game.js, Lernkern: learn.js, Rätsel: puzzles.js, Sitzung: session.js).
+// Übergangsfassade ST (ADR 0001 Punkt 9): ein Objekt mit get/set je neu zugewiesenem Namen, der aus legacy.js umgezogen ist (Welt: world.js, Spielzustand: game.js, Lernkern: learn.js, Rätsel: puzzles.js, Sitzung: session.js, Held: hero.js).
 // app/wire.js schreibt x als ST.x (Codemod, tools/arch/codemod.mjs). Lesen gibt den aktuellen Wert des Moduls, Schreiben ruft den Setter.
 // Name ST statt G: G ist die Schwerkraft (core/world/const.js). Die Fassade bleibt, bis der Zustand aus app/wire.js nach state/ gezogen ist (Aufräumen B, migration-plan.md).
 import { BIO, STR, CRE, PICKS, PADS, DECO, EGGS, LOOT, DROPS, stI, NT0, NC0, seen, eggGot, lootGot, orbGot,
@@ -7,8 +7,9 @@ import { gold, gems, lootDirty, heroDirty, setGold, setGems, setLootDirty, setHe
 import { qcur, pending, battShown, battLow, warnS, FS, lastF, lastDom, setQcur, setPending, setBattShown, setBattLow, setWarnS, setFS, setLastF, setLastDom } from './learn.js';
 import { pzc, pzTm, doorQ, SCQ, setPzc, setPzTm, setDoorQ, setSCQ } from './puzzles.js';
 import { lefty, DAY, dayT, LIM, campT, newsOpen, parStore, parStum, tafTab, bakIn, setLefty, setDAY, setDayT, setLIM, setCampT, setNewsOpen, setParStore, setParStum, setTafTab, setBakIn } from './session.js';
+import { quest, qShown, qDoneT, bannerT, handT, handHint, heliLoad, nearF, nearD, nearT, mkShown, setQuest, setQShown, setQDoneT, setBannerT, setHandT, setHandHint, setHeliLoad, setNearF, setNearD, setNearT, setMkShown } from './hero.js';
 
-/** @type {{ BIO: any[], STR: any[], CRE: any[], PICKS: any[], PADS: any[], DECO: any[], EGGS: any[], LOOT: any[], DROPS: any[], stI: number, NT0: number, NC0: number, seen: Record<string, any>, eggGot: Record<string, any>, lootGot: Record<string, any>, orbGot: Record<string, any>, gold: number, gems: number, lootDirty: boolean, heroDirty: boolean, ready: boolean, saving: boolean, frozen: boolean, diskLock: boolean, traveling: boolean, paused: boolean, tool: any, task: any, talkLock: number, energy: number, found: any, hidden: any[], props: any[], tracks: any[], zips: any[], matGot: any, pzGot: any, qcur: any, pending: any, battShown: number, battLow: boolean, warnS: number, FS: any, lastF: string, lastDom: string, pzc: any, pzTm: any[], doorQ: any, SCQ: any, lefty: boolean, DAY: any, dayT: number, LIM: number, campT: any, newsOpen: any, parStore: string, parStum: any[], tafTab: string, bakIn: any }} */
+/** @type {{ BIO: any[], STR: any[], CRE: any[], PICKS: any[], PADS: any[], DECO: any[], EGGS: any[], LOOT: any[], DROPS: any[], stI: number, NT0: number, NC0: number, seen: Record<string, any>, eggGot: Record<string, any>, lootGot: Record<string, any>, orbGot: Record<string, any>, gold: number, gems: number, lootDirty: boolean, heroDirty: boolean, ready: boolean, saving: boolean, frozen: boolean, diskLock: boolean, traveling: boolean, paused: boolean, tool: any, task: any, talkLock: number, energy: number, found: any, hidden: any[], props: any[], tracks: any[], zips: any[], matGot: any, pzGot: any, qcur: any, pending: any, battShown: number, battLow: boolean, warnS: number, FS: any, lastF: string, lastDom: string, pzc: any, pzTm: any[], doorQ: any, SCQ: any, lefty: boolean, DAY: any, dayT: number, LIM: number, campT: any, newsOpen: any, parStore: string, parStum: any[], tafTab: string, bakIn: any, quest: any, qShown: string, qDoneT: number, bannerT: number, handT: number, handHint: number, heliLoad: string, nearF: any, nearD: number, nearT: number, mkShown: any }} */
 export const ST={
   get BIO(){ return BIO; }, set BIO(v){ setBIO(v); },
   get STR(){ return STR; }, set STR(v){ setSTR(v); },
@@ -68,5 +69,16 @@ export const ST={
   get parStore(){ return parStore; }, set parStore(v){ setParStore(v); },
   get parStum(){ return parStum; }, set parStum(v){ setParStum(v); },
   get tafTab(){ return tafTab; }, set tafTab(v){ setTafTab(v); },
-  get bakIn(){ return bakIn; }, set bakIn(v){ setBakIn(v); }
+  get bakIn(){ return bakIn; }, set bakIn(v){ setBakIn(v); },
+  get quest(){ return quest; }, set quest(v){ setQuest(v); },
+  get qShown(){ return qShown; }, set qShown(v){ setQShown(v); },
+  get qDoneT(){ return qDoneT; }, set qDoneT(v){ setQDoneT(v); },
+  get bannerT(){ return bannerT; }, set bannerT(v){ setBannerT(v); },
+  get handT(){ return handT; }, set handT(v){ setHandT(v); },
+  get handHint(){ return handHint; }, set handHint(v){ setHandHint(v); },
+  get heliLoad(){ return heliLoad; }, set heliLoad(v){ setHeliLoad(v); },
+  get nearF(){ return nearF; }, set nearF(v){ setNearF(v); },
+  get nearD(){ return nearD; }, set nearD(v){ setNearD(v); },
+  get nearT(){ return nearT; }, set nearT(v){ setNearT(v); },
+  get mkShown(){ return mkShown; }, set mkShown(v){ setMkShown(v); }
 };
