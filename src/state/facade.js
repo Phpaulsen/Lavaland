@@ -1,4 +1,4 @@
-// Übergangsfassade ST (ADR 0001 Punkt 9): ein Objekt mit get/set je neu zugewiesenem Namen, der aus legacy.js umgezogen ist (Welt: world.js, Spielzustand: game.js, Lernkern: learn.js, Rätsel: puzzles.js, Sitzung: session.js, Held: hero.js).
+// Übergangsfassade ST (ADR 0001 Punkt 9): ein Objekt mit get/set je neu zugewiesenem Namen, der aus legacy.js umgezogen ist (Welt: world.js, Spielzustand: game.js, Lernkern: learn.js, Rätsel: puzzles.js, Sitzung: session.js, Held: hero.js, Welt: worldmeta.js).
 // app/wire.js schreibt x als ST.x (Codemod, tools/arch/codemod.mjs). Lesen gibt den aktuellen Wert des Moduls, Schreiben ruft den Setter.
 // Name ST statt G: G ist die Schwerkraft (core/world/const.js). Die Fassade bleibt, bis der Zustand aus app/wire.js nach state/ gezogen ist (Aufräumen B, migration-plan.md).
 import { BIO, STR, CRE, PICKS, PADS, DECO, EGGS, LOOT, DROPS, stI, NT0, NC0, seen, eggGot, lootGot, orbGot,
@@ -8,8 +8,9 @@ import { qcur, pending, battShown, battLow, warnS, FS, lastF, lastDom, setQcur, 
 import { pzc, pzTm, doorQ, SCQ, setPzc, setPzTm, setDoorQ, setSCQ } from './puzzles.js';
 import { lefty, DAY, dayT, LIM, campT, newsOpen, parStore, parStum, tafTab, bakIn, setLefty, setDAY, setDayT, setLIM, setCampT, setNewsOpen, setParStore, setParStum, setTafTab, setBakIn } from './session.js';
 import { quest, qShown, qDoneT, bannerT, handT, handHint, heliLoad, nearF, nearD, nearT, mkShown, setQuest, setQShown, setQDoneT, setBannerT, setHandT, setHandHint, setHeliLoad, setNearF, setNearD, setNearT, setMkShown } from './hero.js';
+import { SEED, genF, OLD_N, OLD_END, cutX, MATS, MACH, ZDEC, SPACE, VAULTS, fogDirty, fogT, setSEED, setGenF, setOLD_N, setOLD_END, setCutX, setMATS, setMACH, setZDEC, setSPACE, setVAULTS, setFogDirty, setFogT } from './worldmeta.js';
 
-/** @type {{ BIO: any[], STR: any[], CRE: any[], PICKS: any[], PADS: any[], DECO: any[], EGGS: any[], LOOT: any[], DROPS: any[], stI: number, NT0: number, NC0: number, seen: Record<string, any>, eggGot: Record<string, any>, lootGot: Record<string, any>, orbGot: Record<string, any>, gold: number, gems: number, lootDirty: boolean, heroDirty: boolean, ready: boolean, saving: boolean, frozen: boolean, diskLock: boolean, traveling: boolean, paused: boolean, tool: any, task: any, talkLock: number, energy: number, found: any, hidden: any[], props: any[], tracks: any[], zips: any[], matGot: any, pzGot: any, qcur: any, pending: any, battShown: number, battLow: boolean, warnS: number, FS: any, lastF: string, lastDom: string, pzc: any, pzTm: any[], doorQ: any, SCQ: any, lefty: boolean, DAY: any, dayT: number, LIM: number, campT: any, newsOpen: any, parStore: string, parStum: any[], tafTab: string, bakIn: any, quest: any, qShown: string, qDoneT: number, bannerT: number, handT: number, handHint: number, heliLoad: string, nearF: any, nearD: number, nearT: number, mkShown: any }} */
+/** @type {{ BIO: any[], STR: any[], CRE: any[], PICKS: any[], PADS: any[], DECO: any[], EGGS: any[], LOOT: any[], DROPS: any[], stI: number, NT0: number, NC0: number, seen: Record<string, any>, eggGot: Record<string, any>, lootGot: Record<string, any>, orbGot: Record<string, any>, gold: number, gems: number, lootDirty: boolean, heroDirty: boolean, ready: boolean, saving: boolean, frozen: boolean, diskLock: boolean, traveling: boolean, paused: boolean, tool: any, task: any, talkLock: number, energy: number, found: any, hidden: any[], props: any[], tracks: any[], zips: any[], matGot: any, pzGot: any, qcur: any, pending: any, battShown: number, battLow: boolean, warnS: number, FS: any, lastF: string, lastDom: string, pzc: any, pzTm: any[], doorQ: any, SCQ: any, lefty: boolean, DAY: any, dayT: number, LIM: number, campT: any, newsOpen: any, parStore: string, parStum: any[], tafTab: string, bakIn: any, quest: any, qShown: string, qDoneT: number, bannerT: number, handT: number, handHint: number, heliLoad: string, nearF: any, nearD: number, nearT: number, mkShown: any, SEED: number, genF: number, OLD_N: number, OLD_END: number, cutX: number, MATS: any[], MACH: any[], ZDEC: any[], SPACE: Record<string, any>, VAULTS: any[], fogDirty: boolean, fogT: number }} */
 export const ST={
   get BIO(){ return BIO; }, set BIO(v){ setBIO(v); },
   get STR(){ return STR; }, set STR(v){ setSTR(v); },
@@ -80,5 +81,17 @@ export const ST={
   get nearF(){ return nearF; }, set nearF(v){ setNearF(v); },
   get nearD(){ return nearD; }, set nearD(v){ setNearD(v); },
   get nearT(){ return nearT; }, set nearT(v){ setNearT(v); },
-  get mkShown(){ return mkShown; }, set mkShown(v){ setMkShown(v); }
+  get mkShown(){ return mkShown; }, set mkShown(v){ setMkShown(v); },
+  get SEED(){ return SEED; }, set SEED(v){ setSEED(v); },
+  get genF(){ return genF; }, set genF(v){ setGenF(v); },
+  get OLD_N(){ return OLD_N; }, set OLD_N(v){ setOLD_N(v); },
+  get OLD_END(){ return OLD_END; }, set OLD_END(v){ setOLD_END(v); },
+  get cutX(){ return cutX; }, set cutX(v){ setCutX(v); },
+  get MATS(){ return MATS; }, set MATS(v){ setMATS(v); },
+  get MACH(){ return MACH; }, set MACH(v){ setMACH(v); },
+  get ZDEC(){ return ZDEC; }, set ZDEC(v){ setZDEC(v); },
+  get SPACE(){ return SPACE; }, set SPACE(v){ setSPACE(v); },
+  get VAULTS(){ return VAULTS; }, set VAULTS(v){ setVAULTS(v); },
+  get fogDirty(){ return fogDirty; }, set fogDirty(v){ setFogDirty(v); },
+  get fogT(){ return fogT; }, set fogT(v){ setFogT(v); }
 };
