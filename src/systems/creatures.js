@@ -46,7 +46,7 @@ export function creHitWith(CR,c,tap){
 }
 /** @param {Port} CR @param {any} dt */
 export function creTickWith(CR,dt){
-  /* calm: Der Held löst gerade eine Rohrwand. Dann schubst, wirft und federt kein Tier ihn weg, sonst endet das Rätsel mitten im Lösen. */
+  /* calm: Der Held steht an einer Rohrwand (löst sie oder ist im Bereich davor). Dann schubst, wirft und federt kein Tier ihn weg, sonst endet das Rätsel mitten im Lösen. */
   const calm=CR.calm(), hx=P.x, hy=P.y, foot=(P.mode==='walk'||P.mode==='ski')&&!calm;
   for(const c of ST.CRE){
     if(Math.abs(c.x-cam.x)>1150||c.gone>CR.time) continue;
