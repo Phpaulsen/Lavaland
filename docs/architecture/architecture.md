@@ -106,6 +106,7 @@ Wurzel: `index.html` (gebaut), `sw.js` (Offline-Cache, Version `CACHE`), `manife
 | `tools/arch/samecode.mjs` | Nachweis für PR 1 (und jeden reinen Umbau des Builds): Das Skript im gebauten index.html ist derselbe Code wie das Skript der alten index.html. |
 | `tools/arch/split.mjs` | Einmalig für PR 1: zerlegt eine alte index.html (ein <style>, ein <script>) in src/index.html, src/styles.css und src/legacy.js. |
 | `tools/build.mjs` | Baut aus src/ die eine ausgelieferte Datei index.html (Skript und CSS inline) und den Testbuild dist/index.test.html. |
+| `tools/old.mjs` | Baut den Testbuild eines anderen Stands (Standard: origin/main) für Update-Test und Bildvergleich. |
 | `tools/voice/build.py` | Erzeugt die Sprachaufnahmen für alle Sätze aus texts.json. |
 | `tools/voice/collect.mjs` | Sammelt alle Sätze, die das Spiel vorlesen kann, als Liste für die Sprachaufnahmen. |
 | `tools/voice/README.md` | Vorlesestimme. |
