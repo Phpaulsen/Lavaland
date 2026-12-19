@@ -1,0 +1,14 @@
+{
+  "pr": 30.03,
+  "note": "Streich (Vereinfachungsplan Schritt 6): Funde-Knopf aus dem HUD in die Werkstatt, Spürnase leuchtet an der Karte",
+  "renames": {},
+  "changed": [
+    "collectWith",
+    "findsTickWith",
+    "eggFoundWith",
+    "uiBindWith"
+  ],
+  "removed": [],
+  "added": [],
+  "stmtsAdded": 0
+}

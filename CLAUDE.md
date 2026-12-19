@@ -19,7 +19,7 @@ node tools/build.mjs --check         # Bundle aktuell
 node tests/static.mjs && npx tsc -p .
 node tools/arch/deps.mjs             # Schichtregeln
 node tools/arch/doc.mjs              # Tabellen in architecture.md neu (CI prüft mit --check)
-node tools/arch/movecheck.mjs        # bei Umzügen: AST-gleich gegen origin/main (tools/arch/moves.json)
+node tools/arch/movecheck.mjs        # bei Umzügen: AST-gleich gegen origin/main (je PR eine neue Datei in tools/arch/moves/)
 node tests/smoke.mjs; node tests/golden.mjs; node tests/save.mjs; node tests/offline.mjs; node tests/prod.mjs
 node tools/old.mjs origin/main alt.html   # Testbuild von main (Produktionsbuild ist minifiziert, ADR 0003)
 OLD=alt.html node tests/upgrade.mjs; OLD=alt.html node tests/pixels.mjs

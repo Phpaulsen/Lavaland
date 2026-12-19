@@ -1,0 +1,42 @@
+{
+  "pr": 13,
+  "renames": {
+    "logWith": "LOG"
+  },
+  "iife": [
+    "logWith"
+  ],
+  "params": {
+    "logWith": [
+      "LP"
+    ]
+  },
+  "world": {
+    "param": "LP",
+    "names": [
+      "errAdd",
+      "uiOpen",
+      "energy",
+      "frozen",
+      "paused",
+      "pzc",
+      "ready",
+      "realm",
+      "tool",
+      "$",
+      "MAXE",
+      "P",
+      "SEG",
+      "parts",
+      "fireCount",
+      "lavaCount",
+      "waterCount"
+    ]
+  },
+  "changed": [
+    "LOG"
+  ],
+  "added": [
+    "LP"
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "pr": 29.6,
+  "renames": {
+    "setToolWith": "setTool",
+    "syncUIWith": "syncUI",
+    "pulseWith": "pulse",
+    "flashWith": "flash",
+    "bannerWith": "banner",
+    "postMaxWith": "postMax",
+    "uiOpenWith": "uiOpen",
+    "syncSoundWith": "syncSound",
+    "puffWith": "puff",
+    "shoutWith": "shout",
+    "flXWith": "flX",
+    "sayWith": "say",
+    "laterWith": "later",
+    "tellWith": "tell",
+    "rewardWith": "reward",
+    "syncOwnWith": "syncOwn",
+    "qEmoWith": "qEmo",
+    "actIconWith": "actIcon"
+  },
+  "params": {
+    "setToolWith": [
+      "HU"
+    ],
+    "syncUIWith": [
+      "HU"
+    ],
+    "pulseWith": [
+      "HU"
+    ],
+    "flashWith": [
+      "HU"
+    ],
+    "bannerWith": [
+      "HU"
+    ],
+    "postMaxWith": [
+      "HU"
+    ],
+    "uiOpenWith": [
+      "HU"
+    ],
+    "syncSoundWith": [
+      "HU"
+    ],
+    "puffWith": [
+      "HU"
+    ],
+    "shoutWith": [
+      "HU"
+    ],
+    "flXWith": [
+      "HU"
+    ],
+    "sayWith": [
+      "HU"
+    ],
+    "laterWith": [
+      "HU"
+    ],
+    "tellWith": [
+      "HU"
+    ],
+    "rewardWith": [
+      "HU"
+    ],
+    "syncOwnWith": [
+      "HU"
+    ],
+    "qEmoWith": [
+      "HU"
+    ],
+    "actIconWith": [
+      "HU"
+    ]
+  },
+  "world": {
+    "param": "HU",
+    "names": [
+      "stroke",
+      "strokeId",
+      "MODES",
+      "$",
+      "TOOLN",
+      "IC",
+      "QI",
+      "PAINT",
+      "bannerT",
+      "SCH",
+      "OVS",
+      "FLX",
+      "sayT",
+      "stq",
+      "DIGT",
+      "heliLoad",
+      "boatWet",
+      "confetti",
+      "deepIcon",
+      "nearLift",
+      "nearScope",
+      "spawn",
+      "speak",
+      "svg24",
+      "zipNear"
+    ]
+  },
+  "changed": [
+    "setTool",
+    "syncUI",
+    "pulse",
+    "flash",
+    "banner",
+    "postMax",
+    "uiOpen",
+    "syncSound",
+    "puff",
+    "shout",
+    "flX",
+    "say",
+    "later",
+    "tell",
+    "reward",
+    "syncOwn",
+    "qEmo",
+    "actIcon"
+  ],
+  "removed": [],
+  "added": [
+    "HU"
+  ]
+}

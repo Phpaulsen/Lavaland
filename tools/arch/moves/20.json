@@ -1,0 +1,99 @@
+{
+  "pr": 20,
+  "renames": {
+    "skyMarkWith": "skyMark",
+    "skyDoneWith": "skyDone",
+    "gearStepWith": "gearStep",
+    "chainQuestWith": "chainQuest",
+    "qEventWith": "qEvent",
+    "newQuestWith": "newQuest",
+    "prepFindWith": "prepFind",
+    "showQuestWith": "showQuest",
+    "renderQuestWith": "renderQuest",
+    "questTickWith": "questTick",
+    "questPointWith": "questPoint"
+  },
+  "params": {
+    "skyMarkWith": [
+      "QP"
+    ],
+    "skyDoneWith": [
+      "QP"
+    ],
+    "gearStepWith": [
+      "QP"
+    ],
+    "chainQuestWith": [
+      "QP"
+    ],
+    "qEventWith": [
+      "QP"
+    ],
+    "newQuestWith": [
+      "QP"
+    ],
+    "prepFindWith": [
+      "QP"
+    ],
+    "showQuestWith": [
+      "QP"
+    ],
+    "renderQuestWith": [
+      "QP"
+    ],
+    "questTickWith": [
+      "QP"
+    ],
+    "questPointWith": [
+      "QP"
+    ]
+  },
+  "world": {
+    "param": "QP",
+    "names": [
+      "QSKY",
+      "realm",
+      "canBuild",
+      "gearLv",
+      "GEAR",
+      "nextMach",
+      "QDEEP",
+      "quest",
+      "QSCRIPT",
+      "nextLand",
+      "eggLand",
+      "ri",
+      "ground",
+      "surfaceY",
+      "solidW",
+      "QDEF",
+      "$",
+      "qShown",
+      "speak",
+      "pulse",
+      "qDoneT",
+      "saveHero",
+      "onSnow",
+      "banner",
+      "confetti",
+      "stationY",
+      "SPACE",
+      "LIFT0"
+    ]
+  },
+  "changed": [
+    "qEvent",
+    "skyMark",
+    "newQuest",
+    "showQuest",
+    "questPoint",
+    "questTick"
+  ],
+  "removed": [],
+  "added": [
+    "QP",
+    "questsWith"
+  ],
+  "stmtsAdded": 1,
+  "stmtsRemoved": 1
+}

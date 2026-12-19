@@ -1,0 +1,85 @@
+{
+  "pr": 29.65,
+  "renames": {
+    "dayLoadWith": "dayLoad",
+    "daySaveWith": "daySave",
+    "dayAddWith": "dayAdd",
+    "dayTickWith": "dayTick",
+    "limCheckWith": "limCheck",
+    "campSoonWith": "campSoon",
+    "pluralWith": "plural",
+    "openCampWith": "openCamp",
+    "campRestWith": "campRest",
+    "goldSwapWith": "goldSwap"
+  },
+  "params": {
+    "dayLoadWith": [
+      "DY"
+    ],
+    "daySaveWith": [
+      "DY"
+    ],
+    "dayAddWith": [
+      "DY"
+    ],
+    "dayTickWith": [
+      "DY"
+    ],
+    "limCheckWith": [
+      "DY"
+    ],
+    "campSoonWith": [
+      "DY"
+    ],
+    "pluralWith": [
+      "DY"
+    ],
+    "openCampWith": [
+      "DY"
+    ],
+    "campRestWith": [
+      "DY"
+    ],
+    "goldSwapWith": [
+      "DY"
+    ]
+  },
+  "world": {
+    "param": "DY",
+    "names": [
+      "DAY",
+      "K_DAY",
+      "dayT",
+      "LIM",
+      "$",
+      "CAMPGAP",
+      "campT",
+      "GOLDZ",
+      "GEMZ",
+      "banner",
+      "labBadge",
+      "saveFinds",
+      "saveGame",
+      "saveHero",
+      "say",
+      "speak",
+      "uiOpen"
+    ]
+  },
+  "changed": [
+    "dayLoad",
+    "daySave",
+    "dayAdd",
+    "dayTick",
+    "limCheck",
+    "campSoon",
+    "plural",
+    "openCamp",
+    "campRest",
+    "goldSwap"
+  ],
+  "removed": [],
+  "added": [
+    "DY"
+  ]
+}

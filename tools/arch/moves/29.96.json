@@ -1,0 +1,9 @@
+{
+  "pr": 29.96,
+  "note": "29g3a: legacy.js gelöscht, main.js ruft wire(); Testzugang window.__lv statt eval",
+  "renames": {},
+  "changed": [],
+  "removed": [],
+  "added": [],
+  "stmtsAdded": 0
+}
