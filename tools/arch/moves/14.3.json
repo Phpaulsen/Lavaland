@@ -1,0 +1,31 @@
+{
+  "pr": 14.3,
+  "facade": {
+    "name": "ST",
+    "names": [
+      "ready",
+      "saving",
+      "frozen",
+      "diskLock",
+      "traveling",
+      "paused",
+      "tool",
+      "task",
+      "talkLock"
+    ]
+  },
+  "changed": [
+    "ST"
+  ],
+  "added": [
+    "setReady",
+    "setSaving",
+    "setFrozen",
+    "setDiskLock",
+    "setTraveling",
+    "setPaused",
+    "setToolV",
+    "setTask",
+    "setTalkLock"
+  ]
+}

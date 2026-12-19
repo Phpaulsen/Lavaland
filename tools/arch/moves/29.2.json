@@ -1,0 +1,159 @@
+{
+  "pr": 29.2,
+  "renames": {
+    "rrWith": "rr",
+    "circleWith": "circle",
+    "mixWith": "mix",
+    "lerpCWith": "lerpC",
+    "emoWith": "emo",
+    "arrowWith": "arrow",
+    "knobWith": "knob",
+    "drawTreeWith": "drawTree",
+    "drawCloudWith": "drawCloud",
+    "drawSpaceWith": "drawSpace",
+    "hillsWith": "hills",
+    "drawDarkWith": "drawDark",
+    "drawFarWith": "drawFar",
+    "drawNebulaWith": "drawNebula",
+    "drawFindsWith": "drawFinds",
+    "drawPropWith": "drawProp",
+    "drawDoorWith": "drawDoor",
+    "drawScopeWith": "drawScope"
+  },
+  "params": {
+    "rrWith": [
+      "SC",
+      "ctx"
+    ],
+    "circleWith": [
+      "SC",
+      "ctx"
+    ],
+    "mixWith": [
+      "SC"
+    ],
+    "lerpCWith": [
+      "SC"
+    ],
+    "emoWith": [
+      "SC",
+      "ctx"
+    ],
+    "arrowWith": [
+      "SC",
+      "ctx"
+    ],
+    "knobWith": [
+      "SC",
+      "ctx"
+    ],
+    "drawTreeWith": [
+      "SC",
+      "ctx"
+    ],
+    "drawCloudWith": [
+      "SC",
+      "ctx"
+    ],
+    "drawSpaceWith": [
+      "SC",
+      "ctx"
+    ],
+    "hillsWith": [
+      "SC",
+      "ctx"
+    ],
+    "drawDarkWith": [
+      "SC",
+      "ctx"
+    ],
+    "drawFarWith": [
+      "SC",
+      "ctx"
+    ],
+    "drawNebulaWith": [
+      "SC",
+      "ctx"
+    ],
+    "drawFindsWith": [
+      "SC",
+      "ctx"
+    ],
+    "drawPropWith": [
+      "SC",
+      "ctx"
+    ],
+    "drawDoorWith": [
+      "SC",
+      "ctx"
+    ],
+    "drawScopeWith": [
+      "SC",
+      "ctx"
+    ]
+  },
+  "world": {
+    "param": "SC",
+    "names": [
+      "INK",
+      "time",
+      "reduced",
+      "W",
+      "S",
+      "H",
+      "ORBS",
+      "MOONC",
+      "dkA",
+      "dkc",
+      "dkx",
+      "MATS",
+      "MATON",
+      "MACH",
+      "VAULTS",
+      "ZDEC",
+      "ZN",
+      "DPR",
+      "RBC",
+      "trees",
+      "PZI",
+      "SCOPEX",
+      "darkAt",
+      "doorPz",
+      "drawFlora",
+      "drawMan",
+      "drawOrb",
+      "findOpen",
+      "ground",
+      "marks",
+      "rlm",
+      "skyLim",
+      "star4",
+      "surfaceY",
+      "JAR"
+    ]
+  },
+  "changed": [
+    "rr",
+    "circle",
+    "mix",
+    "lerpC",
+    "emo",
+    "arrow",
+    "knob",
+    "drawTree",
+    "drawCloud",
+    "drawSpace",
+    "hills",
+    "drawDark",
+    "drawFar",
+    "drawNebula",
+    "drawFinds",
+    "drawProp",
+    "drawDoor",
+    "drawScope"
+  ],
+  "removed": [],
+  "added": [
+    "SC"
+  ]
+}

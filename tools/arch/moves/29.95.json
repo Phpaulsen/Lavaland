@@ -1,0 +1,9 @@
+{
+  "pr": 29.95,
+  "note": "IIFE-Körper aus legacy.js unverändert nach app/wire.js als export function wire(){…}; legacy.js ruft wire();",
+  "renames": {},
+  "changed": [],
+  "removed": [],
+  "added": [],
+  "stmtsAdded": 1
+}

@@ -1,0 +1,20 @@
+{
+  "pr": 15.8,
+  "changed": [
+    "arrive",
+    "QDEF",
+    "newQuest",
+    "questTick",
+    "questPoint",
+    "deepTick"
+  ],
+  "added": [
+    "qEmo",
+    "QDEEP",
+    "QSKY",
+    "skyMark",
+    "skyDone",
+    "gearStep",
+    "chainQuest"
+  ]
+}

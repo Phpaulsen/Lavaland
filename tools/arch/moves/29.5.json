@@ -1,0 +1,188 @@
+{
+  "pr": 29.5,
+  "renames": {
+    "boxCountWith": "boxCount",
+    "teleportWith": "teleport",
+    "placeFindWith": "placeFind",
+    "hideFindsWith": "hideFinds",
+    "renderAlbumWith": "renderAlbum",
+    "orbsOfWith": "orbsOf",
+    "portalTickWith": "portalTick",
+    "dropBombWith": "dropBomb",
+    "blastWith": "blast",
+    "sonarTargetWith": "sonarTarget",
+    "discoverWith": "discover",
+    "discoWith": "disco",
+    "pupsWith": "pups",
+    "keyTapWith": "keyTap",
+    "rainCloudWith": "rainCloud",
+    "shakeTreeWith": "shakeTree",
+    "tapWorldWith": "tapWorld",
+    "nearScopeWith": "nearScope",
+    "scopeOpenWith": "scopeOpen",
+    "scopeRenderWith": "scopeRender",
+    "scopePickWith": "scopePick",
+    "sonarWith": "sonar"
+  },
+  "params": {
+    "boxCountWith": [
+      "TW"
+    ],
+    "teleportWith": [
+      "TW"
+    ],
+    "placeFindWith": [
+      "TW"
+    ],
+    "hideFindsWith": [
+      "TW"
+    ],
+    "renderAlbumWith": [
+      "TW"
+    ],
+    "orbsOfWith": [
+      "TW"
+    ],
+    "portalTickWith": [
+      "TW"
+    ],
+    "dropBombWith": [
+      "TW"
+    ],
+    "blastWith": [
+      "TW"
+    ],
+    "sonarTargetWith": [
+      "TW"
+    ],
+    "discoverWith": [
+      "TW"
+    ],
+    "discoWith": [
+      "TW"
+    ],
+    "pupsWith": [
+      "TW"
+    ],
+    "keyTapWith": [
+      "TW"
+    ],
+    "rainCloudWith": [
+      "TW"
+    ],
+    "shakeTreeWith": [
+      "TW"
+    ],
+    "tapWorldWith": [
+      "TW"
+    ],
+    "nearScopeWith": [
+      "TW"
+    ],
+    "scopeOpenWith": [
+      "TW"
+    ],
+    "scopeRenderWith": [
+      "TW"
+    ],
+    "scopePickWith": [
+      "TW"
+    ],
+    "sonarWith": [
+      "TW"
+    ]
+  },
+  "world": {
+    "param": "TW",
+    "names": [
+      "trees",
+      "clouds",
+      "SEED",
+      "FINDS",
+      "get",
+      "RLM",
+      "exitHint",
+      "portalOff",
+      "portO",
+      "portalT",
+      "BOMBE",
+      "bombs",
+      "shake",
+      "genF",
+      "discoT",
+      "beatT",
+      "idleT",
+      "keySeq",
+      "dTaps",
+      "time",
+      "skyRb",
+      "bolt",
+      "W",
+      "H",
+      "S",
+      "nightOn",
+      "tkN",
+      "tkT",
+      "N",
+      "SCOPEX",
+      "SCQ",
+      "FX",
+      "banner",
+      "bore",
+      "burn",
+      "confetti",
+      "creHit",
+      "deepTap",
+      "flX",
+      "grow",
+      "hudLoot",
+      "paintPay",
+      "pinFly",
+      "postMax",
+      "puff",
+      "qEvent",
+      "renderEggs",
+      "rlm",
+      "say",
+      "setMode",
+      "shout",
+      "shuffle",
+      "smoke",
+      "spawn",
+      "speak",
+      "toWorld",
+      "travel",
+      "uiOpen",
+      "yetiHit",
+      "$"
+    ]
+  },
+  "changed": [
+    "boxCount",
+    "teleport",
+    "placeFind",
+    "hideFinds",
+    "renderAlbum",
+    "orbsOf",
+    "portalTick",
+    "dropBomb",
+    "blast",
+    "sonarTarget",
+    "discover",
+    "disco",
+    "pups",
+    "keyTap",
+    "rainCloud",
+    "shakeTree",
+    "tapWorld",
+    "nearScope",
+    "scopeOpen",
+    "scopeRender",
+    "scopePick",
+    "sonar"
+  ],
+  "removed": [],
+  "added": [
+    "TW"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "pr": 28.5,
+  "renames": {
+    "rlmWith": "rlm",
+    "setRealmWith": "setRealm",
+    "wcWith": "wc"
+  },
+  "params": {
+    "rlmWith": [
+      "RM"
+    ],
+    "setRealmWith": [
+      "RM"
+    ],
+    "wcWith": [
+      "RM"
+    ]
+  },
+  "world": {
+    "param": "RM",
+    "names": [
+      "RLM",
+      "setPal"
+    ]
+  },
+  "changed": [
+    "rlm",
+    "setRealm",
+    "wc"
+  ],
+  "removed": [],
+  "added": [
+    "RM"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "pr": 33,
+  "note": "Aufräumen B, Schritt 3: Sitzungs-Zustand (Optionen, Tag, Limit, Lagerfeuer, Elternansicht, Umzug) aus app/wire.js nach state/session.js (verhaltensneutral)",
+  "facade": {
+    "name": "ST",
+    "names": [
+      "lefty",
+      "DAY",
+      "dayT",
+      "LIM",
+      "campT",
+      "newsOpen",
+      "parStore",
+      "parStum",
+      "tafTab",
+      "bakIn"
+    ]
+  },
+  "changed": [
+    "ST"
+  ],
+  "added": [
+    "setLefty",
+    "setDAY",
+    "setDayT",
+    "setLIM",
+    "setCampT",
+    "setNewsOpen",
+    "setParStore",
+    "setParStum",
+    "setTafTab",
+    "setBakIn"
+  ]
+}
