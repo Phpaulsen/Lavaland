@@ -4,7 +4,7 @@
 // step, scanMobile und steam bekommen SP vorn: Ports für das, was noch in app/wire.js steht (cam, trees, genF, dust, spawn, wc).
 // Sonst ist der Text unverändert, Math.random bleibt (kein core/, Golden Master unberührt). Nicht nach core/: ADR 0001, Nachtrag 8.11.2026.
 import { grid, stamp, LIFE } from './world.js';
-import { BED, CELL, FIRE, GX, GY, ICE, LAVA, MAX_FIRE, MAX_LAVA, MAX_WATER, ROCK, ROWW, SNOW, SW, TOP, WATER, WINW, WOOD } from '../core/world/const.js';
+import { BED, CELL, FIRE, FUSE, GX, GY, ICE, LAVA, MAX_FIRE, MAX_LAVA, MAX_WATER, POWDER, ROCK, ROWW, SNOW, SW, TOP, WATER, WINW, WOOD } from '../core/world/const.js';
 import { inGrid } from '../core/world/shape.js';
 
 /** Ports aus legacy.js (const SP dort). @typedef {Record<string, any>} SimPorts */
@@ -14,6 +14,9 @@ export let bx0=GX,bx1=-1,by0=GY,by1=-1, lavaCount=0, waterCount=0, fireCount=0, 
 export let rx0=new Int16Array(GY).fill(GX), rx1=new Int16Array(GY).fill(-1), qx0=new Int16Array(GY).fill(GX), qx1=new Int16Array(GY).fill(-1);
 export let px0=GX,px1=-1,py0=GY,py1=-1;
 export let winC=-9999;
+/* Lunte und Pulver, die Feuer oder Lava berührt haben (Sprengkammern). systems/spreng.js arbeitet sie ab, ohne Zufall. */
+/** @type {number[]} */
+export const IGN=[];
 
 /** @param {any} i @param {any} v */
 export function lifeS(i,v){
@@ -62,6 +65,7 @@ export function react(i,p){
     if(m===ICE){ if(Math.random()<p*1.6){ grid[n]=WATER; extI(n); } }
     else if(m===WOOD){ if(Math.random()<p){ grid[n]=FIRE; lifeS(n,150+(Math.random()*70|0)); extI(n); } }
     else if(m===SNOW){ if(Math.random()<p*1.4){ grid[n]=(waterCount<MAX_WATER-300&&Math.random()<.22)?WATER:0; extI(n); } }
+    else if(m===FUSE||m===POWDER){ if(IGN.length<256) IGN.push(n); }
   }
 }
 /** @param {SimPorts} SP @param {any} x @param {any} y */
