@@ -1,0 +1,25 @@
+{
+  "pr": 34.4,
+  "note": "Feature (kein Umzug, Backlog-Idee 7 Schritt 5): Sprengkasten (Bombe, Riesenbombe, Fass, Lunte in einer Karte wie der Zauberkasten); Fass und Lunte frei nach Kammern, in denen das Kind sie gelegt hat (hero.spr); Bombe zündet Lunte",
+  "changed": [
+    "HU",
+    "PT",
+    "PAINTM",
+    "TOOLS",
+    "UB",
+    "LK",
+    "drainWith",
+    "syncUIWith",
+    "pulseWith",
+    "paintDoWith",
+    "paintStepWith",
+    "takeWith",
+    "skWinWith"
+  ],
+  "removed": [],
+  "added": [
+    "dropBarrel",
+    "BOOMT"
+  ],
+  "stmtsAdded": 2
+}

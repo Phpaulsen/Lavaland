@@ -3,9 +3,9 @@
 // gold, gems, lootDirty und heroDirty werden neu zugewiesen: app/wire.js schreibt sie als ST.x, die Fassade ruft die Setter.
 
 /** @type {any} */
-/* Feste Grundform des Helden. Felder, die später dazukamen und nur bei Bedarf im Spielstand stehen (mg: Riesenbomben aus Sprengkammern), sind optional. */
+/* Feste Grundform des Helden. Felder, die später dazukamen und nur bei Bedarf im Spielstand stehen (mg: Riesenbomben aus Sprengkammern, spr: im Sprengkasten freie Teile), sind optional. */
 const HERO0={xp:0,lvl:1,up:{dig:0,motor:0,jet:0,compass:0,luck:0,heat:0},own:{},pet:'',hat:'',tnt:0,qn:0,quest:null,day:'',st:{ch:1,on:false},eggs:0,trail:false,ext:false,big:false,dr:0,rk:0,lp:0,zn:0,mat:{},mk:{},pz:{},pzn:0,deep:false,fin:0};
-/** @type {typeof HERO0 & {mg?: number}} */
+/** @type {typeof HERO0 & {mg?: number, spr?: string}} */
 export let hero=HERO0;
 export let gold=0, gems=0, lootDirty=false, heroDirty=false;
 

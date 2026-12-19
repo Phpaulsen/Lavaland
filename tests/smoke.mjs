@@ -257,6 +257,8 @@ test('Sprengkammer spielen: Nah-Modus, Fehlversuch kostenlos, Lösung gibt drei 
   for (let i = 0; i < 80 && await ev("skc&&skc.phase==='run'"); i++) await page.waitForTimeout(100);
   if (!(await ev('sk[' + k + '].st===1')) || await ev('hero.mg') !== 3) throw new Error('Lösung ohne Lohn: ' + await ev('JSON.stringify([sk[' + k + '],hero.mg,skc&&skc.phase])'));
   if (!(await ev("snapshot().sk[" + k + "].st===1"))) throw new Error('gelöst nicht im Spielstand');
+  const want = [...new Set(plan.parts.replace(/[^P-]/g, ''))].sort().join('');
+  if ((await ev("(hero.spr||'').split('').sort().join('')")) !== want) throw new Error('Sprengkasten-Teile nicht frei: ' + await ev('hero.spr') + ' statt ' + want);
   for (let i = 0; i < 40 && await ev('skNah()'); i++) await page.waitForTimeout(100);
   if (await ev('skNah()')) throw new Error('Nah-Modus endet nach dem Lösen nicht');
   await page.waitForTimeout(1300);
@@ -264,7 +266,7 @@ test('Sprengkammer spielen: Nah-Modus, Fehlversuch kostenlos, Lösung gibt drei 
   await ev('ST.energy=MAXE; bombs.length=0; dropBomb(P.x+200,P.y-300,true)');
   if (await ev('hero.mg') !== 2 || await ev('ST.energy') !== await ev('MAXE') || !(await ev('bombs.length===1&&bombs[0].big'))) throw new Error('Riesenbombe nicht aus dem Vorrat');
   if (await ev("$('mega-n').textContent") !== '2') throw new Error('Vorrat nicht im HUD');
-  await ev(`bombs.length=0; hero.mg=0; hudLoot(); P.x=${home[0]}; P.y=${home[1]}; P.vx=0; P.vy=0`);
+  await ev(`bombs.length=0; hero.mg=0; delete hero.spr; hudLoot(); P.x=${home[0]}; P.y=${home[1]}; P.vx=0; P.vy=0`);
   await page.waitForTimeout(600);
 });
 
@@ -580,6 +582,32 @@ test('Riesenbombe kostet 375 Akku, sprengt größer, nur mit genug Akku', async 
     fill(); a=cnt(); blast(x,y,false); b=cnt(); const s=a-b; fill(); a=cnt(); blast(x,y,true); b=cnt(); return [s,a-b]; })()`);
   if (!(n[1] > n[0] * 2)) throw new Error('Riesenbombe nicht größer: ' + n.join(' / '));
   await ev('setTool(null); hero.tnt=0; ST.energy=MAXE'); await page.waitForTimeout(500);
+});
+
+test('Sprengkasten: Bomben, Fass und Lunte in einer Karte, Fass und Lunte erst nach einer Kammer', async ({ ev, page }) => {
+  await ev("OVS.forEach(o=>o.hidden=true); ST.paused=false; setMode('walk'); setTool(null); delete hero.spr; hudLoot()");
+  const r0 = await ev("[$('tool-cards').contains($('tool-boom')), !$('tool-cards').contains($('tool-tnt')), $('boom-cards').contains($('tool-mega')), $('tool-fuse').hidden, $('tool-powder').hidden].join()");
+  if (r0 !== 'true,true,true,true,true') throw new Error('Sprengkasten falsch aufgebaut: ' + r0);
+  await ev("$('tool-boom').click()");
+  if (await ev("$('boom').hidden")) throw new Error('Sprengkasten öffnet nicht');
+  await ev("hero.spr='-P'; hudLoot(); $('tool-powder').click()");
+  if (await ev("$('tool-fuse').hidden||$('tool-powder').hidden")) throw new Error('Fass und Lunte nicht frei');
+  if (await ev("ST.tool") !== 'powder' || !(await ev("$('boom').hidden"))) throw new Error('Fass nicht gewählt: ' + await ev('ST.tool'));
+  const r = await ev(`(()=>{ const x=3000, y=ground(3000)-200, cx=Math.floor(x/CELL), cy=Math.floor((y-TOP)/CELL);
+    for(let r=cy-12;r<=cy+12;r++) for(let c=cx-40;c<=cx+40;c++) grid[r*GX+c]=0;
+    ST.energy=MAXE; dropBarrel(x,y); let pw=0; for(let r=cy-2;r<=cy+2;r++) for(let c=cx-2;c<=cx+2;c++) if(grid[r*GX+c]===POWDER) pw++;
+    const e1=MAXE-ST.energy; for(let r=cy-2;r<=cy+2;r++) for(let c=cx-2;c<=cx+2;c++) grid[r*GX+c]=0;
+    ST.tool='fuse'; ST.energy=MAXE; for(let k=0;k<30;k++) paintAtWith(PT,x+k*CELL,y);
+    let fu=0; for(let c=cx;c<cx+30;c++) if(grid[cy*GX+c]===FUSE) fu++;
+    return {pw, e1, fu, e2:MAXE-ST.energy, x, y}; })()`);
+  if (r.pw !== 9 || r.e1 !== 15) throw new Error('Fass falsch: ' + JSON.stringify(r));
+  if (r.fu !== 30 || !(r.e2 > 0 && r.e2 < 1)) throw new Error('Lunte falsch: ' + JSON.stringify(r));
+  await ev(`BURN.clear(); IGN.length=0; blast(${r.x}-40,${r.y},false)`);
+  await page.waitForTimeout(400);
+  if (!(await ev('BURN.size>0'))) throw new Error('Bombe zündet die Lunte nicht');
+  await page.waitForTimeout(4500);
+  if (await ev(`(()=>{ const cy=Math.floor((${r.y}-TOP)/CELL), cx=Math.floor(${r.x}/CELL); let n=0; for(let c=cx;c<cx+30;c++) if(grid[cy*GX+c]===FUSE) n++; return n; })()`)) throw new Error('Lunte brennt nicht ab');
+  await ev("setTool(null); delete hero.spr; hudLoot(); ST.energy=MAXE; OVS.forEach(o=>o.hidden=true)");
 });
 
 test('Schutz wird in der Werkstatt gebaut', async ({ ev }) => {

@@ -17,10 +17,11 @@ export function syncUIWith(HU){
   HU.$('btn-tool').firstChild.innerHTML=ST.tool?HU.IC[ST.tool]:HU.QI.hand;
   HU.$('btn-tool').setAttribute('aria-pressed',String(!!ST.tool));
   HU.$('tool-magic').setAttribute('aria-pressed',String(!!HU.PAINT[ST.tool]));
+  HU.$('tool-boom').setAttribute('aria-pressed',String(!!HU.BOOMT[ST.tool]));
 }
 /** @param {Port} HU @param {any} id */
 export function pulseWith(HU,id){
-  if(id.indexOf('mode-')===0) pulseWith(HU,'btn-veh'); else if(id.indexOf('tool-')===0){ pulseWith(HU,'btn-tool'); if(HU.PAINT[id.slice(5)]) pulseWith(HU,'tool-magic'); }
+  if(id.indexOf('mode-')===0) pulseWith(HU,'btn-veh'); else if(id.indexOf('tool-')===0){ pulseWith(HU,'btn-tool'); if(HU.PAINT[id.slice(5)]) pulseWith(HU,'tool-magic'); if(HU.BOOMT[id.slice(5)]) pulseWith(HU,'tool-boom'); }
   const el=HU.$(id); if(!el||el.classList.contains('pulse')) return;
   el.classList.add('pulse');
   setTimeout(function(){el.classList.remove('pulse');},2700);

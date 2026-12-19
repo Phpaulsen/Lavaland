@@ -5,7 +5,7 @@
 // Entscheidung 9.11.: Zustand zieht später je Bereich als Aufräum-PR nach state/ (migration-plan.md). Bis dahin @ts-nocheck.
 import { SIDE, register, safeWith, drawLayer } from '../systems/index.js';
 import { rng, hash2, riWith, shuffleWith } from '../core/rng.js';
-import { HOME_W, HOME_GX, WORLD_W0, WORLD_W, CELL, GX, GY, GY0, KEEPR, WINW, SW, ROWW, SH, TOP, VOLC, G, TAU, LAVA, FIRE, WATER, EARTH, ROCK, ICE, WOOD, BED, DEEP, HOT, CORE, GOLD, GEM, SNOW, SHELL, MAX_LAVA, MAX_WATER, MAX_FIRE, SKY_TOP, SKYL, SKY_END, MOON, STALL_X, SITE, FLAT, clamp, baseG, bump, siteY, rawH, B0, EXT_X, EXC, HOME_END, WL, WLR } from '../core/world/const.js';
+import { HOME_W, HOME_GX, WORLD_W0, WORLD_W, CELL, GX, GY, GY0, KEEPR, WINW, SW, ROWW, SH, TOP, VOLC, G, TAU, LAVA, FIRE, WATER, EARTH, ROCK, ICE, WOOD, BED, DEEP, HOT, CORE, GOLD, GEM, SNOW, SHELL, FUSE, POWDER, MAX_LAVA, MAX_WATER, MAX_FIRE, SKY_TOP, SKYL, SKY_END, MOON, STALL_X, SITE, FLAT, clamp, baseG, bump, siteY, rawH, B0, EXT_X, EXC, HOME_END, WL, WLR } from '../core/world/const.js';
 import { idxs } from '../core/puzzles/util.js';
 import { tkKey, mkMusterWith } from '../core/puzzles/muster.js';
 import { mkSternWith } from '../core/puzzles/stern.js';
@@ -414,6 +414,7 @@ const HU={
   IC,
   QI,
   get PAINT(){ return PAINT; },
+  get BOOMT(){ return BOOMT; },
   get bannerT(){ return ST.bannerT; },
   set bannerT(v){ ST.bannerT=v; },
   get SCH(){ return SCH; },
@@ -478,6 +479,8 @@ const PT={
   get H(){ return H; },
   get PAINTM(){ return PAINTM; },
   get PAINTC(){ return PAINTC; },
+  get BOOMT(){ return BOOMT; },
+  dropBarrel,
   get pointers(){ return pointers; },
   get HANDT(){ return HANDT; },
   get time(){ return time; },
@@ -505,8 +508,16 @@ function toWorld(sx,sy){ return toWorldWith(PT,sx,sy); }
 function disc(cx,cy,r,m){ return discWith(PT,cx,cy,r,m); }
 /* Zauberkasten: Malen kostet Akku je Zelle, die wirklich neu den Stoff bekommt (Entscheidung 8.11.). Gezählt wird im Pinselbereich vorher und nachher;
    putUp klettert bis zu 8 Zellen nach oben, darum reicht das Fenster 11 Zellen hoch. Wählen und Stillhalten kosten nichts. */
-const PAINTM={lava:LAVA,fire:FIRE,water:WATER,ice:ICE,earth:EARTH,snow:SNOW}, PAINTC=.012;
+const PAINTM={lava:LAVA,fire:FIRE,water:WATER,ice:ICE,earth:EARTH,snow:SNOW,fuse:FUSE}, PAINTC=.012;
 function paintPay(e){ return paintPayWith(PT,e); }
+/* Sprengkasten: Ein Tippen stellt ein Fass aus 3×3 Pulverzellen hin, nur auf freie Zellen. Es kostet wie eine kleine Bombe, denn es knallt genauso. */
+function dropBarrel(/** @type {number} */ wx,/** @type {number} */ wy){
+  if(ST.energy<=0) return;
+  const cx=Math.floor(wx/CELL), cy=Math.floor((wy-TOP)/CELL);
+  let n=0;
+  for(let y=cy-1;y<=cy+1;y++) for(let x=cx-1;x<=cx+1;x++) if(x>0&&x<GX-1&&y>0&&y<GY-4&&grid[y*GX+x]===0){ grid[y*GX+x]=POWDER; n++; }
+  if(n){ paintPay(BOMBE); sfx('tick'); }
+}
 function paintStep(){ return paintStepWith(PT); }
 function endPointer(e){ return endPointerWith(PT,e); }
 function ptrBind(){ return ptrBindWith(PN); }
@@ -932,7 +943,7 @@ function portalTick(dt){ return portalTickWith(TW,dt); }
 /* ---------- Held: Stufen der Verbesserungen, Bomben aus dem alten Vorrat, Aufträge und Werkstatt-Stand. ---------- */
 try{
   const o=JSON.parse(localStorage.getItem(K_HERO)||'null');
-  if(o&&o.up){ for(const k in hero.up) hero.up[k]=clamp(o.up[k]|0,0,3); hero.xp=o.xp|0; hero.lvl=Math.max(1,o.lvl|0); hero.own=o.own||{}; hero.pet=''; hero.hat=''; hero.tnt=o.tnt|0; hero.qn=o.qn|0; hero.quest=o.quest||null; hero.day=o.day||'';  hero.eggs=o.eggs|0; hero.trail=!!o.trail; hero.ext=!!o.ext; hero.big=!!o.big; hero.dr=clamp(o.dr|0,0,3); hero.rk=clamp(o.rk|0,0,3); hero.lp=clamp(o.lp|0,0,3); hero.zn=clamp(o.zn|0,0,6); hero.mat=o.mat||{}; hero.mk=o.mk||{}; hero.pz=o.pz||{}; hero.pzn=o.pzn|0; hero.deep=!!o.deep; hero.fin=o.fin|0; if(o.mg>0) hero.mg=o.mg|0; }
+  if(o&&o.up){ for(const k in hero.up) hero.up[k]=clamp(o.up[k]|0,0,3); hero.xp=o.xp|0; hero.lvl=Math.max(1,o.lvl|0); hero.own=o.own||{}; hero.pet=''; hero.hat=''; hero.tnt=o.tnt|0; hero.qn=o.qn|0; hero.quest=o.quest||null; hero.day=o.day||'';  hero.eggs=o.eggs|0; hero.trail=!!o.trail; hero.ext=!!o.ext; hero.big=!!o.big; hero.dr=clamp(o.dr|0,0,3); hero.rk=clamp(o.rk|0,0,3); hero.lp=clamp(o.lp|0,0,3); hero.zn=clamp(o.zn|0,0,6); hero.mat=o.mat||{}; hero.mk=o.mk||{}; hero.pz=o.pz||{}; hero.pzn=o.pzn|0; hero.deep=!!o.deep; hero.fin=o.fin|0; if(o.mg>0) hero.mg=o.mg|0; if(typeof o.spr==='string') hero.spr=o.spr; }
 }catch(_){}
 const bombs=[], pet={x:820,y:0};
 function saveHero(){ return saveHeroWith(SV); }
@@ -1683,10 +1694,12 @@ const CT={
   keyTap
 };
 const VEH=[['walk','Laufen'],['ski','Ski fahren'],['car','Auto'],['plane','Flugzeug'],['rocket','Rakete'],['bagger','Bagger'],['loader','Radlader'],['dumper','Kipper'],['tbm','Tunnelbohrmaschine'],['sub','U-Boot'],['balloon','Heißluftballon'],['heli','Hubschrauber'],['boat','Segelboot'],['bug','Kletterkäfer'],['coaster','Achterbahn fahren'],['dragon','Auf Mama Glut fliegen']];
-const TOOLS=[['tnt','Bombe legen'],['mega','Riesenbombe legen'],['lava','Lava malen'],['fire','Feuer malen'],['water','Wasser malen'],['ice','Eis malen'],['earth','Erde malen'],['blocks','Bauklötze setzen'],['track','Schiene malen'],['erase','Radierer'],['snow','Schnee malen'],['ball','Schneeball werfen'],['man','Schneemann bauen'],['fw','Feuerwerk zünden'],['rope','Seilrutsche spannen'],['shovel','Schaufel'],['pick','Spitzhacke'],['bow','Pfeil und Bogen']];
+const TOOLS=[['tnt','Bombe legen'],['mega','Riesenbombe legen'],['powder','Fass hinstellen'],['fuse','Lunte legen'],['lava','Lava malen'],['fire','Feuer malen'],['water','Wasser malen'],['ice','Eis malen'],['earth','Erde malen'],['blocks','Bauklötze setzen'],['track','Schiene malen'],['erase','Radierer'],['snow','Schnee malen'],['ball','Schneeball werfen'],['man','Schneemann bauen'],['fw','Feuerwerk zünden'],['rope','Seilrutsche spannen'],['shovel','Schaufel'],['pick','Spitzhacke'],['bow','Pfeil und Bogen']];
 const MODES=VEH.map(function(v){return v[0];}), TOOLN=TOOLS.map(function(t){return t[0];});
 /* Zauberkasten (Vereinfachungsplan 1b): Die sechs Malstoffe stecken in einer Karte der Werkzeugkiste und öffnen sich als eigenes Fenster. */
 const PAINT={lava:1,fire:1,water:1,ice:1,earth:1,snow:1};
+/* Sprengkasten (Backlog-Idee 7, Schritt 5): Bomben, Fass und Lunte in einer Karte, wie der Zauberkasten. Fass und Lunte erst, wenn sie in einer Sprengkammer vorkamen (hero.spr). */
+const BOOMT={tnt:1,mega:1,powder:1,fuse:1};
 function svg24(inner){ return svg24With(CT,inner); }
 
 /* Geister-Klick: Öffnet ein Tippen schon beim Aufsetzen ein Fenster, landet der Klick nach dem Loslassen im neuen Fenster, etwa auf dem Hintergrund, der es wieder schließt. Ein Klick, der nicht dort ankommt, wo der Finger aufgesetzt hat, wird verschluckt. */
@@ -1728,6 +1741,7 @@ const UB={
   get HANDT(){ return HANDT; },
   get TOOLS(){ return TOOLS; },
   get PAINT(){ return PAINT; },
+  get BOOMT(){ return BOOMT; },
   get ghostEl(){ return ghostEl; },
   set ghostEl(v){ ghostEl=v; },
   get actEl(){ return actEl; },
@@ -1794,6 +1808,7 @@ function dayNo(t){ return dayNoWith(LK,t); }
 const LK={
   get HANDT(){ return HANDT; },
   get PAINT(){ return PAINT; },
+  get BOOMT(){ return BOOMT; },
   get battLow(){ return ST.battLow; },
   set battLow(v){ ST.battLow=v; },
   get $(){ return $; },
@@ -2551,7 +2566,7 @@ function skBuild(/** @type {number} */ k){ return skBuildWith(SK,k); }
 const SQ={
   get LOG(){ return LOG; }, get realm(){ return realm; },
   get pzc(){ return ST.pzc; }, set pzc(v){ ST.pzc=v; },
-  speak, say, uiOpen, rr, circle, emo, confetti, banner, hudLoot,
+  speak, say, uiOpen, rr, circle, emo, confetti, banner, hudLoot, pulse,
   heroDirty(){ ST.heroDirty=true; },
   vw(){ return W/S0; },
   zoom(/** @type {number} */ v){ zoomK=v; zoomSet(); },
