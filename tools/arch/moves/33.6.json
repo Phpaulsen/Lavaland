@@ -1,0 +1,12 @@
+{
+  "pr": 33.6,
+  "note": "Fehlerbehebung (kein Umzug): Tiere lassen den Helden auch im Bereich vor einer Rohrwand in Ruhe (vor dem Start, nach dem Lösen), CR.calm = rwCalm",
+  "changed": [
+    "CR"
+  ],
+  "removed": [],
+  "added": [
+    "rwCalmWith",
+    "rwCalm"
+  ]
+}

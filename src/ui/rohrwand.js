@@ -132,5 +132,13 @@ export function rwDrawWith(RQ,ctx,layer,x0,x1){
     if(!a.k) RQ.emo(RQ.got(m)?'✅':'⚙️',a.x,g.top-16,RWT*.8);
   }
 }
+/** Steht der Held an einer Rohrwand: im Nah-Modus oder im Bereich davor (70 px wie beim Beenden), also auch kurz vor dem Start und nach dem Lösen?
+ * Dann lassen Tiere ihn in Ruhe (systems/creatures.js über CR.calm). Wird bei jeder Frage neu gerechnet, weil Tiere vor rwUiTick ziehen. @param {Port} RQ @returns {boolean} */
+export function rwCalmWith(RQ){
+  if(rwc) return true;
+  if(P.mode!=='walk') return false;
+  for(const m of RQ.MACH) if(m.t==='rohre'&&Math.abs(P.x-m.x)<1600&&rwHas(m)) for(const a of wallsOf(RQ,m)) if(Math.abs(P.x-a.x)<70&&Math.abs(P.y-a.y)<70) return true;
+  return false;
+}
 /** Nah-Modus aktiv? (für Tests und den Port) @returns {boolean} */
 export function rwNah(){ return !!rwc; }

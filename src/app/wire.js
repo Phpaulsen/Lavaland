@@ -15,7 +15,7 @@ import { mkWaageWith } from '../core/puzzles/waage.js';
 import { rhFlow, rhDone, mkRohreWith } from '../core/puzzles/rohre.js';
 import { rwBuildWith, rohrWith, rwRand, rwSolvedWith, rwDoorAt } from '../systems/rohrwand.js';
 import { rw } from '../state/rohrwand.js';
-import { rwUiTickWith, rwTapWith, rwHintWith, rwDrawWith, rwNah, rwHas } from '../ui/rohrwand.js';
+import { rwUiTickWith, rwTapWith, rwHintWith, rwDrawWith, rwNah, rwHas, rwCalmWith } from '../ui/rohrwand.js';
 import { rwPlan } from '../core/world/rohrwand.js';
 import { WORDS, SYL, RHYW, CASES, STAGES, fDom, fStage, fKind, fName } from '../core/learn/facts.js';
 import { BOXD, NEWDAY, FASTMS, schoolOkWith, fUnlockWith, mixPreferWith, fParkedWith } from '../core/learn/leitner.js';
@@ -569,7 +569,7 @@ const SY={
 };
 /* Port für systems/creatures.js: Zeit, Welt, Effekte, Wackeln, Belohnung und Zeichenhelfer für die Tiere. */
 const CR={
-  calm: rwNah,
+  calm: rwCalm,
   get genF(){ return genF; },
   get time(){ return time; },
   get shake(){ return shake; },
@@ -2524,6 +2524,7 @@ const RQ={
   zoom(v){ if(v!==zoomV){ zoomV=v; S=S0*v; } },
 };
 function wallTap(sx,sy){ if(!rwNah()) return false; const w=toWorld(sx,sy); return rwTapWith(RQ,w[0],w[1]); }
+function rwCalm(){ return rwCalmWith(RQ); }
 register('rohrWand',function(dt){ rwUiTickWith(RQ,dt); },function(c,layer,x0,x1){ rwDrawWith(RQ,c,layer,x0,x1); });
 function safe(s,dt){ safeWith(errAdd,s,dt); }
 
