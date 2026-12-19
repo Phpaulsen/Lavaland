@@ -1,6 +1,6 @@
 // Baut aus src/ die eine ausgelieferte Datei index.html (Skript und CSS inline) und den Testbuild dist/index.test.html.
+// index.html ist nicht im Repo (ADR 0004): Die Action „Auslieferung“ baut sie nach jedem Merge auf main.
 // Aufruf: node tools/build.mjs            baut beide
-//         node tools/build.mjs --check    baut im Speicher und scheitert, wenn index.html nicht dazu passt (CI: „Bundle aktuell“)
 //         node tools/build.mjs --watch    baut bei jeder Änderung in src/ neu
 // Der Testbuild unterscheidet sich an zwei Stellen: An der Marke /*@test-hook*/ in src/app/wire.js steht die benannte Test-API window.__lv
 // (Getter für jeden Namen im Scope von wire(), Setter für let, var und function; erzeugt aus dem AST, kein eval im Spiel),
@@ -122,12 +122,7 @@ async function writeAll() {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  if (process.argv.includes('--check')) {
-    const { html } = await build();
-    const cur = fs.readFileSync(OUT, 'utf8');
-    if (cur !== html) { console.log('FAIL index.html passt nicht zu src/. Bitte „node tools/build.mjs“ ausführen und das Ergebnis committen.'); process.exit(1); }
-    console.log('ok   index.html ist aus src/ gebaut');
-  } else if (process.argv.includes('--watch')) {
+  if (process.argv.includes('--watch')) {
     await writeAll();
     let t = null;
     fs.watch(SRC, { recursive: true }, () => { clearTimeout(t); t = setTimeout(() => writeAll().catch(e => console.error(e.message)), 100); });

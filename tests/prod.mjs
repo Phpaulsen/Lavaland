@@ -1,5 +1,5 @@
 // Rauchtest gegen das Produktionsbundle: Alle anderen Browser-Tests laufen gegen den Testbuild (mit Testzugang).
-// Dieser lädt die ausgelieferte index.html so, wie sie im Repo liegt, mit echter Content-Security-Policy, und prüft:
+// Dieser lädt die gebaute index.html (genau die Datei, die „Auslieferung“ hochlädt) mit echter Content-Security-Policy, und prüft:
 // Seite startet ohne Seitenfehler, das Spiel zeichnet, nichts landet im Fehlerprotokoll, und es gibt keinen Testzugang.
 // Aufruf: node tests/prod.mjs
 import { createRequire } from 'module';

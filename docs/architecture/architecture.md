@@ -4,14 +4,14 @@ Stand nach der Migration (PR 29g3, November 2026). Beschreibt den Code, wie er i
 
 ## 1. Überblick
 
-- Ein Spiel für ein Handy, ausgeliefert als **eine selbstständige `index.html`** (Skript und CSS inline), dazu `sw.js`, `manifest.json`, Icons, `fonts/`, `audio/`. Läuft über GitHub Pages, als installierte PWA und direkt als Datei (ADR 0001 Punkt 1, ADR 0002).
+- Ein Spiel für ein Handy, ausgeliefert als **eine selbstständige `index.html`** (Skript und CSS inline), dazu `sw.js`, `manifest.json`, Icons, `fonts/`, `audio/`. Läuft über GitHub Pages, als installierte PWA und direkt als Datei (ADR 0001 Punkt 1, ADR 0004).
 - Quelltext in `src/` als ES-Module, JavaScript mit JSDoc. **esbuild** bündelt zu einer IIFE ohne Minify (`tools/build.mjs`). Keine Laufzeitabhängigkeiten, kein Framework.
-- `index.html` im Wurzelverzeichnis ist gebaut und committet. Nie von Hand ändern; bei Konflikt neu bauen.
+- `index.html` im Wurzelverzeichnis ist gebaut und **nicht im Repo** (`.gitignore`, ADR 0004). Die Action „Auslieferung“ baut sie nach jedem Merge auf `main`.
 - `src/main.js` ruft `wire()` aus `src/app/wire.js`. `wire()` ist die Verdrahtung (Composition Root): Zustand, der noch keinem Modul gehört, Ports, Einzeiler, Handler beim Laden und der Start.
 
 ## 2. Repostruktur
 
-Wurzel: `index.html` (gebaut), `sw.js` (Offline-Cache, Version `CACHE`), `manifest.json`, `icon-*.png`, `apple-touch-icon.png`, `fonts/`, `audio/` (Sprachaufnahmen), `package.json` und `package-lock.json` (nur Werkzeuge), `tsconfig.json`, `docs/` (Architektur, ADRs, Funde), `.github/workflows/` (`test.yml` Chromium, `firefox.yml` Firefox).
+Wurzel: `index.html` (gebaut, nicht im Repo), `sw.js` (Offline-Cache, Version `CACHE`), `manifest.json`, `icon-*.png`, `apple-touch-icon.png`, `fonts/`, `audio/` (Sprachaufnahmen), `package.json` und `package-lock.json` (nur Werkzeuge), `tsconfig.json`, `docs/` (Architektur, ADRs, Funde), `.github/workflows/` (`test.yml` Chromium, `firefox.yml` Firefox, `deploy.yml` Auslieferung).
 
 <!-- doc.mjs:tree -->
 | Datei | Zweck |
@@ -397,11 +397,11 @@ Regeln: Formate nur rückwärtskompatibel ändern; neue Daten bekommen neue Schl
 
 ## 7. Build und Auslieferung
 
-- `node tools/build.mjs` baut `index.html` (Produktion) und `dist/index.test.html` (Testbuild), `--check` vergleicht nur, `--watch` baut laufend. Grundlage: `src/index.html` mit den Marken `<!-- @css -->` und `<!-- @js -->`.
+- `node tools/build.mjs` baut `index.html` (Produktion) und `dist/index.test.html` (Testbuild), `--watch` baut laufend. Grundlage: `src/index.html` mit den Marken `<!-- @css -->` und `<!-- @js -->`.
 - **Testbuild:** An der Marke `/*@test-hook*/` in `wire()` steht `window.__lv`, ein Objekt mit Gettern für jeden dort sichtbaren Namen und Settern für `let`, `var` und `function`, erzeugt aus dem AST des fertigen Bundles. Ein eigenes Skript davor stellt `window.__ev(s)` bereit: Tests schreiben Ausdrücke, die über `with(window.__lv)` ausgewertet werden. Im Produktionsbuild gibt es beides nicht (`tests/prod.mjs`).
 - **CSP** in `src/index.html`: nur eigene Quellen, Skript und Stil inline, kein `eval`. Keine fremden Skripte (`tests/static.mjs`).
 - **Größenbudget:** 530 KB roh, 178 KB gzip (`tests/static.mjs`), Ratsche aus dem Vereinfachungsplan Schritt 7. Produktionsbuild mit `minifyWhitespace` und `minifySyntax`, Testbuild ohne (ADR 0003).
-- **Auslieferung:** Jeder Merge auf `main` geht über GitHub Pages sofort live. Die gebaute `index.html` liegt im Repo (ADR 0002).
+- **Auslieferung** (ADR 0004): Nach jedem Merge auf `main` baut `deploy.yml` die Seite, prüft sie (`tests/static.mjs`, `tests/prod.mjs`) und liefert `index.html`, `sw.js`, `manifest.json`, Icons, `fonts/` und `audio/` über GitHub Pages aus (Quelle „GitHub Actions“). Scheitert ein Schritt, bleibt die alte Version live.
 - **Service Worker** `sw.js`: lädt die Seite zuerst aus dem Netz, Dateien aus dem Cache. Ändert sich die Dateiliste, steigt `CACHE`.
 
 ## 8. Tests und was sie schützen
@@ -410,7 +410,7 @@ Alle laufen bei jedem PR (`test.yml` in Chromium, `firefox.yml` in Firefox, weil
 
 | Prüfung | Schützt |
 |---|---|
-| `tools/build.mjs --check` | `index.html` ist aus `src/` gebaut. |
+| Pages-Quelle (nur PR) | Pages liefert aus der Action aus; sonst fehlte nach dem Merge das Spiel (ADR 0004). |
 | `tests/static.mjs` | Syntax, Größenbudget, Element-IDs, Speicherschlüssel, keine fremden Skripte, Paketregeln. |
 | `tsc -p .` | Typen (JSDoc) in allen Modulen außer `app/wire.js`. |
 | `tools/arch/deps.mjs` | Schichtregeln, keine Zyklen. |
