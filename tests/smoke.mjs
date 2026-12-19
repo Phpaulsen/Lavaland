@@ -188,6 +188,18 @@ test('Sprengkammer-Zellen: Wasser löscht die Lunte, die Wand bleibt stehen', as
   await ev('const {c,rr}=__sk; for(let r=rr-4;r<=rr+4;r++) for(let x=c+1;x<=c+37;x++) grid[r*GX+x]=ROCK; 1');
 });
 
+test('Sprengkammer-Zellen: Pulver im Sprengradius zündet mit (Kette aus Fässern)', async ({ ev, page }) => {
+  await ev(ROCKBOX(24000, '') + `; const c=Math.floor(P.x/CELL), rr=Math.floor((P.y-17-TOP)/CELL);
+    for(const x0 of [c+20,c+29]) for(let r=rr-1;r<=rr+1;r++) for(let x=x0;x<x0+3;x++) grid[r*GX+x]=18;
+    for(let r=rr-4;r<=rr+4;r++) for(let x=c+38;x<=c+40;x++) grid[r*GX+x]=19;
+    window.__sk={c,rr}; window.__skn=(m,x0,x1,r0,r1)=>{ let n=0; for(let r=rr+r0;r<=rr+r1;r++) for(let x=c+x0;x<=c+x1;x++) n+=grid[r*GX+x]===m; return n; };
+    grid[rr*GX+c+19]=0; put(c+19,rr,FIRE); 1`);
+  await page.waitForFunction(() => window.__ev('__skn(19,38,40,-4,4)<27'), null, { timeout: 8000 }).catch(() => {});
+  const e = await ev('({pow:__skn(18,20,31,-1,1), crk:__skn(19,38,40,-4,4)})');
+  if (e.pow !== 0 || !(e.crk < 27)) throw new Error('Kette aus Fässern: ' + JSON.stringify(e));
+  await ev('const {c,rr}=__sk; for(let r=rr-6;r<=rr+6;r++) for(let x=c+1;x<=c+48;x++) grid[r*GX+x]=ROCK; 1');
+});
+
 test('Rohrwand: Grotte wird eingebaut, im Spielstand gemerkt und wiederhergestellt', async ({ ev }) => {
   const r = await ev(`(function(){
     const empty = Object.keys(rw).length ? JSON.stringify(snapshot().rw)===JSON.stringify(rw) : snapshot().rw===undefined;

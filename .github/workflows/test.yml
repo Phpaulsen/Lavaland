@@ -63,6 +63,8 @@ jobs:
         run: node tests/smoke.mjs
       - name: Golden Master (Welt, Speicherformat, Generatoren unverändert)
         run: node tests/golden.mjs
+      - name: Sprengkammern (Kammerdaten und Löser)
+        run: node tests/spreng.mjs
       - name: Produktionsbundle (echte CSP, kein Testzugang)
         run: node tests/prod.mjs
       - name: Spielstand-Test (Rettung, Datenbankstörung, Sichern/Laden)

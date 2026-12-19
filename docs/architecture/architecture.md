@@ -36,6 +36,7 @@ Wurzel: `index.html` (gebaut, nicht im Repo), `sw.js` (Offline-Cache, Version `C
 | `src/core/world/pack.js` | Packen und Entpacken der Zellen für den Spielstand: Spalte für Spalte als Läufe. |
 | `src/core/world/rohrwand.js` | Bauplan der Rohrwand-Grotte (Backlog-Idee 6, Schritt 2). |
 | `src/core/world/shape.js` | Reine Formen der Welt: Schneeberg, Rauschen, Ellipse, Land-Arten und ihre Höhen. |
+| `src/core/world/spreng.js` | Sprengkammern (Backlog-Idee 7, Schritt 2): die 12 Kammern als Zeichenketten und ein Löser auf Kachelebene. |
 | `src/core/world/track.js` | Schienen: Punkt und Richtung auf einer Bahn. |
 | `src/index.html` | Vorlage der ausgelieferten Seite: HTML, CSP und Marken für CSS und Skript. |
 | `src/log/log.js` | Spielprotokoll für Eltern. |
@@ -123,6 +124,7 @@ Wurzel: `index.html` (gebaut, nicht im Repo), `sw.js` (Offline-Cache, Version `C
 | `tests/save.mjs` | Spielstand-Test: Der Spielstand des Kindes darf nie verloren gehen. |
 | `tests/server.mjs` | Kleiner Testserver für das Repo. |
 | `tests/smoke.mjs` | Rauchtest: startet das Spiel in einem Handy-Browser und prüft die wichtigsten Abläufe. |
+| `tests/spreng.mjs` | Sprengkammern (Backlog-Idee 7, Schritt 2): Kammerdaten und Löser, ohne Browser. |
 | `tests/static.mjs` | Statischer Test ohne Browser: Syntax aller Skripte, Größenbudget, jede $('id') hat ein Element, IDs einmalig, Speicherschlüssel, Offline-Dateien. |
 | `tests/upgrade.mjs` | Update-Test: Ein Spielstand der Live-Version (main) muss nach dem Update unverändert weiterlaufen. |
 | `tests/voice.mjs` | Vorlesetexte: Gibt es zu jedem Satz, den das Spiel vorlesen kann, eine Aufnahme? |
