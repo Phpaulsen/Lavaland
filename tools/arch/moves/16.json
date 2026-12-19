@@ -1,0 +1,12 @@
+{
+  "pr": 16,
+  "changed": [
+    "SIDE",
+    "safe"
+  ],
+  "added": [
+    "register",
+    "safeWith"
+  ],
+  "stmtsAdded": 16
+}

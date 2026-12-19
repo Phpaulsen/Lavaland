@@ -1,0 +1,29 @@
+{
+  "pr": 30.11,
+  "note": "Feature (kein Umzug, Backlog-Idee 6 Schritt 4): Lösen der Rohrwand öffnet Glutstein-Sperre und Grotte (Funde, Wasser, Rahmen zu Fels), zweite Wand vor der Tür (Stufe +2) öffnet die Nebenkammer; Einbau eingeschaltet (RWON)",
+  "renames": {},
+  "changed": [
+    "RWP",
+    "RQ",
+    "rwPlan",
+    "RWON",
+    "geo",
+    "rwStartWith",
+    "rwUiTickWith",
+    "rwTapWith",
+    "rwDrawWith"
+  ],
+  "removed": [],
+  "added": [
+    "rwSpots",
+    "planOf",
+    "floorBelow",
+    "pour",
+    "hide",
+    "rwDoorAt",
+    "rwSolvedWith",
+    "sayNext",
+    "rest",
+    "wallsOf"
+  ]
+}

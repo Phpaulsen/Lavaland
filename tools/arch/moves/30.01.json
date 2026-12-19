@@ -1,0 +1,11 @@
+{
+  "pr": 30.01,
+  "note": "Fehlerbehebung (kein Umzug): Zurück-Geste in keysBindWith abgefangen",
+  "renames": {},
+  "changed": [
+    "keysBindWith"
+  ],
+  "removed": [],
+  "added": [],
+  "stmtsAdded": 0
+}

@@ -1,0 +1,128 @@
+{
+  "pr": 26,
+  "renames": {
+    "renderMapWith": "renderMap",
+    "renderFogWith": "renderFog",
+    "mapClickWith": "mapClick",
+    "renderEggsWith": "renderEggs",
+    "eggClickWith": "eggClick",
+    "missingWith": "missing",
+    "renderLabWith": "renderLab",
+    "openLabWith": "openLab",
+    "labBuildWith": "labBuild",
+    "renderMineWith": "renderMine",
+    "openMineWith": "openMine",
+    "liftGoWith": "liftGo"
+  },
+  "params": {
+    "renderMapWith": [
+      "LM"
+    ],
+    "renderFogWith": [
+      "LM"
+    ],
+    "mapClickWith": [
+      "LM"
+    ],
+    "renderEggsWith": [
+      "LM"
+    ],
+    "eggClickWith": [
+      "LM"
+    ],
+    "missingWith": [
+      "LM"
+    ],
+    "renderLabWith": [
+      "LM"
+    ],
+    "openLabWith": [
+      "LM"
+    ],
+    "labBuildWith": [
+      "LM"
+    ],
+    "renderMineWith": [
+      "LM"
+    ],
+    "openMineWith": [
+      "LM"
+    ],
+    "liftGoWith": [
+      "LM"
+    ]
+  },
+  "world": {
+    "param": "LM",
+    "names": [
+      "rlm",
+      "marks",
+      "mapPg",
+      "nextLand",
+      "$",
+      "fogArr",
+      "RC0",
+      "FGT",
+      "FGW",
+      "RC1",
+      "FGH",
+      "fogHas",
+      "ground",
+      "genF",
+      "FCOL",
+      "fRow",
+      "MACH",
+      "VAULTS",
+      "doorShut",
+      "realm",
+      "speak",
+      "setMode",
+      "grow",
+      "smoke",
+      "teleport",
+      "EGGSVG",
+      "WEAR",
+      "PETS",
+      "EHAT",
+      "saveHero",
+      "gearLv",
+      "GEAR",
+      "MAT",
+      "MATK",
+      "GEARK",
+      "canBuild",
+      "PZON",
+      "atLab",
+      "guide",
+      "time",
+      "gearSet",
+      "confetti",
+      "banner",
+      "say",
+      "labBadge",
+      "nearCab",
+      "ZN",
+      "liftBusy",
+      "stationY",
+      "dkA",
+      "darkAt",
+      "scanMobile"
+    ]
+  },
+  "changed": [
+    "renderMap",
+    "renderFog",
+    "mapClick",
+    "renderEggs",
+    "eggClick",
+    "missing",
+    "openLab",
+    "labBuild",
+    "openMine",
+    "liftGo"
+  ],
+  "removed": [],
+  "added": [
+    "LM"
+  ]
+}

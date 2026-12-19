@@ -1,0 +1,212 @@
+{
+  "pr": 28.1,
+  "renames": {
+    "takeWith": "take",
+    "pileWith": "pile",
+    "dumpAtWith": "dumpAt",
+    "digWith": "dig",
+    "baggerActWith": "baggerAct",
+    "loaderActWith": "loaderAct",
+    "dumperActWith": "dumperAct",
+    "boreWith": "bore",
+    "bulldozeWith": "bulldoze",
+    "updCarWith": "updCar",
+    "driveWith": "drive",
+    "updBaggerWith": "updBagger",
+    "updLoaderWith": "updLoader",
+    "updDumperWith": "updDumper",
+    "updTbmWith": "updTbm",
+    "updRocketWith": "updRocket",
+    "updPlaneWith": "updPlane",
+    "updCoasterWith": "updCoaster",
+    "onSnowWith": "onSnow",
+    "updSkiWith": "updSki",
+    "updRollWith": "updRoll",
+    "skiActWith": "skiAct",
+    "updDragonWith": "updDragon",
+    "meltWith": "melt",
+    "breatheWith": "breathe",
+    "updSubWith": "updSub",
+    "updBalloonWith": "updBalloon",
+    "updHeliWith": "updHeli",
+    "heliHookWith": "heliHook",
+    "heliDropWith": "heliDrop",
+    "boatWetWith": "boatWet",
+    "updBoatWith": "updBoat",
+    "bugWallWith": "bugWall",
+    "updBugWith": "updBug"
+  },
+  "params": {
+    "takeWith": [
+      "VH"
+    ],
+    "pileWith": [
+      "VH"
+    ],
+    "dumpAtWith": [
+      "VH"
+    ],
+    "digWith": [
+      "VH"
+    ],
+    "baggerActWith": [
+      "VH"
+    ],
+    "loaderActWith": [
+      "VH"
+    ],
+    "dumperActWith": [
+      "VH"
+    ],
+    "boreWith": [
+      "VH"
+    ],
+    "bulldozeWith": [
+      "VH"
+    ],
+    "updCarWith": [
+      "VH"
+    ],
+    "driveWith": [
+      "VH"
+    ],
+    "updBaggerWith": [
+      "VH"
+    ],
+    "updLoaderWith": [
+      "VH"
+    ],
+    "updDumperWith": [
+      "VH"
+    ],
+    "updTbmWith": [
+      "VH"
+    ],
+    "updRocketWith": [
+      "VH"
+    ],
+    "updPlaneWith": [
+      "VH"
+    ],
+    "updCoasterWith": [
+      "VH"
+    ],
+    "onSnowWith": [
+      "VH"
+    ],
+    "updSkiWith": [
+      "VH"
+    ],
+    "updRollWith": [
+      "VH"
+    ],
+    "skiActWith": [
+      "VH"
+    ],
+    "updDragonWith": [
+      "VH"
+    ],
+    "meltWith": [
+      "VH"
+    ],
+    "breatheWith": [
+      "VH"
+    ],
+    "updSubWith": [
+      "VH"
+    ],
+    "updBalloonWith": [
+      "VH"
+    ],
+    "updHeliWith": [
+      "VH"
+    ],
+    "heliHookWith": [
+      "VH"
+    ],
+    "heliDropWith": [
+      "VH"
+    ],
+    "boatWetWith": [
+      "VH"
+    ],
+    "updBoatWith": [
+      "VH"
+    ],
+    "bugWallWith": [
+      "VH"
+    ],
+    "updBugWith": [
+      "VH"
+    ]
+  },
+  "world": {
+    "param": "VH",
+    "names": [
+      "shellOk",
+      "quest",
+      "qEvent",
+      "spawn",
+      "colTop",
+      "dust",
+      "bucket",
+      "shake",
+      "scoop",
+      "rot",
+      "grav",
+      "mover",
+      "solidW",
+      "drillHead",
+      "smoke",
+      "liftRide",
+      "trackAt",
+      "syncUI",
+      "swishT",
+      "puff",
+      "shout",
+      "trees",
+      "time",
+      "nearLift",
+      "rideLift",
+      "reduced",
+      "steam",
+      "putUp",
+      "BALLOON_TOP",
+      "say",
+      "heliLoad",
+      "pulse",
+      "floorAt"
+    ]
+  },
+  "changed": [
+    "take",
+    "baggerAct",
+    "loaderAct",
+    "dumperAct",
+    "bore",
+    "updCar",
+    "updBagger",
+    "updLoader",
+    "updDumper",
+    "updTbm",
+    "updRocket",
+    "updPlane",
+    "updCoaster",
+    "onSnow",
+    "updSki",
+    "skiAct",
+    "updDragon",
+    "updSub",
+    "updBalloon",
+    "updHeli",
+    "heliHook",
+    "heliDrop",
+    "boatWet",
+    "updBoat",
+    "updBug"
+  ],
+  "removed": [],
+  "added": [
+    "VH"
+  ]
+}

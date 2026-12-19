@@ -1,0 +1,17 @@
+{
+  "pr": 30.06,
+  "note": "Feature (kein Umzug, Backlog-Idee 6 Schritt 1): Zellart Glutstein, hart für alle Werkzeuge, Farbe in Welt und Karte",
+  "renames": {},
+  "changed": [
+    "FCOL",
+    "drawCellsWith",
+    "handDigWith",
+    "takeWith"
+  ],
+  "removed": [],
+  "added": [
+    "GLUT",
+    "P_GLUT"
+  ],
+  "stmtsAdded": 0
+}

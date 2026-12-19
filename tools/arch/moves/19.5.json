@@ -1,0 +1,69 @@
+{
+  "pr": 19.5,
+  "renames": {
+    "grabWith": "grab",
+    "pickTickWith": "pickTick",
+    "padsTickWith": "padsTick",
+    "grantWith": "grant",
+    "eggFoundWith": "eggFound",
+    "lootFoundWith": "lootFound",
+    "secretsTickWith": "secretsTick"
+  },
+  "params": {
+    "grabWith": [
+      "FP"
+    ],
+    "pickTickWith": [
+      "FP"
+    ],
+    "padsTickWith": [
+      "FP"
+    ],
+    "grantWith": [
+      "FP"
+    ],
+    "eggFoundWith": [
+      "FP"
+    ],
+    "lootFoundWith": [
+      "FP"
+    ],
+    "secretsTickWith": [
+      "FP"
+    ]
+  },
+  "world": {
+    "param": "FP",
+    "names": [
+      "shout",
+      "FX",
+      "time",
+      "genF",
+      "surfaceY",
+      "solidW",
+      "qEvent",
+      "confetti",
+      "pulse",
+      "banner",
+      "EGGSVG",
+      "WEAR",
+      "say",
+      "saveHero",
+      "renderAlbum",
+      "spawn",
+      "firework",
+      "bucket",
+      "scoop",
+      "drillHead"
+    ]
+  },
+  "changed": [
+    "pickTick",
+    "padsTick",
+    "secretsTick"
+  ],
+  "removed": [],
+  "added": [
+    "FP"
+  ]
+}

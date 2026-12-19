@@ -415,7 +415,7 @@ Alle laufen bei jedem PR (`test.yml` in Chromium, `firefox.yml` in Firefox, weil
 | `tsc -p .` | Typen (JSDoc) in allen Modulen außer `app/wire.js`. |
 | `tools/arch/deps.mjs` | Schichtregeln, keine Zyklen. |
 | `tools/arch/doc.mjs --check` | Diese Doku passt zum Code. |
-| `tools/arch/movecheck.mjs` | Bewegter Code ist AST-gleich (Angaben in `tools/arch/moves.json`). |
+| `tools/arch/movecheck.mjs` | Bewegter Code ist AST-gleich (Angaben in `tools/arch/moves/`, eine Datei je Schritt). |
 | `tests/golden.mjs` | Welt-Determinismus, Zufallsreihenfolge, Speicherformat, Rätsel- und Aufgabengeneratoren gegen eingefrorene Hashes. **Fixtures werden nie aktualisiert.** |
 | `tests/smoke.mjs` | Die wichtigsten Abläufe im Handy-Browser. |
 | `tests/save.mjs` | Spielstand geht nie verloren: Rettung, Datenbankstörung, Sichern und Einspielen. |

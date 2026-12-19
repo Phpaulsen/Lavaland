@@ -1,0 +1,131 @@
+{
+  "pr": 20.5,
+  "renames": {
+    "throwBallWith": "throwBall",
+    "npcHitWith": "npcHit",
+    "ballsTickWith": "ballsTick",
+    "fireworkWith": "firework",
+    "burstWith": "burst",
+    "fwsTickWith": "fwsTick",
+    "addManWith": "addMan",
+    "drawManWith": "drawMan",
+    "menTickWith": "menTick",
+    "pinFlyWith": "pinFly",
+    "pensTickWith": "pensTick",
+    "hareTickWith": "hareTick",
+    "yetiPupsWith": "yetiPups",
+    "yetiHitWith": "yetiHit",
+    "yetiTickWith": "yetiTick",
+    "fauTickWith": "fauTick",
+    "mamaTickWith": "mamaTick",
+    "stEnterWith": "stEnter",
+    "winterTickWith": "winterTick"
+  },
+  "params": {
+    "throwBallWith": [
+      "WP"
+    ],
+    "npcHitWith": [
+      "WP"
+    ],
+    "ballsTickWith": [
+      "WP"
+    ],
+    "fireworkWith": [
+      "WP"
+    ],
+    "burstWith": [
+      "WP"
+    ],
+    "fwsTickWith": [
+      "WP"
+    ],
+    "addManWith": [
+      "WP"
+    ],
+    "drawManWith": [
+      "WP"
+    ],
+    "menTickWith": [
+      "WP"
+    ],
+    "pinFlyWith": [
+      "WP"
+    ],
+    "pensTickWith": [
+      "WP"
+    ],
+    "hareTickWith": [
+      "WP"
+    ],
+    "yetiPupsWith": [
+      "WP"
+    ],
+    "yetiHitWith": [
+      "WP"
+    ],
+    "yetiTickWith": [
+      "WP"
+    ],
+    "fauTickWith": [
+      "WP"
+    ],
+    "mamaTickWith": [
+      "WP"
+    ],
+    "stEnterWith": [
+      "WP"
+    ],
+    "winterTickWith": [
+      "WP"
+    ]
+  },
+  "world": {
+    "param": "WP",
+    "names": [
+      "balls",
+      "N",
+      "flX",
+      "surfaceY",
+      "shout",
+      "steam",
+      "disc",
+      "puff",
+      "fws",
+      "ri",
+      "CONF",
+      "spawn",
+      "reduced",
+      "drawSnowman",
+      "time",
+      "floorAt",
+      "pinT",
+      "pinN",
+      "PENX",
+      "confetti",
+      "solidW",
+      "YETX",
+      "RIMY",
+      "stq",
+      "realm",
+      "manT"
+    ]
+  },
+  "changed": [
+    "throwBall",
+    "firework",
+    "burst",
+    "addMan",
+    "drawMan",
+    "pinFly",
+    "yetiHit",
+    "stEnter"
+  ],
+  "removed": [],
+  "added": [
+    "WP",
+    "winterWith"
+  ],
+  "stmtsAdded": 1,
+  "stmtsRemoved": 1
+}
