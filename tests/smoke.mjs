@@ -206,8 +206,13 @@ test('Rohrwand: Nah-Modus zoomt, Tippen dreht ein Rohr, kein Fenster, Weggehen b
   if (JSON.parse(r).r !== (q.r + 1) % 4 || JSON.parse(r).ptr !== 0) throw new Error('Tippen hat nicht gedreht oder gemalt: ' + r);
   await ev('pzOpen(window.__rwm)');
   if (!(await ev("$('pz').hidden"))) throw new Error('Rohr-Maschine mit Grotte öffnet das Fenster');
-  // Sicher weg von der Wand: Läge P.x+200 im Fels, könnte die Bewegung den Helden zurückschieben (Firefox im CI, #183, Ursache nicht belegt).
-  await ev('P.x+=200; P.y=ground(P.x)-10; P.vx=P.vy=0');
+  // Weg von der Wand, und nichts darf den Helden zurückbringen, sonst startet der Nah-Modus neu (CI 19.12.). Gefunden in Zufallswelten:
+  // eine Wespe an der Zielstelle sticht und schubst ihn zurück (Welt 597183); eine Bananenschale lässt ihn in Blickrichtung zur Wand rutschen (Welt 548802).
+  // Darum eine Stelle ohne Tier und ohne Fundsache (Schalen liegen auch als feste Sachen in ST.PICKS) im Umkreis von 250 px, Blick weg von der Wand, kein Rutschen.
+  await ev(`(function(){ const x0=P.x;
+    const near=a=>a.some(o=>Math.abs(o.x-(x0+d))<250); let d=200;
+    for(const k of [200,300,400,500,600,-300,-400,-500,-600]){ d=k; if(!near(ST.CRE)&&!near(ST.DROPS)&&!near(ST.PICKS)) break; }
+    P.x=x0+d; P.y=ground(P.x)-10; P.vx=P.vy=0; P.face=Math.sign(d); FX.slip=0; })()`);
   await page.waitForTimeout(1500);
   const b = await ev(`JSON.stringify({nah:rwNah(), pzc:!!pzc, z:S/S0, px:P.x|0, py:P.y|0, mx:window.__rwm.x|0, my:window.__rwm.y|0})`);
   await ev('OPT.mon=true');
