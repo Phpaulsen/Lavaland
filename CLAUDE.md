@@ -7,15 +7,14 @@ Aufbau, Schichten mit Importtabelle, Module, Ablauf, Spielstand, Build und Tests
 ## Verzeichnisse
 
 - `src/`: Quelltext (ES-Module, JSDoc). `src/main.js` → `src/app/wire.js` (`wire()`, Verdrahtung).
-- `index.html`: **gebaut, nie von Hand ändern.** Bei Konflikt neu bauen (ADR 0002).
+- `index.html`: **gebaut, nicht im Repo** (`.gitignore`). Die Action „Auslieferung“ (`deploy.yml`) baut und veröffentlicht sie nach jedem Merge auf `main`; scheitert sie, bleibt die alte Version live (ADR 0004).
 - `tools/`: Build (`build.mjs`) und Prüfwerkzeuge (`tools/arch/`). `tests/`: Tests und eingefrorene Fixtures. `docs/architecture/`: Architektur, ADRs, Funde.
 
 ## Befehle
 
 ```
 npm ci --ignore-scripts
-node tools/build.mjs                 # index.html und dist/index.test.html
-node tools/build.mjs --check         # Bundle aktuell
+node tools/build.mjs                 # index.html und dist/index.test.html (vor static/prod-Tests nötig)
 node tests/static.mjs && npx tsc -p .
 node tools/arch/deps.mjs             # Schichtregeln
 node tools/arch/doc.mjs              # Tabellen in architecture.md neu (CI prüft mit --check)

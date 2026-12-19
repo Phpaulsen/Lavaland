@@ -1,2 +1,4 @@
 node_modules/
 dist/
+# gebaut, nicht im Repo (ADR 0004)
+/index.html
