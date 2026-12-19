@@ -1,0 +1,35 @@
+{
+  "pr": 33.6,
+  "note": "Feature (kein Umzug, Backlog-Idee 7 Schritt 1): Zellarten Lunte, Pulver und Sprengfels; Lunte brennt im festen Takt, Pulver explodiert, Sprengfels bricht nur durch Explosionen; noch nirgends in der Welt",
+  "renames": {},
+  "changed": [
+    "bore",
+    "drawCellsWith",
+    "react",
+    "blastWith",
+    "handDigWith",
+    "takeWith",
+    "boreWith"
+  ],
+  "removed": [],
+  "added": [
+    "SK",
+    "FUSE",
+    "POWDER",
+    "CRACK",
+    "P_FUSE",
+    "P_POW",
+    "P_CRK",
+    "IGN",
+    "FUSET",
+    "POWMAX",
+    "BURN",
+    "nb",
+    "wet",
+    "igniteWith",
+    "powderWith",
+    "sprengTickWith",
+    "sprengWith"
+  ],
+  "stmtsAdded": 1
+}
