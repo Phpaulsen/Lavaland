@@ -68,6 +68,7 @@ Wurzel: `index.html` (gebaut), `sw.js` (Offline-Cache, Version `CACHE`), `manife
 | `src/state/sim.js` | Zellautomat: Lava, Wasser, Feuer und Dampf, das Rechenfenster um die Kamera und das Setzen einzelner Zellen. |
 | `src/state/terrain.js` | Welt beim Laden: Boden der Heimat (g0), harte Schichten und Zonen je Spalte, Oberkante des Schneebergs. |
 | `src/state/world.js` | Welt-Felder: die Zellen und die Spaltenwerte der Welt als Typed Arrays mit fester Größe. |
+| `src/state/worldmeta.js` | Welt-Zustand (Aufräumen B, Schritt 5): Seed und Generierungsstand, Grenzen der alten Welthälfte, Schnittkante, Maschinen, Material, Zonen-Deko, Weltraum, Schatzkammern … |
 | `src/styles.css` | Alle Stile, inline in die Seite gebaut. |
 | `src/systems/creatures.js` | Tiere (PR 19a): Laufen, Fliegen, Schwimmen, Anstoßen, Schlüpfen und Zeichnen. |
 | `src/systems/day.js` | Tagesbilanz und Lagerfeuer: Spielzeit des Tages, Elternlimit, Lagerfeuer zur Pause; dazu der einmalige Umtausch von altem Gold in Zahnräder. |
@@ -152,7 +153,7 @@ Zeile importiert Spalte: Zahl = Importe heute, · = erlaubt und ungenutzt, leer 
 | von \ nach | core | state | persistence | log | audio | systems | render | ui | app | testing |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **core** | 21 |  |  |  |  |  |  |  |  |  |
-| **state** | 13 | 17 |  |  |  |  |  |  |  |  |
+| **state** | 13 | 18 |  |  |  |  |  |  |  |  |
 | **persistence** | 1 | 5 | 4 |  |  |  |  |  |  |  |
 | **log** | 1 |  |  | · |  |  |  |  |  |  |
 | **audio** | · |  |  |  | · |  |  |  |  |  |
@@ -246,6 +247,8 @@ Erzeugt aus den Exporten. `export let` ist Zustand, den das Modul besitzt und nu
 - `src/state/terrain.js`: Welt beim Laden: Boden der Heimat (g0), harte Schichten und Zonen je Spalte, Oberkante des Schneebergs.
 - `src/state/world.js`: Welt-Felder: die Zellen und die Spaltenwerte der Welt als Typed Arrays mit fester Größe.
   Funktionen: `setBIO`, `setSTR`, `setCRE`, `setPICKS`, `setPADS`, `setDECO`, `setEGGS`, `setLOOT`, `setDROPS`, `setStI`, `setNT0`, `setNC0`, `setSeen`, `setEggGot`, `setLootGot`, `setOrbGot`. Werte: `g0`, `grid`, `stamp`, `LIFE`, `zS1`, `z4`, `zS2`, `zS3`, `grow0`, `rA`, `rB`, `rD`, `rH`, `rC`, `mtop`, `bio`, `bio2`, `bmx`, `bix`, `noCave`, `liqM`, `liqY`. Zustand (`export let`): `BIO`, `STR`, `CRE`, `PICKS`, `PADS`, `DECO`, `EGGS`, `LOOT`, `DROPS`, `stI`, `NT0`, `NC0`, `seen`, `eggGot`, `lootGot`, `orbGot`.
+- `src/state/worldmeta.js`: Welt-Zustand (Aufräumen B, Schritt 5): Seed und Generierungsstand, Grenzen der alten Welthälfte, Schnittkante, Maschinen, Material, Zonen-Deko, Weltraum, Schatzkammern …
+  Funktionen: `setSEED`, `setGenF`, `setOLD_N`, `setOLD_END`, `setCutX`, `setMATS`, `setMACH`, `setZDEC`, `setSPACE`, `setVAULTS`, `setFogDirty`, `setFogT`. Zustand (`export let`): `SEED`, `genF`, `OLD_N`, `OLD_END`, `cutX`, `MATS`, `MACH`, `ZDEC`, `SPACE`, `VAULTS`, `fogDirty`, `fogT`.
 
 #### persistence
 
