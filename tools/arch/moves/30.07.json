@@ -1,0 +1,32 @@
+{
+  "pr": 30.07,
+  "note": "Feature (kein Umzug, Backlog-Idee 6 Schritt 2): Rohrwand-Grotte beim Nähern einbauen (noch ausgeschaltet), Orte im Spielstand unter rw",
+  "renames": {},
+  "changed": [
+    "newRealmWith",
+    "resetWorldWith",
+    "snapshotWith",
+    "deepRestoreWith"
+  ],
+  "removed": [],
+  "added": [
+    "RWM",
+    "RWDEPTH",
+    "rwBox",
+    "rwPlan",
+    "rwFits",
+    "rw",
+    "setRw",
+    "RWON",
+    "rwT",
+    "rwRand",
+    "floorRow",
+    "blocked",
+    "rwBuildWith",
+    "rwTickWith",
+    "rohrWith",
+    "RWP",
+    "rwBuild"
+  ],
+  "stmtsAdded": 1
+}

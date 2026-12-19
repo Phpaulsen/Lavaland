@@ -1,0 +1,20 @@
+{
+  "pr": 15.2,
+  "changed": [
+    "syncUI",
+    "pulse",
+    "paintAt",
+    "drain"
+  ],
+  "added": [
+    "PAINT",
+    "toolCard",
+    "PAINTM",
+    "PAINTC",
+    "paintCount",
+    "paintPay",
+    "paintDo"
+  ],
+  "stmtsChanged": 2,
+  "stmtsAdded": 2
+}

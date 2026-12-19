@@ -1,0 +1,53 @@
+{
+  "pr": 28.4,
+  "renames": {
+    "migrateSnowWith": "migrateSnow",
+    "planetGenWith": "planetGen",
+    "growWith": "grow",
+    "loadCellsWith": "loadCells"
+  },
+  "params": {
+    "migrateSnowWith": [
+      "WG"
+    ],
+    "planetGenWith": [
+      "WG"
+    ],
+    "growWith": [
+      "WG"
+    ],
+    "loadCellsWith": [
+      "WG"
+    ]
+  },
+  "world": {
+    "param": "WG",
+    "names": [
+      "genF",
+      "winterCol",
+      "carveCave",
+      "parked",
+      "ST",
+      "P",
+      "trees",
+      "grid",
+      "LIFE",
+      "stamp",
+      "genCol",
+      "build",
+      "OLD_END",
+      "cutX",
+      "unpackRuns"
+    ]
+  },
+  "changed": [
+    "migrateSnow",
+    "planetGen",
+    "grow",
+    "loadCells"
+  ],
+  "removed": [],
+  "added": [
+    "WG"
+  ]
+}

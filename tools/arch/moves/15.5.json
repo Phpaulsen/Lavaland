@@ -1,0 +1,43 @@
+{
+  "pr": 15.5,
+  "changed": [
+    "N",
+    "flX",
+    "pensTick",
+    "hareTick",
+    "yetiHit",
+    "yetiTick",
+    "fauTick",
+    "mamaTick",
+    "stEnter",
+    "winterTick",
+    "drawWinter",
+    "drawFront",
+    "deepTick",
+    "SHORT",
+    "draw",
+    "start"
+  ],
+  "added": [
+    "ZGIFT",
+    "zoneGifts"
+  ],
+  "removed": [
+    "stv",
+    "partyT",
+    "remindT",
+    "STN",
+    "STX",
+    "HINT",
+    "INTRO",
+    "RECAP",
+    "stBegin",
+    "stGoto",
+    "storyTick",
+    "storyPoint",
+    "portrait",
+    "renderStory"
+  ],
+  "stmtsChanged": 2,
+  "stmtsRemoved": 3
+}

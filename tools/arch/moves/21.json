@@ -1,0 +1,133 @@
+{
+  "pr": 21,
+  "renames": {
+    "findOpenWith": "findOpen",
+    "collectWith": "collect",
+    "findsTickWith": "findsTick",
+    "fogTickWith": "fogTick",
+    "mkCanWith": "mkCan",
+    "mkNearWith": "mkNear",
+    "mkTickWith": "mkTick",
+    "mkTapWith": "mkTap",
+    "matFoundWith": "matFound",
+    "zoneGiftsWith": "zoneGifts",
+    "finaleWith": "finale",
+    "deepIntroWith": "deepIntro",
+    "deepTickWith": "deepTick"
+  },
+  "params": {
+    "findOpenWith": [
+      "DP"
+    ],
+    "collectWith": [
+      "DP"
+    ],
+    "findsTickWith": [
+      "DP"
+    ],
+    "fogTickWith": [
+      "DP"
+    ],
+    "mkCanWith": [
+      "DP"
+    ],
+    "mkNearWith": [
+      "DP"
+    ],
+    "mkTickWith": [
+      "DP"
+    ],
+    "mkTapWith": [
+      "DP"
+    ],
+    "matFoundWith": [
+      "DP"
+    ],
+    "zoneGiftsWith": [
+      "DP"
+    ],
+    "finaleWith": [
+      "DP"
+    ],
+    "deepIntroWith": [
+      "DP"
+    ],
+    "deepTickWith": [
+      "DP"
+    ]
+  },
+  "world": {
+    "param": "DP",
+    "names": [
+      "trees",
+      "solidW",
+      "saveFinds",
+      "renderAlbum",
+      "confetti",
+      "speak",
+      "qEvent",
+      "spawn",
+      "pulse",
+      "bucket",
+      "scoop",
+      "drillHead",
+      "nearF",
+      "nearD",
+      "nearT",
+      "$",
+      "fogT",
+      "fogArr",
+      "FGT",
+      "fRow",
+      "fogSet",
+      "ground",
+      "marks",
+      "mkShown",
+      "mkSave",
+      "MKMAX",
+      "dayAdd",
+      "banner",
+      "say",
+      "campSoon",
+      "labBadge",
+      "ZGIFT",
+      "saveHero",
+      "syncOwn",
+      "later",
+      "firework",
+      "renderEggs",
+      "quest",
+      "showQuest",
+      "tell",
+      "mhT",
+      "genF",
+      "MACH",
+      "surfaceY",
+      "zoneAt",
+      "rlm",
+      "ZN",
+      "MATS",
+      "MATON",
+      "SPACE",
+      "skyMark",
+      "realm",
+      "guide",
+      "time"
+    ]
+  },
+  "changed": [
+    "findOpen",
+    "mkTap",
+    "zoneGifts",
+    "deepIntro"
+  ],
+  "removed": [],
+  "added": [
+    "DP",
+    "deepWith",
+    "findsWith",
+    "marksWith"
+  ],
+  "stmtsAdded": 3,
+  "stmtsRemoved": 4
+}

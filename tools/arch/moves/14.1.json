@@ -1,0 +1,22 @@
+{
+  "pr": 14.1,
+  "facade": {
+    "name": "ST",
+    "names": [
+      "gold",
+      "gems",
+      "lootDirty",
+      "heroDirty"
+    ]
+  },
+  "changed": [
+    "ST"
+  ],
+  "added": [
+    "setGold",
+    "setGems",
+    "setLootDirty",
+    "setHeroDirty"
+  ],
+  "removed": []
+}

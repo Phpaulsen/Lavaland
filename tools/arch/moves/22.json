@@ -1,0 +1,159 @@
+{
+  "pr": 22,
+  "renames": {
+    "moodWith": "mood",
+    "drawMoodWith": "drawMood",
+    "drawFloraWith": "drawFlora",
+    "drawDecoWith": "drawDeco",
+    "drawPadWith": "drawPad",
+    "drawEggWith": "drawEgg",
+    "drawSecretsWith": "drawSecrets",
+    "drawOrbWith": "drawOrb",
+    "drawWorldBackWith": "drawWorldBack",
+    "drawWorldFrontWith": "drawWorldFront",
+    "gearShapeWith": "gearShape",
+    "drawLabWith": "drawLab",
+    "drawCabWith": "drawCab",
+    "drawMachWith": "drawMach",
+    "drawMatWith": "drawMat",
+    "drawBoneWith": "drawBone",
+    "drawCryWith": "drawCry",
+    "drawMarkWith": "drawMark",
+    "drawDeepWith": "drawDeep"
+  },
+  "params": {
+    "moodWith": [
+      "RP"
+    ],
+    "drawMoodWith": [
+      "RP",
+      "ctx"
+    ],
+    "drawFloraWith": [
+      "RP",
+      "ctx"
+    ],
+    "drawDecoWith": [
+      "RP",
+      "ctx"
+    ],
+    "drawPadWith": [
+      "RP",
+      "ctx"
+    ],
+    "drawEggWith": [
+      "RP",
+      "ctx"
+    ],
+    "drawSecretsWith": [
+      "RP",
+      "ctx"
+    ],
+    "drawOrbWith": [
+      "RP",
+      "ctx"
+    ],
+    "drawWorldBackWith": [
+      "RP",
+      "ctx"
+    ],
+    "drawWorldFrontWith": [
+      "RP",
+      "ctx"
+    ],
+    "gearShapeWith": [
+      "RP",
+      "ctx"
+    ],
+    "drawLabWith": [
+      "RP",
+      "ctx"
+    ],
+    "drawCabWith": [
+      "RP",
+      "ctx"
+    ],
+    "drawMachWith": [
+      "RP",
+      "ctx"
+    ],
+    "drawMatWith": [
+      "RP",
+      "ctx"
+    ],
+    "drawBoneWith": [
+      "RP",
+      "ctx"
+    ],
+    "drawCryWith": [
+      "RP",
+      "ctx"
+    ],
+    "drawMarkWith": [
+      "RP",
+      "ctx"
+    ],
+    "drawDeepWith": [
+      "RP",
+      "ctx"
+    ]
+  },
+  "world": {
+    "param": "RP",
+    "names": [
+      "throws",
+      "nightA",
+      "lerpC",
+      "MD",
+      "discoT",
+      "DPR",
+      "W",
+      "H",
+      "reduced",
+      "time",
+      "S",
+      "circle",
+      "rr",
+      "CONF",
+      "ground",
+      "INK",
+      "emo",
+      "solidW",
+      "surfaceY",
+      "star4",
+      "OHOLE",
+      "drawCres",
+      "bolt",
+      "ufo",
+      "FX",
+      "kidScale",
+      "PZI",
+      "MAT",
+      "CRYH",
+      "CRYC",
+      "ZN",
+      "stationY",
+      "ZDEC",
+      "MACH",
+      "VAULTS",
+      "doorShut",
+      "drawDoor",
+      "MATS",
+      "MATON",
+      "marks"
+    ]
+  },
+  "changed": [
+    "mood",
+    "drawMood",
+    "drawFlora",
+    "drawOrb",
+    "drawWorldBack",
+    "drawWorldFront",
+    "drawDeep"
+  ],
+  "removed": [],
+  "added": [
+    "RP"
+  ]
+}

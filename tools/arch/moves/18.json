@@ -1,0 +1,89 @@
+{
+  "pr": 18,
+  "renames": {
+    "shootWith": "shoot",
+    "tgtYWith": "tgtY",
+    "arrowsTickWith": "arrowsTick",
+    "arrowHitWith": "arrowHit",
+    "drawArrowsWith": "drawArrows",
+    "monDepthWith": "monDepth",
+    "monSpawnWith": "monSpawn",
+    "monTickWith": "monTick",
+    "monHurtWith": "monHurt",
+    "monHitWith": "monHit",
+    "monStrikeWith": "monStrike",
+    "drawMonsWith": "drawMons"
+  },
+  "params": {
+    "shootWith": [
+      "MP"
+    ],
+    "tgtYWith": [
+      "MP"
+    ],
+    "arrowsTickWith": [
+      "MP"
+    ],
+    "arrowHitWith": [
+      "MP"
+    ],
+    "drawArrowsWith": [
+      "MP",
+      "ctx"
+    ],
+    "monDepthWith": [
+      "MP"
+    ],
+    "monSpawnWith": [
+      "MP"
+    ],
+    "monTickWith": [
+      "MP"
+    ],
+    "monHurtWith": [
+      "MP"
+    ],
+    "monHitWith": [
+      "MP"
+    ],
+    "monStrikeWith": [
+      "MP"
+    ],
+    "drawMonsWith": [
+      "MP",
+      "ctx"
+    ]
+  },
+  "world": {
+    "param": "MP",
+    "names": [
+      "OPT",
+      "S",
+      "W",
+      "realm",
+      "time",
+      "INK",
+      "banner",
+      "burst",
+      "circle",
+      "confetti",
+      "ground",
+      "ri",
+      "shout",
+      "solidW",
+      "spawn"
+    ]
+  },
+  "changed": [
+    "shoot",
+    "monStrike",
+    "draw"
+  ],
+  "removed": [],
+  "added": [
+    "MP",
+    "mobsWith"
+  ],
+  "stmtsAdded": 1,
+  "stmtsRemoved": 2
+}

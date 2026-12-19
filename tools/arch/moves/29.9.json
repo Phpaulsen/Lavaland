@@ -1,0 +1,82 @@
+{
+  "pr": 29.9,
+  "params": {
+    "pzBindWith": [
+      "PQ"
+    ],
+    "labBindWith": [
+      "LH"
+    ],
+    "ptrBindWith": [
+      "PN"
+    ]
+  },
+  "world": [
+    {
+      "param": "PQ",
+      "names": [
+        "$",
+        "pzClose",
+        "pzc",
+        "speak",
+        "pzHintMax",
+        "LOG",
+        "pzHintUi",
+        "pzOpen",
+        "PZON"
+      ]
+    },
+    {
+      "param": "LH",
+      "names": [
+        "$",
+        "speak",
+        "MAT",
+        "guide",
+        "time",
+        "GEAR",
+        "gearLv",
+        "canBuild",
+        "missing",
+        "labBuild",
+        "PZI",
+        "ZN",
+        "liftGo",
+        "mkTap"
+      ]
+    },
+    {
+      "param": "PN",
+      "names": [
+        "cv",
+        "pointers",
+        "armGhost",
+        "tapWorld",
+        "toWorld",
+        "strokeId",
+        "strokeExt",
+        "stroke",
+        "endPointer"
+      ]
+    }
+  ],
+  "gathered": {
+    "pzBindWith": [],
+    "labBindWith": [],
+    "ptrBindWith": []
+  },
+  "changed": [],
+  "removed": [],
+  "added": [
+    "pzBind",
+    "PQ",
+    "pzBindWith",
+    "labBind",
+    "LH",
+    "labBindWith",
+    "ptrBind",
+    "PN",
+    "ptrBindWith"
+  ],
+  "stmtsAdded": 3
+}

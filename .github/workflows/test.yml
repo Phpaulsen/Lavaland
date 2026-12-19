@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  pages: read
 jobs:
   smoke:
     runs-on: ubuntu-latest
@@ -27,8 +28,15 @@ jobs:
         run: |
           npm audit --audit-level=moderate
           npm audit signatures
-      - name: Bundle aktuell (index.html ist aus src/ gebaut)
-        run: node tools/build.mjs --check
+      - name: Pages-Quelle ist „GitHub Actions“ (index.html liegt nicht mehr im Repo, ADR 0004)
+        # Ohne Umstellung lieferte Pages nach dem Merge eine Seite ohne Spiel aus. Fremde Forks dürfen die Einstellung nicht lesen: überspringen.
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          t=$(gh api "repos/${{ github.repository }}/pages" --jq .build_type)
+          if [ "$t" != workflow ]; then echo "::error::Pages-Quelle ist „$t“. Erst Settings → Pages → Source auf „GitHub Actions“ stellen und „Auslieferung“ einmal laufen lassen (ADR 0004)."; exit 1; fi
+          echo "ok   Pages-Quelle: GitHub Actions"
       - name: Bauen (index.html und Testbuild dist/index.test.html)
         run: node tools/build.mjs
       - name: Statische Prüfung (Syntax, Größe, IDs, Speicherschlüssel)
@@ -44,7 +52,7 @@ jobs:
           node tools/arch/doc.mjs --selftest
       - name: Architekturdoku aktuell (docs/architecture/architecture.md)
         run: node tools/arch/doc.mjs --check
-      - name: Move-Nachweis gegen main (tools/arch/moves.json)
+      - name: Move-Nachweis gegen main (tools/arch/moves/, eine Datei je Schritt)
         if: github.event_name == 'pull_request'
         run: |
           git fetch --depth=1 origin main
