@@ -15,7 +15,9 @@ import { mkWaageWith } from '../core/puzzles/waage.js';
 import { rhFlow, rhDone, mkRohreWith } from '../core/puzzles/rohre.js';
 import { rwBuildWith, rohrWith, rwRand, rwSolvedWith, rwDoorAt } from '../systems/rohrwand.js';
 import { rw } from '../state/rohrwand.js';
-import { sprengWith } from '../systems/spreng.js';
+import { sprengWith, skBuildWith, SKON } from '../systems/spreng.js';
+import { sk } from '../state/spreng.js';
+import { skPlan } from '../core/world/spreng.js';
 import { rwUiTickWith, rwTapWith, rwHintWith, rwDrawWith, rwNah, rwHas, rwCalmWith } from '../ui/rohrwand.js';
 import { rwPlan } from '../core/world/rohrwand.js';
 import { WORDS, SYL, RHYW, CASES, STAGES, fDom, fStage, fKind, fName } from '../core/learn/facts.js';
@@ -2531,9 +2533,12 @@ register('rohrWand',function(dt){ rwUiTickWith(RQ,dt); },function(c,layer,x0,x1)
 const SK={
   blast,
   steam,
+  get SEED(){ return SEED; }, get genF(){ return genF; }, get realm(){ return realm; }, get MACH(){ return MACH; }, get MATS(){ return MATS; },
+  get VAULTS(){ return VAULTS; }, get ZDEC(){ return ZDEC; }, get FGT(){ return FGT; }, fogArr, fogHas, scanMobile, surfaceY,
   spark(/** @type {number} */ x,/** @type {number} */ y){ for(let k=0;k<3;k++) spawn(1,x,y,(Math.random()-.5)*90,-40-Math.random()*70,.35,3); },
 };
 for(const s of sprengWith(SK)) register(s.name,s.tick);
+function skBuild(/** @type {number} */ k){ return skBuildWith(SK,k); }
 function safe(s,dt){ safeWith(errAdd,s,dt); }
 
 /* Gold und Edelsteine gibt es nicht mehr (Vereinfachungsplan Schritt 2). Was noch da ist, wird einmal in Zahnräder getauscht:

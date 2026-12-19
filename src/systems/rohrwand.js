@@ -28,8 +28,8 @@ function floorRow(m){
   for(let k=0;k<8&&r<GY-1&&grid[r*GX+mc]<4;k++) r++;
   return r;
 }
-/** Liegt etwas im Kasten (Zellen x0…x1, y0…y1), das nicht überbaut werden darf? @param {Port} RP @param {any} m @param {{x0: number, x1: number, y0: number, y1: number}} pl @returns {boolean} */
-function blocked(RP,m,pl){
+/** Liegt etwas im Kasten (Zellen x0…x1, y0…y1), das nicht überbaut werden darf? @param {Port} RP @param {any} m @param {{x0: number, x1: number, y0: number, y1: number}} pl @returns {boolean} (auch für die Sprengkammern) */
+export function blocked(RP,m,pl){
   const X0=pl.x0*CELL-12, X1=(pl.x1+1)*CELL+12, Y0=TOP+pl.y0*CELL-12, Y1=TOP+(pl.y1+1)*CELL+12;
   const inB=/** @param {any} x @param {any} y */ function(x,y){ return x>=X0&&x<=X1&&y>=Y0&&y<=Y1; };
   const any=/** @param {any[]} a @param {(o: any) => boolean} f */ function(a,f){ return !!a&&a.some(f); };
