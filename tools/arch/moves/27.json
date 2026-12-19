@@ -1,0 +1,229 @@
+{
+  "pr": 27,
+  "renames": {
+    "pgOpenWith": "pgOpen",
+    "pgDrawWith": "pgDraw",
+    "parOpenWith": "parOpen",
+    "parGetWith": "parGet",
+    "medWith": "med",
+    "pctWith": "pct",
+    "minsWith": "mins",
+    "guessedWith": "guessed",
+    "parLoadWith": "parLoad",
+    "parRenderWith": "parRender",
+    "parSandWith": "parSand",
+    "parSchoolWith": "parSchool",
+    "parNewsWith": "parNews",
+    "parSafeWith": "parSafe",
+    "parStoreInfoWith": "parStoreInfo",
+    "parErrWith": "parErr",
+    "parVoiceWith": "parVoice",
+    "sheetOkWith": "sheetOk",
+    "sheetPickWith": "sheetPick",
+    "sheetLineWith": "sheetLine",
+    "sheetPrintWith": "sheetPrint",
+    "escWith": "esc",
+    "fLabelWith": "fLabel",
+    "parStumbleWith": "parStumble",
+    "parFactsWith": "parFacts",
+    "parBarsWith": "parBars",
+    "hudLootWith": "hudLoot",
+    "svg24With": "svg24",
+    "armGhostWith": "armGhost",
+    "tapWith": "tap",
+    "holdWith": "hold",
+    "syncHandWith": "syncHand",
+    "fsOnWith": "fsOn",
+    "fsSyncWith": "fsSync",
+    "fsToggleWith": "fsToggle"
+  },
+  "params": {
+    "pgOpenWith": [
+      "PV"
+    ],
+    "pgDrawWith": [
+      "PV"
+    ],
+    "parOpenWith": [
+      "PV"
+    ],
+    "parGetWith": [
+      "PV"
+    ],
+    "medWith": [
+      "PV"
+    ],
+    "pctWith": [
+      "PV"
+    ],
+    "minsWith": [
+      "PV"
+    ],
+    "guessedWith": [
+      "PV"
+    ],
+    "parLoadWith": [
+      "PV"
+    ],
+    "parRenderWith": [
+      "PV"
+    ],
+    "parSandWith": [
+      "PV"
+    ],
+    "parSchoolWith": [
+      "PV"
+    ],
+    "parNewsWith": [
+      "PV"
+    ],
+    "parSafeWith": [
+      "PV"
+    ],
+    "parStoreInfoWith": [
+      "PV"
+    ],
+    "parErrWith": [
+      "PV"
+    ],
+    "parVoiceWith": [
+      "PV"
+    ],
+    "sheetOkWith": [
+      "PV"
+    ],
+    "sheetPickWith": [
+      "PV"
+    ],
+    "sheetLineWith": [
+      "PV"
+    ],
+    "sheetPrintWith": [
+      "PV"
+    ],
+    "escWith": [
+      "PV"
+    ],
+    "fLabelWith": [
+      "PV"
+    ],
+    "parStumbleWith": [
+      "PV"
+    ],
+    "parFactsWith": [
+      "PV"
+    ],
+    "parBarsWith": [
+      "PV"
+    ],
+    "hudLootWith": [
+      "CT"
+    ],
+    "svg24With": [
+      "CT"
+    ],
+    "armGhostWith": [
+      "CT"
+    ],
+    "tapWith": [
+      "CT"
+    ],
+    "holdWith": [
+      "CT"
+    ],
+    "syncHandWith": [
+      "CT"
+    ],
+    "fsOnWith": [
+      "CT"
+    ],
+    "fsSyncWith": [
+      "CT"
+    ],
+    "fsToggleWith": [
+      "CT"
+    ]
+  },
+  "world": [
+    {
+      "param": "PV",
+      "names": [
+        "$",
+        "pgA",
+        "ri",
+        "pgB",
+        "pgIn",
+        "pgMiss",
+        "parDel",
+        "LOG",
+        "parLoad",
+        "parRender",
+        "parRange",
+        "SNAME",
+        "SCOL",
+        "PMIN",
+        "guessed",
+        "QNAME",
+        "PZT",
+        "VEH",
+        "TOOLS",
+        "SCH",
+        "ZRN",
+        "ABC",
+        "dayLoad",
+        "DAY",
+        "LIMS",
+        "LIM",
+        "OPT",
+        "reducedSys",
+        "reduced",
+        "newsOpen",
+        "K_NEWS",
+        "NEWS",
+        "K_BAK_AT",
+        "parStore",
+        "errLoad",
+        "K_VMISS",
+        "SHEETN",
+        "FS",
+        "schoolOk",
+        "parStum"
+      ]
+    },
+    {
+      "param": "CT",
+      "names": [
+        "$",
+        "ghostEl",
+        "keyTap",
+        "lefty",
+        "QI",
+        "DE",
+        "flash"
+      ]
+    }
+  ],
+  "changed": [
+    "pgOpen",
+    "pgDraw",
+    "parOpen",
+    "parGet",
+    "guessed",
+    "parLoad",
+    "parRender",
+    "sheetPrint",
+    "hudLoot",
+    "svg24",
+    "armGhost",
+    "tap",
+    "hold",
+    "syncHand",
+    "fsSync",
+    "fsToggle"
+  ],
+  "removed": [],
+  "added": [
+    "PV",
+    "CT"
+  ]
+}

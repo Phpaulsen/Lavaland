@@ -1,0 +1,23 @@
+{
+  "pr": 30.09,
+  "note": "Feature (kein Umzug): Riesenbombe als eigenes Werkzeug, 75 Akku, 2,5-facher Radius",
+  "renames": {},
+  "changed": [
+    "dropBomb",
+    "blast",
+    "TW",
+    "TOOLS",
+    "drawBombsWith",
+    "drainWith",
+    "dropBombWith",
+    "blastWith",
+    "updateWith",
+    "uiBindWith",
+    "paintStepWith"
+  ],
+  "removed": [],
+  "added": [
+    "RIESE"
+  ],
+  "stmtsAdded": 1
+}

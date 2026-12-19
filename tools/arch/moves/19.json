@@ -1,0 +1,59 @@
+{
+  "pr": 19,
+  "renames": {
+    "creInitWith": "creInit",
+    "hatchWith": "hatch",
+    "creHitWith": "creHit",
+    "creTickWith": "creTick",
+    "drawCresWith": "drawCres"
+  },
+  "params": {
+    "creInitWith": [
+      "CR"
+    ],
+    "hatchWith": [
+      "CR"
+    ],
+    "creHitWith": [
+      "CR"
+    ],
+    "creTickWith": [
+      "CR"
+    ],
+    "drawCresWith": [
+      "CR",
+      "ctx"
+    ]
+  },
+  "world": {
+    "param": "CR",
+    "names": [
+      "genF",
+      "time",
+      "shake",
+      "FX",
+      "reduced",
+      "discoT",
+      "boxCount",
+      "confetti",
+      "emo",
+      "floorAt",
+      "qEvent",
+      "saveHero",
+      "say",
+      "shout",
+      "solidW",
+      "spawn",
+      "surfaceY"
+    ]
+  },
+  "changed": [
+    "creHit",
+    "creTick",
+    "drawCres"
+  ],
+  "removed": [],
+  "added": [
+    "CR"
+  ]
+}

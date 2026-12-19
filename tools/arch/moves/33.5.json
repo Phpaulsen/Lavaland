@@ -1,0 +1,10 @@
+{
+  "pr": 33.5,
+  "note": "Fehlerbehebung (kein Umzug): Tiere schubsen, bewerfen und federn den Helden nicht, solange er eine Rohrwand löst (CR.calm = rwNah)",
+  "changed": [
+    "CR",
+    "creTickWith"
+  ],
+  "removed": [],
+  "added": []
+}

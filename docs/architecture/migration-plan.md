@@ -380,6 +380,8 @@ Danach folgt der Schluss als 29g. Ports zwischen Modulen aufzulösen ist dort Um
 
 **Umgesetzt B3 (moves.json pr 33):** Sitzungs-Zustand (`OPT`, `lefty`, `DAY`, `dayT`, `LIM`, `campT`, `newsOpen`, `parStore`, `parStum`, `tafTab`, `bakIn`) unverändert nach `state/session.js`. Das Laden aus `localStorage` bleibt in `wire()`. `OPT` als Live-Binding, die übrigen über die Fassade `ST`. Absicherung wie B1.
 
+**Umgesetzt B4 (moves.json pr 34):** Zustand rund um den Helden (`quest`, `qShown`, `qDoneT`, `bannerT`, `handT`, `handHint`, `heliLoad`, `nearF`, `nearD`, `nearT`, `mkShown`) unverändert nach `state/hero.js`, alle über die Fassade `ST`. Absicherung wie B1.
+
 ### PR 29g: Schluss
 
 - `legacy.js` ist leer und gelöscht. `G` ist leer und gelöscht. Testzugang ist die benannte API `window.__lv` im Testbuild, kein `eval`.

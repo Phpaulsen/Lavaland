@@ -1,0 +1,35 @@
+{
+  "pr": 14.6,
+  "renames": {
+    "bakMakeWith": "bakMake",
+    "bakLoadWith": "bakLoad"
+  },
+  "params": {
+    "bakMakeWith": [
+      "TP"
+    ],
+    "bakLoadWith": [
+      "TP"
+    ]
+  },
+  "world": {
+    "param": "TP",
+    "names": [
+      "realm",
+      "bakIn",
+      "idbDo",
+      "tone",
+      "K_ALIVE",
+      "saveFinds",
+      "saveHero",
+      "snapshot"
+    ]
+  },
+  "changed": [
+    "bakMake",
+    "bakLoad"
+  ],
+  "added": [
+    "TP"
+  ]
+}

@@ -1,8 +1,10 @@
 // Move-Nachweis: Jeder Top-Level-Name aus src/ des Basisstands ist im neuen Stand entweder AST-gleich (gleiche oder andere Datei),
 // mit genau den erlaubten mechanischen Umschreibungen bewegt, oder im PR ausdrücklich als geändert/entfernt genannt.
-// Aufruf: node tools/arch/movecheck.mjs [--base origin/main] [--moves tools/arch/moves.json]
+// Aufruf: node tools/arch/movecheck.mjs [--base origin/main] [--moves tools/arch/moves]
 //         node tools/arch/movecheck.mjs --selftest
-// moves.json (je PR neu, steht im PR-Text):
+// tools/arch/moves/ hat eine Datei je Schritt (je PR eine neue Datei, eigener Name, z. B. 34-sprengkammern.json). Eine Datei pro Schritt
+// statt einer gemeinsamen moves.json, damit parallele PRs nicht in derselben Datei konfligieren. Inhalt eines Schritts:
+//   pr       Zahl, nur für die Reihenfolge innerhalb noch offener Schritte (optional; ohne pr zählt der Dateiname)
 //   renames  { neuerName: alterName }         Funktion zieht unter neuem Namen um
 //   params   { neuerName: "rand" }            Funktion bekommt den Parameter vorn; Math.random im alten Körper wird zu ihm,
 //                                             Aufrufe anderer so bewegter Funktionen bekommen ihn als erstes Argument.
@@ -26,8 +28,10 @@
 //   stmtsChanged N                            so viele Anweisungen ohne Namen ändern sich bewusst (nur verhaltensändernde PRs)
 //   stmtsAdded N                              so viele Anweisungen ohne Namen kommen bewusst dazu (ebenso)
 //   stmtsRemoved N                            so viele Anweisungen ohne Namen fallen bewusst weg (ebenso)
-// Gestapelte PRs (jeder zielt auf main und enthält den vorigen): moves.json ist dann { "stack": [ {pr:11, …}, {pr:12, …} ] }.
-//   Verglichen wird gegen main mit allen Schritten, deren pr größer ist als der höchste in der moves.json von main (schon gemergte fallen weg).
+// Verglichen wird gegen main mit allen Schritten, deren Datei es auf main noch nicht gibt (schon gemergte fallen weg). Gestapelte PRs
+//   bringen einfach je eine Datei mit. Ein Schritt auf main wird nicht mehr geändert.
+// Alte Form (bis 19.12.2026): eine Datei moves.json, { "stack": [ {pr:11, …}, … ] }; --moves datei.json liest sie weiter. Hat der Basisstand
+//   noch moves.json statt des Ordners, gelten dort alle Schritte bis zum höchsten pr als gemergt.
 // Verglichen wird der AST ohne Positionen und ohne Schreibweise von Literalen. Anweisungen auf oberster Ebene, die nichts deklarieren
 // (Ereignis-Handler, try-Blöcke beim Laden), müssen als Menge gleich bleiben. Import-Deklarationen werden nicht verglichen.
 import fs from 'fs';
@@ -265,6 +269,28 @@ export function compare(base, head, moves) {
   return { err, rep };
 }
 
+/** Schritte im Arbeitsstand: Ordner (eine Datei je Schritt) oder alte moves.json. Ergebnis: [{ name, step }]. */
+export function stepsNow(mf) {
+  if (!fs.existsSync(mf)) return [];
+  if (fs.statSync(mf).isDirectory()) return fs.readdirSync(mf).filter(f => f.endsWith('.json')).map(f => ({ name: f, step: JSON.parse(fs.readFileSync(path.join(mf, f), 'utf8')) }));
+  const all = JSON.parse(fs.readFileSync(mf, 'utf8'));
+  return (all.stack || [all]).map(s => ({ name: String(s.pr) + '.json', step: s }));
+}
+/** Was der Basisstand schon hat: { names } (Dateinamen im Ordner) oder { done } (höchster pr der alten moves.json), sonst null. */
+function stepsAt(ref, rel) {
+  const git = a => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 });
+  const dir = rel.endsWith('.json') ? path.dirname(rel) + '/moves' : rel;
+  try { const ls = git(['ls-tree', '--name-only', ref + ':' + dir]).split('\n').filter(f => f.endsWith('.json')); if (ls.length) return { names: new Set(ls) }; } catch (_) {}
+  try { return { done: doneOf(JSON.parse(git(['show', ref + ':' + path.dirname(dir) + '/moves.json']))) }; } catch (_) {}
+  return null;
+}
+/** Noch nicht gemergte Schritte, sortiert nach pr (ohne pr hinten), dann nach Dateiname. */
+export function pendingSteps(now, base) {
+  const open = now.filter(({ name, step }) => !base || (base.names ? !base.names.has(name) : !(typeof step.pr === 'number' && step.pr <= base.done)));
+  const key = s => typeof s.step.pr === 'number' ? s.step.pr : Infinity;
+  return open.sort((a, b) => key(a) - key(b) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0)).map(s => s.step);
+}
+
 function filesAt(ref) {
   const out = {};
   const ls = execFileSync('git', ['ls-tree', '-r', '--name-only', ref, 'src/'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(f => f.endsWith('.js'));
@@ -360,6 +386,10 @@ function selftest() {
   const w2 = mergeSteps({ stack: [{ pr: 1, world: { param: 'LP', names: ['a'] } }, { pr: 2, world: { param: 'SV', names: ['b'] } }] });
   if (!Array.isArray(w2.world) || w2.world.length !== 2) { console.log('FAIL Selbsttest Stapel Ports: ' + JSON.stringify(w2)); process.exit(1); }
   if (m1 !== JSON.stringify({ renames: { a: 'b', d: 'e' }, added: ['x'], changed: ['c', 'f'] }) || m2 !== JSON.stringify({ renames: { d: 'e' }, changed: ['x', 'f'] }) || doneOf(st) !== 12 || doneOf(null) !== -Infinity) { console.log('FAIL Selbsttest Stapel: ' + m1 + ' | ' + m2); process.exit(1); }
+  // Ordner: gemergte Dateien fallen weg, egal welche Nummer; alte moves.json im Basisstand: alles bis zum höchsten pr.
+  const now = [{ name: '33.json', step: { pr: 33, changed: ['a'] } }, { name: 'z-neu.json', step: { changed: ['c'] } }, { name: '33.5.json', step: { pr: 33.5, changed: ['b'] } }, { name: '30.json', step: { pr: 30, changed: ['d'] } }];
+  const p1 = JSON.stringify(pendingSteps(now, { names: new Set(['33.json']) }).map(s => s.changed[0])), p2 = JSON.stringify(pendingSteps(now, { done: 33 }).map(s => s.changed[0])), p3 = pendingSteps(now, null).length;
+  if (p1 !== '["d","b","c"]' || p2 !== '["b","c"]' || p3 !== 4) { console.log('FAIL Selbsttest Ordner: ' + p1 + ' | ' + p2 + ' | ' + p3); process.exit(1); }
   let bad = 0;
   for (const [name, b, h, m, n] of T) { const r = compare(b, h, m); if (r.err.length !== n) { bad++; console.log(`FAIL Selbsttest „${name}“: erwartet ${n} Fehler, bekommen ${r.err.length}: ${r.err.join('; ')}`); } }
   if (bad) process.exit(1);
@@ -370,12 +400,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (process.argv.includes('--selftest')) selftest();
   else {
     const ref = arg('--base', 'origin/main');
-    const mf = path.resolve(ROOT, arg('--moves', 'tools/arch/moves.json'));
-    const all = fs.existsSync(mf) ? JSON.parse(fs.readFileSync(mf, 'utf8')) : {};
-    let baseMoves = null; try { baseMoves = JSON.parse(execFileSync('git', ['show', ref + ':' + path.relative(ROOT, mf)], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })); } catch (_) {}
-    const moves = mergeSteps(all, doneOf(baseMoves));
+    const mf = path.resolve(ROOT, arg('--moves', 'tools/arch/moves'));
+    const moves = mergeSteps({ stack: pendingSteps(stepsNow(mf), stepsAt(ref, path.relative(ROOT, mf))) });
     const base = filesAt(ref), head = filesNow();
-    // Auf main selbst (nach dem Merge) gibt es nichts zu vergleichen; moves.json beschreibt dann den schon gemergten PR.
+    // Auf main selbst (nach dem Merge) gibt es nichts zu vergleichen; die Schritte in moves/ sind dann schon gemergt.
     if (JSON.stringify(Object.entries(base).sort()) === JSON.stringify(Object.entries(head).sort())) { console.log('ok   src/ gleich ' + ref + ', nichts bewegt'); process.exit(0); }
     const { err, rep } = compare(base, head, moves);
     for (const m of rep.moved) console.log('     bewegt   ' + m);

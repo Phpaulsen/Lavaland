@@ -1,0 +1,12 @@
+{
+  "pr": 30.12,
+  "note": "Feature (kein Umzug, Backlog-Idee 6 Schritt 5): An Orten mit gebauter Grotte entfällt der Maschinenkasten, die Rohrwand trägt Zahnrad bzw. Haken; Fenster-Rohre bleiben nur als Rückfall ohne Platz",
+  "renames": {},
+  "changed": [
+    "RQ",
+    "drawDeepWith",
+    "rwDrawWith"
+  ],
+  "removed": [],
+  "added": []
+}

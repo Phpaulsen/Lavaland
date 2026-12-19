@@ -1,0 +1,22 @@
+{
+  "pr": 32,
+  "note": "Aufräumen B, Schritt 2: Rätsel-Zustand aus app/wire.js nach state/puzzles.js (verhaltensneutral)",
+  "facade": {
+    "name": "ST",
+    "names": [
+      "pzc",
+      "pzTm",
+      "doorQ",
+      "SCQ"
+    ]
+  },
+  "changed": [
+    "ST"
+  ],
+  "added": [
+    "setPzc",
+    "setPzTm",
+    "setDoorQ",
+    "setSCQ"
+  ]
+}

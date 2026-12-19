@@ -1,0 +1,20 @@
+{
+  "pr": 23.7,
+  "rewritten": [
+    "drawWith"
+  ],
+  "changed": [],
+  "removed": [],
+  "added": [
+    "drawSkyWith",
+    "drawBackWith",
+    "drawTracksWith",
+    "drawEditWith",
+    "drawParkedWith",
+    "drawHeroWith",
+    "drawBombsWith",
+    "drawLiquidsWith",
+    "drawPartsWith",
+    "drawPointersWith"
+  ]
+}

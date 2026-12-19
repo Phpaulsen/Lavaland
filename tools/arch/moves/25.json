@@ -1,0 +1,110 @@
+{
+  "pr": 25,
+  "renames": {
+    "renderBattWith": "renderBatt",
+    "needWith": "need",
+    "openQuizWith": "openQuiz",
+    "closeQuizWith": "closeQuiz",
+    "nextQWith": "nextQ",
+    "holeShowWith": "holeShow",
+    "padKeyWith": "padKey",
+    "padSubmitWith": "padSubmit",
+    "answerWith": "answer",
+    "winWith": "win",
+    "loseWith": "lose",
+    "tafCellWith": "tafCell",
+    "renderTafelWith": "renderTafel",
+    "openTafelWith": "openTafel"
+  },
+  "params": {
+    "renderBattWith": [
+      "QZ"
+    ],
+    "needWith": [
+      "QZ"
+    ],
+    "openQuizWith": [
+      "QZ"
+    ],
+    "closeQuizWith": [
+      "QZ"
+    ],
+    "nextQWith": [
+      "QZ"
+    ],
+    "holeShowWith": [
+      "QZ"
+    ],
+    "padKeyWith": [
+      "QZ"
+    ],
+    "padSubmitWith": [
+      "QZ"
+    ],
+    "answerWith": [
+      "QZ"
+    ],
+    "winWith": [
+      "QZ"
+    ],
+    "loseWith": [
+      "QZ"
+    ],
+    "tafCellWith": [
+      "QZ"
+    ],
+    "renderTafelWith": [
+      "QZ"
+    ],
+    "openTafelWith": [
+      "QZ"
+    ]
+  },
+  "world": {
+    "param": "QZ",
+    "names": [
+      "SEG",
+      "battShown",
+      "$",
+      "pending",
+      "LOG",
+      "PZON",
+      "doorQ",
+      "HANDT",
+      "setTool",
+      "setMode",
+      "pulse",
+      "qcur",
+      "genQ",
+      "PADK",
+      "QI",
+      "speak",
+      "factDone",
+      "banner",
+      "labBadge",
+      "dayAdd",
+      "MAXE",
+      "qEvent",
+      "doorOpen",
+      "FS",
+      "MBOX",
+      "tafTab"
+    ]
+  },
+  "changed": [
+    "renderBatt",
+    "need",
+    "openQuiz",
+    "closeQuiz",
+    "nextQ",
+    "padKey",
+    "padSubmit",
+    "tafCell",
+    "renderTafel",
+    "openTafel"
+  ],
+  "removed": [],
+  "added": [
+    "QZ"
+  ]
+}

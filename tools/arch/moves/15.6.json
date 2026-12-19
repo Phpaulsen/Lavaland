@@ -1,0 +1,42 @@
+{
+  "pr": 15.6,
+  "changed": [
+    "dig",
+    "updTbm",
+    "updCoaster",
+    "update",
+    "restore",
+    "newRealm",
+    "OVS",
+    "handDig",
+    "drawSpace",
+    "resetWorld",
+    "SIDE"
+  ],
+  "removed": [
+    "DROP",
+    "PIC",
+    "fillCrater",
+    "fillPond",
+    "houseBlocks",
+    "blockFilled",
+    "restoreSite",
+    "chest",
+    "TASKS",
+    "stars",
+    "saveStars",
+    "volcanoPlan",
+    "setChipTool",
+    "startTask",
+    "progress",
+    "mark",
+    "updateStars",
+    "finishTask",
+    "taskAcc",
+    "taskTick",
+    "drawChest",
+    "drawPlan"
+  ],
+  "stmtsChanged": 2,
+  "stmtsRemoved": 8
+}

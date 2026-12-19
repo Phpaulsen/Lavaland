@@ -1,0 +1,106 @@
+{
+  "pr": 17,
+  "renames": {
+    "geysersWith": "geysers",
+    "geyPhaseWith": "geyPhase",
+    "geyTickWith": "geyTick",
+    "drawGeysWith": "drawGeys",
+    "metSkyWith": "metSky",
+    "metTickWith": "metTick",
+    "drawMetsWith": "drawMets",
+    "wrecksWith": "wrecks",
+    "wreckTickWith": "wreckTick",
+    "drawWrecksWith": "drawWrecks",
+    "flyTickWith": "flyTick",
+    "jarPosWith": "jarPos",
+    "drawFliesWith": "drawFlies",
+    "harpTickWith": "harpTick",
+    "drawHarpsWith": "drawHarps"
+  },
+  "params": {
+    "geysersWith": [
+      "SY"
+    ],
+    "geyPhaseWith": [
+      "SY"
+    ],
+    "geyTickWith": [
+      "SY"
+    ],
+    "drawGeysWith": [
+      "SY",
+      "ctx"
+    ],
+    "metSkyWith": [
+      "SY"
+    ],
+    "metTickWith": [
+      "SY"
+    ],
+    "drawMetsWith": [
+      "SY",
+      "ctx"
+    ],
+    "wrecksWith": [
+      "SY"
+    ],
+    "wreckTickWith": [
+      "SY"
+    ],
+    "drawWrecksWith": [
+      "SY",
+      "ctx"
+    ],
+    "flyTickWith": [
+      "SY"
+    ],
+    "jarPosWith": [
+      "SY"
+    ],
+    "drawFliesWith": [
+      "SY",
+      "ctx"
+    ],
+    "harpTickWith": [
+      "SY"
+    ],
+    "drawHarpsWith": [
+      "SY",
+      "ctx"
+    ]
+  },
+  "world": {
+    "param": "SY",
+    "names": [
+      "S",
+      "SEED",
+      "W",
+      "nightA",
+      "realm",
+      "time",
+      "INK",
+      "trees",
+      "banner",
+      "circle",
+      "confetti",
+      "ground",
+      "reward",
+      "shout",
+      "spawn"
+    ]
+  },
+  "changed": [
+    "restore",
+    "newRealm",
+    "draw",
+    "register"
+  ],
+  "removed": [],
+  "added": [
+    "SY",
+    "drawLayer",
+    "sightsWith"
+  ],
+  "stmtsAdded": 1,
+  "stmtsRemoved": 5
+}
