@@ -2,7 +2,7 @@
 // PR 28a. Bewegt aus legacy.js. Laufen, mover, update, setMode und die Seilrutsche bleiben vorerst in app/wire.js (PR 28b).
 // Was die Fahrzeuge vom übrigen Spiel brauchen, kommt über den Port VH.
 import { grid } from '../../state/world.js';
-import { BED, CORE, SHELL, GLUT, GOLD, GEM, GX, CELL, TOP, EARTH, ICE, WATER, clamp, G, SNOW, TAU, FIRE } from '../../core/world/const.js';
+import { BED, CORE, SHELL, GLUT, CRACK, GOLD, GEM, GX, CELL, TOP, EARTH, ICE, WATER, clamp, G, SNOW, TAU, FIRE } from '../../core/world/const.js';
 import { ST } from '../../state/facade.js';
 import { sfx, tone } from '../../audio/sound.js';
 import { inGrid } from '../../core/world/shape.js';
@@ -12,10 +12,12 @@ import { cellAt } from '../../state/sim.js';
 /** @typedef {Record<string, any>} Port */
 
 /* Eine Zelle abbauen. Erdkern und Weltrand bleiben. */
-/** @param {Port} VH @param {any} i */
-export function takeWith(VH,i){
+/** @param {Port} VH @param {any} i @param {boolean} [boom] Explosion: bricht auch Sprengfels */
+export function takeWith(VH,i,boom){
   const m=grid[i];
   if(m<4||m===BED||m===CORE||m===GLUT) return 0;
+  /* Sprengfels: nur eine Explosion bricht ihn. */
+  if(m===CRACK&&!boom) return 0;
   if(m===SHELL&&!VH.shellOk(i)) return 0;
   grid[i]=0;
   if(VH.quest&&VH.quest.type==='dig'&&!VH.quest.done) VH.quest.p++;
@@ -89,14 +91,14 @@ export function dumperActWith(VH){
   const b=VH.rot(-P.face*78,-66);
   P.load-=pileWith(VH,Math.floor(b[0]/CELL),Math.floor((b[1]-TOP)/CELL),Math.min(18,P.load),7);
 }
-/** @param {Port} VH @param {any} x @param {any} y @param {any} r */
-export function boreWith(VH,x,y,r){
+/** @param {Port} VH @param {any} x @param {any} y @param {any} r @param {boolean} [boom] Explosion: bricht auch Sprengfels */
+export function boreWith(VH,x,y,r,boom){
   const c0=Math.floor((x-r)/CELL), c1=Math.floor((x+r)/CELL), r0=Math.floor((y-r-TOP)/CELL), r1=Math.floor((y+r-TOP)/CELL);
   let n=0;
   for(let cy=r0;cy<=r1;cy++) for(let cx=c0;cx<=c1;cx++){
     if(!inGrid(cx,cy)) continue;
     const dx=(cx+.5)*CELL-x, dy=TOP+(cy+.5)*CELL-y;
-    if(dx*dx+dy*dy<=r*r) n+=takeWith(VH,cy*GX+cx);
+    if(dx*dx+dy*dy<=r*r) n+=takeWith(VH,cy*GX+cx,boom);
   }
   return n;
 }

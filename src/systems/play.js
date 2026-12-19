@@ -129,7 +129,7 @@ export function dropBombWith(TW,x,y,big){
 export function blastWith(TW,x,y,big){
   /* Riesenbombe: 2,5-facher Radius (rund sechsmal so viel Fläche), mehr Funken, stärkeres Wackeln. */
   const k=big?2.5:1, nf=big?55:30, ns=big?24:14;
-  TW.bore(x,y,58*k);
+  TW.bore(x,y,58*k,true);
   for(const tr of TW.trees) if(tr.state<3&&Math.hypot(tr.x-x,tr.gy-20-y)<70*k) tr.state=3;
   for(let i=0;i<nf;i++) TW.spawn(1,x,y,(Math.random()-.5)*420*k,(Math.random()-.6)*420*k,.5+Math.random()*.5,8+Math.random()*9);
   for(let i=0;i<ns;i++) TW.spawn(5,x,y,(Math.random()-.5)*520*k,-120-Math.random()*380*k,.9,2);

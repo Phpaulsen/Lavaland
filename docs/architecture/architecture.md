@@ -82,6 +82,7 @@ Wurzel: `index.html` (gebaut), `sw.js` (Offline-Cache, Version `CACHE`), `manife
 | `src/systems/quests.js` | Aufträge (PR 20): Einführungskette, Kette aus Tiefe und Höhe, Zufallsaufträge, Fortschritt, Anzeige und Zeiger. |
 | `src/systems/rohrwand.js` | Rohrwand (Backlog-Idee 6, Schritt 2): Baut neben jeder Rohr-Maschine einmal Glutstein-Sperre, Schacht, Grotte und Nebenkammer ins Gitter, sobald der Held in die Nähe kommt. |
 | `src/systems/sights.js` | Sehenswürdigkeiten (PR 17): Geysire, Sternschnuppen, Schiffswracks, Glühwürmchen und Kristallharfen, je mit tick und draw. |
+| `src/systems/spreng.js` | Sprengkammern (Backlog-Idee 7, Schritt 1): Lunte und Pulver im Zellautomaten. |
 | `src/systems/tracks.js` | Schienen: die Vorführbahn neben dem Start. |
 | `src/systems/winter.js` | Winter-Leben: Schneebälle, Feuerwerk, Schneemänner, Pinguine und die Figuren am Schneeberg und am Vulkan. |
 | `src/systems/worldtick.js` | Was jede Sekunde in der großen Welt passiert. |
@@ -155,10 +156,10 @@ Zeile importiert Spalte: Zahl = Importe heute, · = erlaubt und ungenutzt, leer 
 | **persistence** | 1 | 5 | 4 |  |  |  |  |  |  |  |
 | **log** | 1 |  |  | · |  |  |  |  |  |  |
 | **audio** | · |  |  |  | · |  |  |  |  |  |
-| **systems** | 29 | 54 |  |  | 15 | 2 |  |  |  |  |
+| **systems** | 30 | 57 |  |  | 15 | 2 |  |  |  |  |
 | **render** | 12 | 18 |  |  |  |  | · |  |  |  |
 | **ui** | 15 | 22 |  |  | 8 |  | · | 2 |  |  |
-| **app** | 21 | 16 | 7 | 1 | 2 | 21 | 7 | 17 | 1 |  |
+| **app** | 21 | 16 | 7 | 1 | 2 | 22 | 7 | 17 | 1 |  |
 | **testing** | · | · | · | · | · | · | · | · | · | · |
 | **main** | · | · | · | · | · | · | · | · | 1 | · |
 <!-- /doc.mjs -->
@@ -200,7 +201,7 @@ Erzeugt aus den Exporten. `export let` ist Zustand, den das Modul besitzt und nu
 - `src/core/rng.js`: Zufall und Rauschen ohne Seiteneffekte.
   Funktionen: `rng`, `hash2`, `riWith`, `shuffleWith`.
 - `src/core/world/const.js`: Feste Größen der Welt und reine Höhenfunktionen.
-  Funktionen: `clamp`, `baseG`, `bump`, `rawH`. Werte: `HOME_W`, `HOME_GX`, `WORLD_W0`, `WORLD_W`, `CELL`, `GX`, `GY`, `GY0`, `KEEPR`, `WINW`, `SW`, `ROWW`, `SH`, `TOP`, `VOLC`, `G`, `TAU`, `LAVA`, `FIRE`, `WATER`, `EARTH`, `ROCK`, `ICE`, `WOOD`, `BED`, `DEEP`, `HOT`, `CORE`, `GOLD`, `GEM`, `SNOW`, `SHELL`, `GLUT`, `MAX_LAVA`, `MAX_WATER`, `MAX_FIRE`, `SKY_TOP`, `SKYL`, `SKY_END`, `MOON`, `STALL_X`, `SITE`, `FLAT`, `siteY`, `B0`, `EXT_X`, `EXC`, `HOME_END`, `WL`, `WLR`.
+  Funktionen: `clamp`, `baseG`, `bump`, `rawH`. Werte: `HOME_W`, `HOME_GX`, `WORLD_W0`, `WORLD_W`, `CELL`, `GX`, `GY`, `GY0`, `KEEPR`, `WINW`, `SW`, `ROWW`, `SH`, `TOP`, `VOLC`, `G`, `TAU`, `LAVA`, `FIRE`, `WATER`, `EARTH`, `ROCK`, `ICE`, `WOOD`, `BED`, `DEEP`, `HOT`, `CORE`, `GOLD`, `GEM`, `SNOW`, `SHELL`, `GLUT`, `FUSE`, `POWDER`, `CRACK`, `MAX_LAVA`, `MAX_WATER`, `MAX_FIRE`, `SKY_TOP`, `SKYL`, `SKY_END`, `MOON`, `STALL_X`, `SITE`, `FLAT`, `siteY`, `B0`, `EXT_X`, `EXC`, `HOME_END`, `WL`, `WLR`.
 - `src/core/world/gen.js`: Weltgenerierung: Form der Welt, Länder, Höhlen, Tiefe, Planeten und das spaltenweise Erzeugen.
   Funktionen: `winterColWith`, `carveCaveWith`, `carveCircleWith`, `carvePathWith`, `fillCraterWith`, `fillPondWith`, `houseBlocksWith`, `fillBlockWith`, `rawXWith`, `rawGWith`, `layoutWith`, `addTreeWith`, `addCreWith`, `populateWith`, `zoneColsWith`, `shapeWorldWith`, `blkWith`, `buildWith`, `genColWith`, `genWith`, `makeTrackWith`, `deepWorldWith`, `deepFarWith`, `planetDeepWith`, `vaultPlanWith`.
 - `src/core/world/grow.js`: Schneeberg nachrüsten, Länder wachsen lassen, Planeten erzeugen, Zellen aus dem Spielstand laden.
@@ -239,7 +240,7 @@ Erzeugt aus den Exporten. `export let` ist Zustand, den das Modul besitzt und nu
 - `src/state/session.js`: Sitzungs-Zustand (Aufräumen B, Schritt 3): Elternoptionen, Händigkeit, Tagesbilanz, Elternlimit, Lagerfeuer, Elternansicht, Spielstand-Umzug.
   Funktionen: `setLefty`, `setDAY`, `setDayT`, `setLIM`, `setCampT`, `setNewsOpen`, `setParStore`, `setParStum`, `setTafTab`, `setBakIn`. Zustand (`export let`): `OPT`, `lefty`, `DAY`, `dayT`, `LIM`, `campT`, `newsOpen`, `parStore`, `parStum`, `tafTab`, `bakIn`.
 - `src/state/sim.js`: Zellautomat: Lava, Wasser, Feuer und Dampf, das Rechenfenster um die Kamera und das Setzen einzelner Zellen.
-  Funktionen: `lifeS`, `ext`, `extI`, `scanMobileWith`, `put`, `cellAt`, `hotAt`, `react`, `steamWith`, `stepWith`. Zustand (`export let`): `bx0`, `bx1`, `by0`, `by1`, `lavaCount`, `waterCount`, `fireCount`, `tick`, `sx0`, `winR`, `rx0`, `rx1`, `qx0`, `qx1`, `px0`, `px1`, `py0`, `py1`, `winC`.
+  Funktionen: `lifeS`, `ext`, `extI`, `scanMobileWith`, `put`, `cellAt`, `hotAt`, `react`, `steamWith`, `stepWith`. Werte: `IGN`. Zustand (`export let`): `bx0`, `bx1`, `by0`, `by1`, `lavaCount`, `waterCount`, `fireCount`, `tick`, `sx0`, `winR`, `rx0`, `rx1`, `qx0`, `qx1`, `px0`, `px1`, `py0`, `py1`, `winC`.
 - `src/state/terrain.js`: Welt beim Laden: Boden der Heimat (g0), harte Schichten und Zonen je Spalte, Oberkante des Schneebergs.
 - `src/state/world.js`: Welt-Felder: die Zellen und die Spaltenwerte der Welt als Typed Arrays mit fester Größe.
   Funktionen: `setBIO`, `setSTR`, `setCRE`, `setPICKS`, `setPADS`, `setDECO`, `setEGGS`, `setLOOT`, `setDROPS`, `setStI`, `setNT0`, `setNC0`, `setSeen`, `setEggGot`, `setLootGot`, `setOrbGot`. Werte: `g0`, `grid`, `stamp`, `LIFE`, `zS1`, `z4`, `zS2`, `zS3`, `grow0`, `rA`, `rB`, `rD`, `rH`, `rC`, `mtop`, `bio`, `bio2`, `bmx`, `bix`, `noCave`, `liqM`, `liqY`. Zustand (`export let`): `BIO`, `STR`, `CRE`, `PICKS`, `PADS`, `DECO`, `EGGS`, `LOOT`, `DROPS`, `stI`, `NT0`, `NC0`, `seen`, `eggGot`, `lootGot`, `orbGot`.
@@ -299,6 +300,8 @@ Erzeugt aus den Exporten. `export let` ist Zustand, den das Modul besitzt und nu
   Funktionen: `rwRand`, `rwBuildWith`, `rwDoorAt`, `rwSolvedWith`, `rwTickWith`, `rohrWith`. Werte: `RWON`.
 - `src/systems/sights.js`: Sehenswürdigkeiten (PR 17): Geysire, Sternschnuppen, Schiffswracks, Glühwürmchen und Kristallharfen, je mit tick und draw.
   Funktionen: `geysersWith`, `geyPhaseWith`, `geyTickWith`, `drawGeysWith`, `metSkyWith`, `metTickWith`, `drawMetsWith`, `wrecksWith`, `wreckTickWith`, `drawWrecksWith`, `flyTickWith`, `jarPosWith`, `drawFliesWith`, `harpTickWith`, `drawHarpsWith`, `sightsWith`. Zustand (`export let`): `GEYS`, `geyKey`, `METS`, `MROCKS`, `metNext`, `WRECKS`, `wrKey`, `FLIES`, `JAR`, `HARPS`, `harpKey`.
+- `src/systems/spreng.js`: Sprengkammern (Backlog-Idee 7, Schritt 1): Lunte und Pulver im Zellautomaten.
+  Funktionen: `igniteWith`, `powderWith`, `sprengTickWith`, `sprengWith`. Werte: `FUSET`, `POWMAX`, `BURN`.
 - `src/systems/tracks.js`: Schienen: die Vorführbahn neben dem Start.
   Funktionen: `demoTrackWith`.
 - `src/systems/winter.js`: Winter-Leben: Schneebälle, Feuerwerk, Schneemänner, Pinguine und die Figuren am Schneeberg und am Vulkan.

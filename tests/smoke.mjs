@@ -162,6 +162,32 @@ test('Glutstein hält Bohrer, Bombe, Spitzhacke und Malen stand', async ({ ev })
   if (!(r[0] > 300 && r[1] === r[0])) throw new Error('Glutstein abgebaut: ' + r[0] + ' -> ' + r[1]);
 });
 
+// Sprengkammern (Backlog-Idee 7, Schritt 1): Lunte im Fels, dahinter Pulver und eine Wand aus Sprengfels.
+const SPRENG = (wetAt) => ROCKBOX(24000, '') + `; const c=Math.floor(P.x/CELL), rr=Math.floor((P.y-17-TOP)/CELL);
+  for(let x=c+2;x<=c+30;x++) grid[rr*GX+x]=17;
+  for(let r=rr-1;r<=rr+1;r++) for(let x=c+31;x<=c+33;x++) grid[r*GX+x]=18;
+  for(let r=rr-4;r<=rr+4;r++) for(let x=c+34;x<=c+37;x++) grid[r*GX+x]=19;
+  ${wetAt ? 'grid[(rr-1)*GX+c+' + wetAt + ']=WATER;' : ''}
+  window.__sk={c,rr}; window.__skn=(m,x0,x1,r0,r1)=>{ let n=0; for(let r=rr+r0;r<=rr+r1;r++) for(let x=c+x0;x<=c+x1;x++) n+=grid[r*GX+x]===m; return n; };
+  const crk=__skn(19,34,37,-4,4); bore((c+36.5)*CELL,TOP+(rr+.5)*CELL,12); ST.tool='pick'; handDig((c+36)*CELL,TOP+(rr+.5)*CELL); ST.tool=null;
+  const after=__skn(19,34,37,-4,4); put(c+1,rr,FIRE); [crk,after]`;
+
+test('Sprengkammer-Zellen: Lunte brennt zum Pulver, die Explosion bricht Sprengfels, Werkzeuge nicht', async ({ ev, page }) => {
+  const r = await ev(SPRENG(0));
+  if (!(r[0] === 36 && r[1] === 36)) throw new Error('Sprengfels hält Bohrer und Spitzhacke nicht: ' + r[0] + ' -> ' + r[1]);
+  await page.waitForFunction(() => window.__ev('__skn(19,34,37,-4,4)<36'), null, { timeout: 10000 }).catch(() => {});
+  const e = await ev('({fuse:__skn(17,2,30,0,0), pow:__skn(18,31,33,-1,1), crk:__skn(19,34,37,-4,4)})');
+  if (e.fuse !== 0 || e.pow !== 0 || !(e.crk < 20)) throw new Error('Kette nicht durchgelaufen: ' + JSON.stringify(e));
+});
+
+test('Sprengkammer-Zellen: Wasser löscht die Lunte, die Wand bleibt stehen', async ({ ev, page }) => {
+  await ev(SPRENG(15));
+  await page.waitForTimeout(6000);
+  const e = await ev('({fuse:__skn(17,2,30,0,0), pow:__skn(18,31,33,-1,1), crk:__skn(19,34,37,-4,4)})');
+  if (!(e.fuse >= 14 && e.pow === 9 && e.crk === 36)) throw new Error('Lunte nicht gelöscht: ' + JSON.stringify(e));
+  await ev('const {c,rr}=__sk; for(let r=rr-4;r<=rr+4;r++) for(let x=c+1;x<=c+37;x++) grid[r*GX+x]=ROCK; 1');
+});
+
 test('Rohrwand: Grotte wird eingebaut, im Spielstand gemerkt und wiederhergestellt', async ({ ev }) => {
   const r = await ev(`(function(){
     const empty = Object.keys(rw).length ? JSON.stringify(snapshot().rw)===JSON.stringify(rw) : snapshot().rw===undefined;
@@ -378,7 +404,7 @@ test('Tastenkürzel: F öffnet Fahrzeuge, X steigt aus', async ({ ev, page }) =>
 
 test('Absturzschutz: kaputtes Nebensystem friert das Spiel nicht ein', async ({ ev, page, errs }) => {
   const names = await ev("SIDE.map(s=>s.name).join(' ')");
-  if (names !== 'arrowsTick monTick geyTick metTick wreckTick flyTick harpTick worldTick deepTick winterTick findsTick questTick autosave drain fogTick mkTick rohrTick rohrWand') throw new Error('SIDE: ' + names);
+  if (names !== 'arrowsTick monTick geyTick metTick wreckTick flyTick harpTick worldTick deepTick winterTick findsTick questTick autosave drain fogTick mkTick rohrTick rohrWand sprengTick') throw new Error('SIDE: ' + names);
   const n = errs.length;
   await ev("OVS.forEach(o=>o.hidden=true); ST.paused=false; setMode('walk'); for(const k in FX) FX[k]=0; teleport(1200); window.__keep=SIDE.slice(); SIDE.push({name:'testKaputt',tick:function(){ throw new Error('Test: absichtlich kaputt'); }})");
   const x0 = await ev('P.x');
