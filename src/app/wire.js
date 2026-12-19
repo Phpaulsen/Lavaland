@@ -569,6 +569,7 @@ const SY={
 };
 /* Port für systems/creatures.js: Zeit, Welt, Effekte, Wackeln, Belohnung und Zeichenhelfer für die Tiere. */
 const CR={
+  calm: rwNah,
   get genF(){ return genF; },
   get time(){ return time; },
   get shake(){ return shake; },
