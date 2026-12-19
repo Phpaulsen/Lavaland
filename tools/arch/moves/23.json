@@ -1,0 +1,111 @@
+{
+  "pr": 23,
+  "renames": {
+    "drawSnowmanWith": "drawSnowman",
+    "drawYetiWith": "drawYeti",
+    "drawDragonWith": "drawDragon",
+    "drawIglooWith": "drawIgloo",
+    "drawGondolaWith": "drawGondola",
+    "drawStationWith": "drawStation",
+    "drawLiftWith": "drawLift",
+    "drawSkierWith": "drawSkier",
+    "drawRollWith": "drawRoll",
+    "drawWinterWith": "drawWinter",
+    "drawFrontWith": "drawFront",
+    "drawSnowfallWith": "drawSnowfall"
+  },
+  "params": {
+    "drawSnowmanWith": [
+      "WM",
+      "ctx"
+    ],
+    "drawYetiWith": [
+      "WM",
+      "ctx"
+    ],
+    "drawDragonWith": [
+      "WM",
+      "ctx"
+    ],
+    "drawIglooWith": [
+      "WM",
+      "ctx"
+    ],
+    "drawGondolaWith": [
+      "WM",
+      "ctx"
+    ],
+    "drawStationWith": [
+      "WM",
+      "ctx"
+    ],
+    "drawLiftWith": [
+      "WM",
+      "ctx"
+    ],
+    "drawSkierWith": [
+      "WM",
+      "ctx"
+    ],
+    "drawRollWith": [
+      "WM",
+      "ctx"
+    ],
+    "drawWinterWith": [
+      "WM",
+      "ctx"
+    ],
+    "drawFrontWith": [
+      "WM",
+      "ctx"
+    ],
+    "drawSnowfallWith": [
+      "WM",
+      "ctx"
+    ]
+  },
+  "world": {
+    "param": "WM",
+    "names": [
+      "circle",
+      "INK",
+      "rr",
+      "mix",
+      "head",
+      "LIFT",
+      "trackAt",
+      "reduced",
+      "time",
+      "LIFT0",
+      "surfaceY",
+      "LIFT1",
+      "N",
+      "RIMY",
+      "IGX",
+      "flX",
+      "emo",
+      "balls",
+      "fws",
+      "CONF",
+      "DPR",
+      "FLK",
+      "W",
+      "S",
+      "H"
+    ]
+  },
+  "changed": [
+    "drawSnowman",
+    "drawDragon",
+    "drawGondola",
+    "drawSkier",
+    "drawRoll",
+    "drawWinter",
+    "drawFront",
+    "drawSnowfall"
+  ],
+  "removed": [],
+  "added": [
+    "WM"
+  ]
+}

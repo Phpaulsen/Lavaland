@@ -1,0 +1,34 @@
+{
+  "pr": 15,
+  "renames": {
+    "speakWith": "speak"
+  },
+  "params": {
+    "speakWith": [
+      "AP"
+    ]
+  },
+  "world": {
+    "param": "AP",
+    "names": [
+      "talkLock",
+      "vcMiss"
+    ]
+  },
+  "facade": {
+    "name": "AU",
+    "names": [
+      "muted",
+      "fxOff",
+      "tapT"
+    ],
+    "own": "audio/sound.js"
+  },
+  "changed": [
+    "speak"
+  ],
+  "added": [
+    "AU",
+    "AP"
+  ]
+}

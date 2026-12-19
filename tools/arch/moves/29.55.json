@@ -1,0 +1,231 @@
+{
+  "pr": 29.55,
+  "renames": {
+    "fRowWith": "fRow",
+    "fogKeyWith": "fogKey",
+    "fogArrWith": "fogArr",
+    "fogSetWith": "fogSet",
+    "fogHasWith": "fogHas",
+    "fogSeedWith": "fogSeed",
+    "fogSaveWith": "fogSave",
+    "gearLvWith": "gearLv",
+    "gearSetWith": "gearSet",
+    "stationYWith": "stationY",
+    "zoneAtWith": "zoneAt",
+    "shellOkWith": "shellOk",
+    "doorColsWith": "doorCols",
+    "doorShutWith": "doorShut",
+    "nearDoorWith": "nearDoor",
+    "doorPzWith": "doorPz",
+    "doorAskWith": "doorAsk",
+    "doorOpenWith": "doorOpen",
+    "deepHomeWith": "deepHome",
+    "deepRestoreWith": "deepRestore",
+    "canBuildWith": "canBuild",
+    "labBadgeWith": "labBadge",
+    "nextMachWith": "nextMach",
+    "nearMachWith": "nearMach",
+    "nearCabWith": "nearCab",
+    "atLabWith": "atLab",
+    "deepIconWith": "deepIcon",
+    "deepActWith": "deepAct",
+    "deepTapWith": "deepTap",
+    "matWhereWith": "matWhere",
+    "guidePointWith": "guidePoint",
+    "mkKeyWith": "mkKey",
+    "mkSaveWith": "mkSave",
+    "darkAtWith": "darkAt"
+  },
+  "params": {
+    "fRowWith": [
+      "ZO"
+    ],
+    "fogKeyWith": [
+      "ZO"
+    ],
+    "fogArrWith": [
+      "ZO"
+    ],
+    "fogSetWith": [
+      "ZO"
+    ],
+    "fogHasWith": [
+      "ZO"
+    ],
+    "fogSeedWith": [
+      "ZO"
+    ],
+    "fogSaveWith": [
+      "ZO"
+    ],
+    "gearLvWith": [
+      "ZO"
+    ],
+    "gearSetWith": [
+      "ZO"
+    ],
+    "stationYWith": [
+      "ZO"
+    ],
+    "zoneAtWith": [
+      "ZO"
+    ],
+    "shellOkWith": [
+      "ZO"
+    ],
+    "doorColsWith": [
+      "ZO"
+    ],
+    "doorShutWith": [
+      "ZO"
+    ],
+    "nearDoorWith": [
+      "ZO"
+    ],
+    "doorPzWith": [
+      "ZO"
+    ],
+    "doorAskWith": [
+      "ZO"
+    ],
+    "doorOpenWith": [
+      "ZO"
+    ],
+    "deepHomeWith": [
+      "ZO"
+    ],
+    "deepRestoreWith": [
+      "ZO"
+    ],
+    "canBuildWith": [
+      "ZO"
+    ],
+    "labBadgeWith": [
+      "ZO"
+    ],
+    "nextMachWith": [
+      "ZO"
+    ],
+    "nearMachWith": [
+      "ZO"
+    ],
+    "nearCabWith": [
+      "ZO"
+    ],
+    "atLabWith": [
+      "ZO"
+    ],
+    "deepIconWith": [
+      "ZO"
+    ],
+    "deepActWith": [
+      "ZO"
+    ],
+    "deepTapWith": [
+      "ZO"
+    ],
+    "matWhereWith": [
+      "ZO"
+    ],
+    "guidePointWith": [
+      "ZO"
+    ],
+    "mkKeyWith": [
+      "ZO"
+    ],
+    "mkSaveWith": [
+      "ZO"
+    ],
+    "darkAtWith": [
+      "ZO"
+    ]
+  },
+  "world": {
+    "param": "ZO",
+    "names": [
+      "FGT",
+      "FGH",
+      "K_FOG",
+      "FOG",
+      "FGW",
+      "fogDirty",
+      "genF",
+      "ZN",
+      "time",
+      "klT",
+      "shake",
+      "klS",
+      "klN",
+      "VAULTS",
+      "DOORPZ",
+      "$",
+      "doorQ",
+      "trees",
+      "guide",
+      "dkA",
+      "cutX",
+      "GEAR",
+      "GEARK",
+      "labHi",
+      "MACH",
+      "MATS",
+      "K_MARKS",
+      "banner",
+      "campSoon",
+      "canBuild",
+      "confetti",
+      "dayAdd",
+      "later",
+      "marks",
+      "openLab",
+      "openMine",
+      "openQuiz",
+      "pulse",
+      "pzOpen",
+      "say",
+      "scanMobile",
+      "shout",
+      "spawn"
+    ]
+  },
+  "changed": [
+    "fRow",
+    "fogKey",
+    "fogArr",
+    "fogSet",
+    "fogHas",
+    "fogSeed",
+    "fogSave",
+    "gearLv",
+    "gearSet",
+    "stationY",
+    "zoneAt",
+    "shellOk",
+    "doorCols",
+    "doorShut",
+    "nearDoor",
+    "doorPz",
+    "doorAsk",
+    "doorOpen",
+    "deepHome",
+    "deepRestore",
+    "canBuild",
+    "labBadge",
+    "nextMach",
+    "nearMach",
+    "nearCab",
+    "atLab",
+    "deepIcon",
+    "deepAct",
+    "deepTap",
+    "matWhere",
+    "guidePoint",
+    "mkKey",
+    "mkSave",
+    "darkAt"
+  ],
+  "removed": [],
+  "added": [
+    "ZO"
+  ]
+}

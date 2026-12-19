@@ -1,0 +1,11 @@
+{
+  "pr": 30.05,
+  "note": "Fehlerbehebung (kein Umzug): Zurück-Falle legt nach jeder Berührung neu nach (Firefox überspringt Einträge ohne Berührung)",
+  "renames": {},
+  "changed": [
+    "keysBindWith"
+  ],
+  "removed": [],
+  "added": [],
+  "stmtsAdded": 0
+}

@@ -1,0 +1,25 @@
+{
+  "pr": 29.25,
+  "renames": {
+    "drawCellsWith": "drawCells"
+  },
+  "params": {
+    "drawCellsWith": [
+      "CL",
+      "ctx"
+    ]
+  },
+  "world": {
+    "param": "CL",
+    "names": [
+      "time"
+    ]
+  },
+  "changed": [
+    "drawCells"
+  ],
+  "removed": [],
+  "added": [
+    "CL"
+  ]
+}

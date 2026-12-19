@@ -1,0 +1,141 @@
+{
+  "pr": 28.3,
+  "renames": {
+    "restoreWith": "restore",
+    "newRealmWith": "newRealm",
+    "travelWith": "travel",
+    "arriveWith": "arrive",
+    "resetWorldWith": "resetWorld",
+    "frameWith": "frame",
+    "startWith": "start"
+  },
+  "params": {
+    "restoreWith": [
+      "APP"
+    ],
+    "newRealmWith": [
+      "APP"
+    ],
+    "travelWith": [
+      "APP"
+    ],
+    "arriveWith": [
+      "APP"
+    ],
+    "resetWorldWith": [
+      "APP"
+    ],
+    "frameWith": [
+      "APP"
+    ],
+    "startWith": [
+      "APP"
+    ]
+  },
+  "world": {
+    "param": "APP",
+    "names": [
+      "SEED",
+      "shapeWorld",
+      "loadCells",
+      "parts",
+      "ghost",
+      "stroke",
+      "strokeId",
+      "trees",
+      "zipOk",
+      "ZIPMAX",
+      "makeTrack",
+      "bombs",
+      "heliLoad",
+      "deepRestore",
+      "migrateSnow",
+      "grow",
+      "scanMobile",
+      "planetGen",
+      "guide",
+      "surfaceY",
+      "realm",
+      "RLM",
+      "portalT",
+      "$",
+      "snapshot",
+      "idbDo",
+      "setRealm",
+      "saveGame",
+      "rlm",
+      "later",
+      "say",
+      "banner",
+      "speak",
+      "skyMark",
+      "quest",
+      "disco",
+      "orbsOf",
+      "portO",
+      "portalOff",
+      "dkA",
+      "darkAt",
+      "exitHint",
+      "syncUI",
+      "newSeed",
+      "FOG",
+      "MKS",
+      "gen",
+      "demoTrack",
+      "deepHome",
+      "hideFinds",
+      "stEnter",
+      "frame",
+      "last",
+      "LOG",
+      "dayTick",
+      "uiOpen",
+      "accum",
+      "paintStep",
+      "step",
+      "update",
+      "safe",
+      "perfT",
+      "perfN",
+      "maxDpr",
+      "resize",
+      "drawN",
+      "draw",
+      "actIcon",
+      "lastIcon",
+      "actEl",
+      "AI",
+      "errAdd",
+      "ctx",
+      "renderAlbum",
+      "syncSound",
+      "battShown",
+      "renderBatt",
+      "syncOwn",
+      "zoneGifts",
+      "nextLand",
+      "showQuest",
+      "saveHero",
+      "pulse",
+      "deepIntro",
+      "labBadge",
+      "QDEF",
+      "newQuest",
+      "goldSwap",
+      "hudLoot"
+    ]
+  },
+  "changed": [
+    "restore",
+    "newRealm",
+    "travel",
+    "resetWorld",
+    "frame",
+    "start"
+  ],
+  "removed": [],
+  "added": [
+    "APP"
+  ]
+}
