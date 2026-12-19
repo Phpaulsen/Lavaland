@@ -350,7 +350,7 @@ Erzeugt aus den Exporten. `export let` ist Zustand, den das Modul besitzt und nu
 - `src/ui/puzzles.js`: Rätselrahmen und Rätsel auf dem Bildschirm: Öffnen, Zeichnen, Antippen, Tipps, Ansagen, Gewinnen.
   Funktionen: `tokWith`, `pzLaterWith`, `pzClearWith`, `pzCellWith`, `pzOpenWith`, `pzDrawWith`, `pzCloseWith`, `pzHintMaxWith`, `pzHintUiWith`, `pzFailWith`, `pzRevealWith`, `pzWinWith`, `tkHtmlWith`, `drMusterWith`, `acMusterWith`, `hiMusterWith`, `syMusterWith`, `stSideWith`, `drSternWith`, `stLineWith`, `acSternWith`, `hiSternWith`, `sySternWith`, `spWantWith`, `spGridWith`, `drSpiegelWith`, `spDoneWith`, `acSpiegelWith`, `hiSpiegelWith`, `sySpiegelWith`, `drRoboWith`, `acRoboWith`, `rbRunWith`, `hiRoboWith`, `syRoboWith`, `wgDiffWith`, `wgWWith`, `drWaageWith`, `poWaageWith`, `acWaageWith`, `hiWaageWith`, `syWaageWith`, `drRohreWith`, `rhPaintWith`, `acRohreWith`, `hiRohreWith`, `syRohreWith`, `pzBindWith`.
 - `src/ui/rohrwand.js`: Rohrwand im Nah-Modus (Backlog-Idee 6, Schritte 3 und 4)
-  Funktionen: `rwHas`, `rwUiTickWith`, `rwTapWith`, `rwHintWith`, `rwDrawWith`, `rwNah`. Werte: `RWT`, `RWZ`. Zustand (`export let`): `rwc`.
+  Funktionen: `rwHas`, `rwUiTickWith`, `rwTapWith`, `rwHintWith`, `rwDrawWith`, `rwCalmWith`, `rwNah`. Werte: `RWT`, `RWZ`. Zustand (`export let`): `rwc`.
 
 #### app
 
