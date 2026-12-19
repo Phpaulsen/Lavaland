@@ -1,0 +1,75 @@
+{
+  "pr": 29.75,
+  "params": {
+    "uiBindWith": [
+      "UB"
+    ]
+  },
+  "world": {
+    "param": "UB",
+    "names": [
+      "svg24",
+      "$",
+      "VEH",
+      "HANDT",
+      "TOOLS",
+      "PAINT",
+      "ghostEl",
+      "hold",
+      "actEl",
+      "doAction",
+      "setMode",
+      "need",
+      "setTool",
+      "tap",
+      "renderAlbum",
+      "saveGame",
+      "FINDS",
+      "speak",
+      "openQuiz",
+      "closeQuiz",
+      "qcur",
+      "mapPg",
+      "renderMap",
+      "renderFog",
+      "openLab",
+      "mapClick",
+      "eggClick",
+      "quest",
+      "QDEF",
+      "pulse",
+      "OPT",
+      "lefty",
+      "K_LEFTY",
+      "syncHand",
+      "K_MUTE",
+      "syncSound",
+      "DE",
+      "fsSync",
+      "fsToggle",
+      "bakSave",
+      "bakPick",
+      "bakIn",
+      "bakLoad",
+      "resetWorld",
+      "newQuest",
+      "showQuest"
+    ]
+  },
+  "gathered": {
+    "uiBindWith": [
+      "LOCK",
+      "toolCard",
+      "app",
+      "can"
+    ]
+  },
+  "changed": [],
+  "removed": [],
+  "added": [
+    "uiBind",
+    "UB",
+    "uiBindWith"
+  ],
+  "stmtsAdded": 1
+}

@@ -1,0 +1,10 @@
+{
+  "pr": 33.1,
+  "note": "Verhaltensänderung (kein Umzug): Ist nichts fällig, kommen neue Fakten auch über die Tagesgrenze; frühes Wiederholen wählt aus 12 statt 5",
+  "renames": {},
+  "changed": [
+    "pickFact0With"
+  ],
+  "removed": [],
+  "added": []
+}

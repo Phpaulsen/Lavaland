@@ -1,0 +1,66 @@
+{
+  "pr": 19.7,
+  "renames": {
+    "worldTickWith": "worldTick",
+    "ufoTickWith": "ufoTick"
+  },
+  "params": {
+    "worldTickWith": [
+      "WT"
+    ],
+    "ufoTickWith": [
+      "WT"
+    ]
+  },
+  "world": {
+    "param": "WT",
+    "names": [
+      "genF",
+      "grow",
+      "FX",
+      "nightA",
+      "nightOn",
+      "discover",
+      "portalTick",
+      "realm",
+      "saveHero",
+      "say",
+      "creTick",
+      "pickTick",
+      "padsTick",
+      "secretsTick",
+      "ORBS",
+      "confetti",
+      "banner",
+      "ORBN",
+      "disco",
+      "clouds",
+      "spawn",
+      "bolt",
+      "skyLim",
+      "time",
+      "skyBonk",
+      "shout",
+      "skySay",
+      "pulse",
+      "idleT",
+      "zT",
+      "discoT",
+      "beatT",
+      "CONF",
+      "slipWas",
+      "dust",
+      "ufo",
+      "ufoNext",
+      "smoke"
+    ]
+  },
+  "changed": [],
+  "removed": [],
+  "added": [
+    "WT",
+    "worldWith"
+  ],
+  "stmtsAdded": 1,
+  "stmtsRemoved": 1
+}

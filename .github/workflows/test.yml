@@ -44,7 +44,7 @@ jobs:
           node tools/arch/doc.mjs --selftest
       - name: Architekturdoku aktuell (docs/architecture/architecture.md)
         run: node tools/arch/doc.mjs --check
-      - name: Move-Nachweis gegen main (tools/arch/moves.json)
+      - name: Move-Nachweis gegen main (tools/arch/moves/, eine Datei je Schritt)
         if: github.event_name == 'pull_request'
         run: |
           git fetch --depth=1 origin main

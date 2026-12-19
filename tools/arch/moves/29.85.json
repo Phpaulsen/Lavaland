@@ -1,0 +1,63 @@
+{
+  "pr": 29.85,
+  "params": {
+    "parBindWith": [
+      "PB"
+    ]
+  },
+  "world": {
+    "param": "PB",
+    "names": [
+      "$",
+      "holdT",
+      "pgOpen",
+      "pgIn",
+      "pgA",
+      "pgB",
+      "parOpen",
+      "pgMiss",
+      "ri",
+      "pgDraw",
+      "openTafel",
+      "tafTab",
+      "renderTafel",
+      "campRest",
+      "parRange",
+      "parLoad",
+      "SCH",
+      "saveSchool",
+      "errLoad",
+      "flash",
+      "ERRK",
+      "voiceSave",
+      "speak",
+      "K_VMISS",
+      "sheetPrint",
+      "parStum",
+      "bakSave",
+      "OPT",
+      "reduced",
+      "reducedSys",
+      "optSave",
+      "LIM",
+      "K_LIMIT",
+      "dayLoad",
+      "DAY",
+      "daySave",
+      "parGet",
+      "LOG",
+      "parDel"
+    ]
+  },
+  "gathered": {
+    "parBindWith": []
+  },
+  "changed": [],
+  "removed": [],
+  "added": [
+    "parBind",
+    "PB",
+    "parBindWith"
+  ],
+  "stmtsAdded": 1
+}

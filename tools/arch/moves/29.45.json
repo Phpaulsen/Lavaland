@@ -1,0 +1,53 @@
+{
+  "pr": 29.45,
+  "renames": {
+    "pmaxWith": "pmax",
+    "spawnWith": "spawn",
+    "smokeWith": "smoke",
+    "dustWith": "dust",
+    "confettiWith": "confetti",
+    "explodeWith": "explode"
+  },
+  "params": {
+    "pmaxWith": [
+      "PA"
+    ],
+    "spawnWith": [
+      "PA"
+    ],
+    "smokeWith": [
+      "PA"
+    ],
+    "dustWith": [
+      "PA"
+    ],
+    "confettiWith": [
+      "PA"
+    ],
+    "explodeWith": [
+      "PA"
+    ]
+  },
+  "world": {
+    "param": "PA",
+    "names": [
+      "maxDpr",
+      "parts",
+      "reduced",
+      "CONF",
+      "shake"
+    ]
+  },
+  "changed": [
+    "pmax",
+    "spawn",
+    "smoke",
+    "dust",
+    "confetti",
+    "explode"
+  ],
+  "removed": [],
+  "added": [
+    "PA"
+  ]
+}

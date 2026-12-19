@@ -1,0 +1,11 @@
+{
+  "pr": 30.04,
+  "note": "Bedienung (kein Umzug): Zahnrad oben 3 s halten öffnet die Rechensperre zur Elternansicht",
+  "renames": {},
+  "changed": [
+    "parBindWith"
+  ],
+  "removed": [],
+  "added": [],
+  "stmtsAdded": 0
+}

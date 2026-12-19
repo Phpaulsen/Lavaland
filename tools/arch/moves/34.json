@@ -1,0 +1,36 @@
+{
+  "pr": 34,
+  "note": "Aufräumen B, Schritt 4: Zustand rund um den Helden (Auftrag, Handwerkzeug, Hubschrauber-Last, Nähe) aus app/wire.js nach state/hero.js (verhaltensneutral)",
+  "facade": {
+    "name": "ST",
+    "names": [
+      "quest",
+      "qShown",
+      "qDoneT",
+      "bannerT",
+      "handT",
+      "handHint",
+      "heliLoad",
+      "nearF",
+      "nearD",
+      "nearT",
+      "mkShown"
+    ]
+  },
+  "changed": [
+    "ST"
+  ],
+  "added": [
+    "setQuest",
+    "setQShown",
+    "setQDoneT",
+    "setBannerT",
+    "setHandT",
+    "setHandHint",
+    "setHeliLoad",
+    "setNearF",
+    "setNearD",
+    "setNearT",
+    "setMkShown"
+  ]
+}

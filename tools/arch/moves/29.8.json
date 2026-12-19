@@ -1,0 +1,36 @@
+{
+  "pr": 29.8,
+  "params": {
+    "keysBindWith": [
+      "KB"
+    ]
+  },
+  "world": {
+    "param": "KB",
+    "names": [
+      "qcur",
+      "$",
+      "padKey",
+      "closeQuiz",
+      "pzClose",
+      "uiOpen",
+      "keyTap",
+      "doAction",
+      "keyShort",
+      "canScroll"
+    ]
+  },
+  "gathered": {
+    "keysBindWith": [
+      "keymap"
+    ]
+  },
+  "changed": [],
+  "removed": [],
+  "added": [
+    "keysBind",
+    "KB",
+    "keysBindWith"
+  ],
+  "stmtsAdded": 1
+}
