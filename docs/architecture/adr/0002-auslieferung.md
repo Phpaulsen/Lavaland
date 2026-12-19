@@ -1,6 +1,6 @@
 # ADR 0002: Auslieferung nach der Migration
 
-Status: entschieden (9.11.2026, Maintainer). Ersetzt die Vorläufigkeit von ADR 0001 Punkt 6.
+Status: **abgelöst durch ADR 0004** (19.12.2026). Vorher entschieden (9.11.2026, Maintainer); ersetzte die Vorläufigkeit von ADR 0001 Punkt 6.
 
 ## Kontext
 

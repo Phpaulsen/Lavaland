@@ -1,0 +1,67 @@
+name: Auslieferung
+# Baut index.html aus src/ und liefert die Seite über GitHub Pages aus (ADR 0004). Läuft nach jedem Merge auf main und von Hand.
+# Scheitert Bauen oder Prüfen, wird nichts hochgeladen: Die alte Version bleibt live. deploy-pages schaltet erst um, wenn alles da ist.
+# Solange die Pages-Quelle noch „Deploy from a branch“ ist, überspringt der Job das Ausliefern (grün, mit Hinweis).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+# Nie zwei Auslieferungen gleichzeitig, und eine laufende nicht abbrechen (sonst bliebe eine halbe Umschaltung).
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Abhängigkeiten (feste Versionen aus package-lock.json, ohne Install-Skripte)
+        run: npm ci --ignore-scripts
+      - name: Bauen (index.html und Testbuild dist/index.test.html)
+        run: node tools/build.mjs
+      - name: Statische Prüfung (Syntax, Größe, IDs, Speicherschlüssel)
+        run: node tests/static.mjs
+      - name: Browser installieren
+        run: npx playwright install --with-deps chromium
+      - name: Produktionsbundle (echte CSP, startet, kein Testzugang)
+        run: node tests/prod.mjs
+      - name: Seite zusammenstellen (nur was ausgeliefert wird)
+        run: |
+          mkdir _site
+          cp index.html sw.js manifest.json icon-192.png icon-512.png apple-touch-icon.png _site/
+          cp -r fonts audio _site/
+          ls -la _site
+      - name: Seite hochladen
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Pages-Quelle prüfen
+        id: src
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # legacy = „Deploy from a branch“: überspringen. Kann die Quelle nicht gelesen werden: rot, damit es auffällt (live bleibt die alte Seite).
+          t=$(gh api "repos/${{ github.repository }}/pages" --jq .build_type)
+          echo "type=$t" >> "$GITHUB_OUTPUT"
+          if [ "$t" = legacy ]; then echo "::notice::Pages-Quelle ist noch „Deploy from a branch“. Nichts ausgeliefert; live bleibt die Seite aus dem Branch."; fi
+      - name: Ausliefern
+        id: deploy
+        if: steps.src.outputs.type == 'workflow'
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

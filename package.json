@@ -2,12 +2,12 @@
   "name": "lavaland",
   "private": true,
   "license": "MIT",
-  "description": "Quellen und Werkzeuge. Ausgeliefert wird nur die gebaute index.html (node tools/build.mjs).",
+  "description": "Quellen und Werkzeuge. Ausgeliefert wird nur die gebaute index.html (node tools/build.mjs, auf main per Action, ADR 0004).",
   "type": "module",
   "scripts": {
     "build": "node tools/build.mjs",
     "dev": "node tools/build.mjs --watch",
-    "check": "node tools/build.mjs --check && node tests/static.mjs && tsc -p ."
+    "check": "node tools/build.mjs && node tests/static.mjs && tsc -p ."
   },
   "devDependencies": {
     "acorn": "8.19.0",
