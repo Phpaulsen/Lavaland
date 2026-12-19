@@ -154,6 +154,8 @@ export function logWith(LP){
     pStart:/** @param {any} c */ function(c){ try{ c.lg={t:Date.now(),p0:performance.now(),fph:null}; }catch(_){} },
     pHint:/** @param {any} c */ function(c){ try{ if(c&&c.lg&&c.lg.fph===null) c.lg.fph=c.fails; }catch(_){} },
     pWin:/** @param {any} c */ function(c){ try{ pEnd(c,'won'); }catch(_){} },
-    pQuit:/** @param {any} c */ function(c){ try{ if(c&&!c.won) pEnd(c,'quit'); }catch(_){} }
+    pQuit:/** @param {any} c */ function(c){ try{ if(c&&!c.won) pEnd(c,'quit'); }catch(_){} },
+    /* Bombenwurf: groß oder klein, aus dem Vorrat oder für Akku. */
+    bomb:/** @param {boolean} big @param {string} src */ function(big,src){ try{ push({k:'b',t:Date.now(),big:big?1:0,src:src}); }catch(_){} }
   };
 }

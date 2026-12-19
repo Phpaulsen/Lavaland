@@ -119,10 +119,16 @@ export function portalTickWith(TW,dt){
 }
 /** @param {Port} TW @param {any} x @param {any} y @param {boolean} [big] */
 export function dropBombWith(TW,x,y,big){
-  /* Riesenbombe: kostet RIESE Akku (ein ganzer Balken). Reicht der Akku nicht, blinkt er; der alte Vorrat gilt nur für kleine Bomben. */
-  if(big){ if(ST.energy<TW.RIESE){ TW.pulse('batt'); sfx('pop'); return; } TW.paintPay(TW.RIESE); }
-  else if(hero.tnt>0){ hero.tnt--; ST.heroDirty=true; TW.hudLoot(); }
+  /* Riesenbombe: zuerst aus dem Vorrat der Sprengkammern (hero.mg), sonst kostet sie RIESE Akku (fünf Aufgaben). Reicht der Akku nicht, blinkt er.
+     Der alte Vorrat hero.tnt gilt nur für kleine Bomben. Jeder Wurf kommt ins Protokoll (k 'b'). */
+  let src='akku';
+  if(big){
+    if(hero.mg>0){ hero.mg--; ST.heroDirty=true; TW.hudLoot(); src='vorrat'; }
+    else{ if(ST.energy<TW.RIESE){ TW.pulse('batt'); sfx('pop'); return; } TW.paintPay(TW.RIESE); }
+  }
+  else if(hero.tnt>0){ hero.tnt--; ST.heroDirty=true; TW.hudLoot(); src='vorrat'; }
   else{ if(ST.energy<=0) return; TW.paintPay(TW.BOMBE); }
+  TW.LOG.bomb(!!big,src);
   TW.bombs.push({x:x,y:y,vy:0,t:big?2.4:1.8,big:!!big});
 }
 /** @param {Port} TW @param {any} x @param {any} y @param {boolean} [big] */

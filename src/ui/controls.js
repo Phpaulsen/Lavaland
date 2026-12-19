@@ -8,6 +8,8 @@ import { hero, keys } from '../state/game.js';
 /** @param {Port} CT */
 export function hudLootWith(CT){
   CT.$('tnt-n').textContent=String(hero.tnt); CT.$('tnt-n').hidden=hero.tnt<=0;
+  /* Riesenbomben aus Sprengkammern (ui/spreng.js). */
+  const m=CT.$('mega-n'); if(m){ m.textContent=String(hero.mg|0); m.hidden=!(hero.mg>0); }
 }
 /** @param {Port} CT @param {any} inner */
 export function svg24With(CT,inner){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+inner+'</svg>'; }

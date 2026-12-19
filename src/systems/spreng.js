@@ -2,7 +2,8 @@
 // Der Zellautomat (state/sim.js, react) meldet jede Lunten- oder Pulverzelle, die Feuer oder Lava berührt, in IGN. Dieses System arbeitet sie ab:
 // Lunte brennt Zelle für Zelle im festen Takt FUSET und zündet ihre Nachbarn; Wasser daneben löscht sie. Pulver explodiert als Ganzes (zusammenhängende
 // Pulverzellen) mit dem Radius der kleinen Bombe. Kein Zufall, damit eine Kammer immer gleich abläuft.
-// Schritt 3: Einbau der Kammerorte (Vorraum, Trennwand, leerer Rätselraum in Grundgestein), sobald der Held in die Nähe kommt. Noch ausgeschaltet (SKON).
+// Schritt 3: Einbau der Kammerorte (Vorraum, Trennwand, leerer Rätselraum in Grundgestein), sobald der Held in die Nähe kommt.
+// Schritt 4: Das Rätsel im Raum zeichnet und spielt ui/spreng.js.
 import { grid } from '../state/world.js';
 import { IGN, put } from '../state/sim.js';
 import { setCell } from '../state/queries.js';
@@ -69,8 +70,8 @@ export function sprengTickWith(SK,dt){
   }
 }
 
-/** Schalter für den Einbau der Kammerorte (an mit Schritt 4). */
-export const SKON={on:false};
+/** Schalter für den Einbau der Kammerorte (seit Schritt 4 an; Tests schalten ihn ab). */
+export const SKON={on:true};
 let skT=0;
 
 /** Eigener Zufallsstrom je Welt und Ort. @param {number} seed @param {number} k @returns {() => number} */

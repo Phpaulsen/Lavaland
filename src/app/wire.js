@@ -19,6 +19,7 @@ import { sprengWith, skBuildWith, SKON } from '../systems/spreng.js';
 import { sk } from '../state/spreng.js';
 import { skPlan } from '../core/world/spreng.js';
 import { rwUiTickWith, rwTapWith, rwHintWith, rwDrawWith, rwNah, rwHas, rwCalmWith } from '../ui/rohrwand.js';
+import { skUiTickWith, skTapWith, skDrawWith, skNah, skSolved } from '../ui/spreng.js';
 import { rwPlan } from '../core/world/rohrwand.js';
 import { WORDS, SYL, RHYW, CASES, STAGES, fDom, fStage, fKind, fName } from '../core/learn/facts.js';
 import { BOXD, NEWDAY, FASTMS, schoolOkWith, fUnlockWith, mixPreferWith, fParkedWith } from '../core/learn/leitner.js';
@@ -931,13 +932,13 @@ function portalTick(dt){ return portalTickWith(TW,dt); }
 /* ---------- Held: Stufen der Verbesserungen, Bomben aus dem alten Vorrat, Aufträge und Werkstatt-Stand. ---------- */
 try{
   const o=JSON.parse(localStorage.getItem(K_HERO)||'null');
-  if(o&&o.up){ for(const k in hero.up) hero.up[k]=clamp(o.up[k]|0,0,3); hero.xp=o.xp|0; hero.lvl=Math.max(1,o.lvl|0); hero.own=o.own||{}; hero.pet=''; hero.hat=''; hero.tnt=o.tnt|0; hero.qn=o.qn|0; hero.quest=o.quest||null; hero.day=o.day||'';  hero.eggs=o.eggs|0; hero.trail=!!o.trail; hero.ext=!!o.ext; hero.big=!!o.big; hero.dr=clamp(o.dr|0,0,3); hero.rk=clamp(o.rk|0,0,3); hero.lp=clamp(o.lp|0,0,3); hero.zn=clamp(o.zn|0,0,6); hero.mat=o.mat||{}; hero.mk=o.mk||{}; hero.pz=o.pz||{}; hero.pzn=o.pzn|0; hero.deep=!!o.deep; hero.fin=o.fin|0; }
+  if(o&&o.up){ for(const k in hero.up) hero.up[k]=clamp(o.up[k]|0,0,3); hero.xp=o.xp|0; hero.lvl=Math.max(1,o.lvl|0); hero.own=o.own||{}; hero.pet=''; hero.hat=''; hero.tnt=o.tnt|0; hero.qn=o.qn|0; hero.quest=o.quest||null; hero.day=o.day||'';  hero.eggs=o.eggs|0; hero.trail=!!o.trail; hero.ext=!!o.ext; hero.big=!!o.big; hero.dr=clamp(o.dr|0,0,3); hero.rk=clamp(o.rk|0,0,3); hero.lp=clamp(o.lp|0,0,3); hero.zn=clamp(o.zn|0,0,6); hero.mat=o.mat||{}; hero.mk=o.mk||{}; hero.pz=o.pz||{}; hero.pzn=o.pzn|0; hero.deep=!!o.deep; hero.fin=o.fin|0; if(o.mg>0) hero.mg=o.mg|0; }
 }catch(_){}
 const bombs=[], pet={x:820,y:0};
 function saveHero(){ return saveHeroWith(SV); }
 function hudLoot(){ return hudLootWith(CT); }
 /* Eine Bombe kostet BOMBE Akku. Bomben aus dem alten Vorrat werden zuerst verbraucht. */
-const BOMBE=15, RIESE=75;
+const BOMBE=15, RIESE=375;
 function dropBomb(x,y,big){ return dropBombWith(TW,x,y,big); }
 function blast(x,y,big){ return blastWith(TW,x,y,big); }
 function drawProp(o){ return drawPropWith(SC,ctx,o); }
@@ -1165,6 +1166,7 @@ function monStrike(wx,wy,r){ return monStrikeWith(MP,wx,wy,r); }
 const SCOPEX=1450;
 /* Spielen in der Welt (systems/play.js) */
 const TW={
+  get LOG(){ return LOG; },
   trees,
   clouds,
   get SEED(){ return SEED; },
@@ -1564,7 +1566,7 @@ const PZT=[
 ];
 const PZI={}; for(const p of PZT) PZI[p.id]=p;
 /* Kristall-Echo und Bilder-Sudoku sind gestrichen (Vereinfachungsplan Schritt 7). Die Elternansicht zeigt sie nur noch, wenn alte Protokolle sie enthalten. */
-const PZOLD=[{id:'echo',e:'🎵',n:'Echo'},{id:'sudoku',e:'🔢',n:'Sudoku'}];
+const PZOLD=[{id:'echo',e:'🎵',n:'Echo'},{id:'sudoku',e:'🔢',n:'Sudoku'},{id:'spreng',e:'💣',n:'Sprengkammer',lv:skSolved}];
 /* Port für ui/puzzles.js: Rätselrahmen und das Zeichnen, Antippen, Tipps und Ansagen je Rätsel */
 const PZ={
   get PSHP(){ return PSHP; },
@@ -2524,10 +2526,16 @@ const RQ={
   mkRohre, speak, say, uiOpen, rr, circle, emo, doorAt: rwDoorAt,
   got(/** @type {any} */ m){ return !!ST.pzGot[m.id]; },
   solved(/** @type {any} */ m,/** @type {number} */ k){ return rwSolvedWith(RWP,m,k); },
-  zoom(v){ if(v!==zoomV){ zoomV=v; S=S0*v; } },
+  zoom(v){ zoomR=v; zoomSet(); },
 };
-function wallTap(sx,sy){ if(!rwNah()) return false; const w=toWorld(sx,sy); return rwTapWith(RQ,w[0],w[1]); }
-function rwCalm(){ return rwCalmWith(RQ); }
+/* Rohrwand und Sprengkammer führen beide jeden Takt ihren Zoom nach; es gilt der größere. */
+let zoomR=1, zoomK=1;
+function zoomSet(){ const v=Math.max(zoomR,zoomK); if(v!==zoomV){ zoomV=v; S=S0*v; } }
+function wallTap(sx,sy){
+  if(skNah()){ const w=toWorld(sx,sy); return skTapWith(SQ,w[0],w[1]); }
+  if(!rwNah()) return false; const w=toWorld(sx,sy); return rwTapWith(RQ,w[0],w[1]);
+}
+function rwCalm(){ return rwCalmWith(RQ)||skNah(); }
 register('rohrWand',function(dt){ rwUiTickWith(RQ,dt); },function(c,layer,x0,x1){ rwDrawWith(RQ,c,layer,x0,x1); });
 /* Sprengkammern (Backlog-Idee 7): Lunte brennt, Pulver explodiert (systems/spreng.js). */
 const SK={
@@ -2539,6 +2547,23 @@ const SK={
 };
 for(const s of sprengWith(SK)) register(s.name,s.tick);
 function skBuild(/** @type {number} */ k){ return skBuildWith(SK,k); }
+/* Sprengkammer im Nah-Modus (ui/spreng.js): Zoom, Teile legen, Zünden, Lohn. */
+const SQ={
+  get LOG(){ return LOG; }, get realm(){ return realm; },
+  get pzc(){ return ST.pzc; }, set pzc(v){ ST.pzc=v; },
+  speak, say, uiOpen, rr, circle, emo, confetti, banner, hudLoot,
+  heroDirty(){ ST.heroDirty=true; },
+  vw(){ return W/S0; },
+  zoom(/** @type {number} */ v){ zoomK=v; zoomSet(); },
+  /* Nur Funken, Rauch, Knall und Wackeln: Die Kette selbst rechnet das Kachelmodell, die Welt bleibt heil. */
+  boom(/** @type {number} */ x,/** @type {number} */ y,/** @type {boolean} */ big){
+    const k=big?1.8:1;
+    for(let i=0;i<(big?36:18);i++) spawn(1,x,y,(Math.random()-.5)*260*k,(Math.random()-.6)*260*k,.4+Math.random()*.4,6+Math.random()*6);
+    smoke(x,y-6,big?14:6); shake=Math.max(shake,big?.6:.3); sfx('boom');
+  },
+};
+function skTap(/** @type {number} */ wx,/** @type {number} */ wy){ return skTapWith(SQ,wx,wy); }
+register('sprengNah',function(dt){ skUiTickWith(SQ,dt); },function(c,layer,x0,x1){ skDrawWith(SQ,c,layer,x0,x1); });
 function safe(s,dt){ safeWith(errAdd,s,dt); }
 
 /* Gold und Edelsteine gibt es nicht mehr (Vereinfachungsplan Schritt 2). Was noch da ist, wird einmal in Zahnräder getauscht:

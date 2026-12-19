@@ -211,13 +211,61 @@ test('Sprengkammer-Orte: Einbau in Grundgestein, im Spielstand gemerkt und wiede
     const pl=skPlan(got); let bad=0, bed=0, open=0;
     for(let j=0;j<pl.cells.length;j+=2){ const c=grid[pl.cells[j]]; if(c!==pl.cells[j+1]) bad++; if(c===8) bed++; else open++; }
     const sv=snapshot(), saved=JSON.stringify(sv.sk[k]); deepRestore({}); const cleared=Object.keys(sk).length; deepRestore(sv);
-    return {empty, got:true, k, bad, bed, open, saved, cleared, back:JSON.stringify(sk[k]), again:skBuild(k)===null&&JSON.stringify(sk[k])===saved, off:!SKON.on};
+    return {empty, got:true, k, bad, bed, open, saved, cleared, back:JSON.stringify(sk[k]), again:skBuild(k)===null&&JSON.stringify(sk[k])===saved, on:SKON.on};
   })()`);
   if (!r.empty) throw new Error('Spielstand passt nicht zu sk');
   if (!r.got) throw new Error('kein Platz für eine Sprengkammer: ' + r.tried);
   if (r.bad || !(r.bed > 400) || !(r.open > 1500)) throw new Error('Kammer falsch gebaut: ' + JSON.stringify(r));
   if (r.cleared !== 0 || r.back !== r.saved || !r.again || !/"st":0/.test(r.saved)) throw new Error('Spielstand: ' + JSON.stringify(r));
-  if (!r.off) throw new Error('Einbau ist eingeschaltet, soll erst mit Schritt 4 an');
+  if (!r.on) throw new Error('Einbau ist ausgeschaltet, soll seit Schritt 4 an sein');
+});
+
+test('Sprengkammer spielen: Nah-Modus, Fehlversuch kostenlos, Lösung gibt drei Riesenbomben aus dem Vorrat', async ({ ev, page }) => {
+  await ev("OVS.forEach(o=>o.hidden=true); ST.paused=false; setMode('walk'); setTool(null); hero.mg=0; bombs.length=0");
+  const k = await ev(`(function(){
+    for(let j=0;j<12;j++) if(sk[j]&&sk[j].cx!==undefined&&!sk[j].st) return j;
+    fogArr().fill(0); const px=P.x, py=P.y; P.x=30000; P.y=-3500; let k=-1;
+    for(let j=0;j<12&&k<0;j++){ const o=skBuild(j); if(o&&o!=='wait') k=j; }
+    P.x=px; P.y=py; return k; })()`);
+  if (k < 0) throw new Error('keine Sprengkammer gebaut');
+  const home = await ev('[P.x,P.y]');
+  await ev(`(function(){ const g=skGeo(${k}); P.x=(g.vx0+g.vx1)/2; P.y=g.fy-1; P.vx=0; P.vy=0; cam.x=P.x; cam.y=P.y; scanMobile(); })()`);
+  for (let i = 0; i < 30 && !(await ev('skNah()')); i++) await page.waitForTimeout(100);
+  if (!(await ev('skNah()&&skc.k===' + k + '&&ST.pzc===skc'))) throw new Error('Nah-Modus startet nicht in Kammer ' + k + ': ' + await ev('[P.x,P.y,P.on,P.mode]'));
+  /* Feld j durch Tippen auf ch bringen ('' = leer); Tippen kurz neben die Mitte, wie ein Kinderfinger. */
+  const set = (j, ch) => ev(`(function(){ const Pk=skc.P, g=skGeo(skc.k,Pk), p=Pk.slots[${j}];
+    for(let n=0;n<6&&skc.lay[${j}]!=='${ch}';n++) skTap(g.ox+(p%Pk.w+.7)*SKT, g.oy+((p/Pk.w|0)+.3)*SKT); return skc.lay[${j}]; })()`);
+  const fire = () => ev(`(function(){ const Pk=skc.P, g=skGeo(skc.k,Pk), p=skc.ign[0]; return skTap(g.ox+(p%Pk.w+.5)*SKT, g.oy+((p/Pk.w|0)+.5)*SKT); })()`);
+  const plan = await ev(`(function(){ const K=KAMMERN[${k}], n=parseKammer(K).slots.length;
+    /* eine Belegung, die nicht gewinnt: jedes Teil der Reihe nach auf ein anderes Feld */
+    let bad=null; const rec=(cur)=>{ if(bad) return; if(cur.length===K.parts.length){ const S=skSim(K,cur); while(!S.done) S.step(); if(skLeft(S.t)) bad=cur.slice(); return; } for(let d=1;d<=n;d++) if(cur.indexOf(d)<0) rec(cur.concat(d)); };
+    rec([]); return {parts:K.parts, sol:K.sol.split('').map(Number), bad, n}; })()`);
+  if (!plan.bad) throw new Error('keine falsche Belegung gefunden');
+  await fire();
+  if (await ev("skc.phase") !== 'lay') throw new Error('zündet ohne alle Teile');
+  for (const [j, d] of plan.bad.entries()) if (await set(d - 1, plan.parts[j]) !== plan.parts[j]) throw new Error('Teil lässt sich nicht legen');
+  await fire();
+  if (await ev("skc.phase") !== 'run') throw new Error('Zünden startet die Kette nicht');
+  for (let i = 0; i < 80 && await ev("skc&&skc.phase==='run'"); i++) await page.waitForTimeout(100);
+  if (await ev("skc.phase") !== 'fail' || await ev('skc.fails') !== 1) throw new Error('Fehlversuch nicht erkannt: ' + await ev('skc.phase'));
+  for (let i = 0; i < 40 && await ev("skc.phase==='fail'"); i++) await page.waitForTimeout(100);
+  if (await ev("skc.phase") !== 'lay' || await ev('hero.mg') !== 0) throw new Error('nach Fehlversuch nicht zurück');
+  if (await ev("skc.lay.filter(x=>x).length") !== plan.parts.length) throw new Error('Teile nach Fehlversuch weg');
+  for (let d = 0; d < plan.n; d++) await set(d, '');
+  for (const [j, d] of plan.sol.entries()) if (await set(d - 1, plan.parts[j]) !== plan.parts[j]) throw new Error('Lösung lässt sich nicht legen');
+  await fire();
+  for (let i = 0; i < 80 && await ev("skc&&skc.phase==='run'"); i++) await page.waitForTimeout(100);
+  if (!(await ev('sk[' + k + '].st===1')) || await ev('hero.mg') !== 3) throw new Error('Lösung ohne Lohn: ' + await ev('JSON.stringify([sk[' + k + '],hero.mg,skc&&skc.phase])'));
+  if (!(await ev("snapshot().sk[" + k + "].st===1"))) throw new Error('gelöst nicht im Spielstand');
+  for (let i = 0; i < 40 && await ev('skNah()'); i++) await page.waitForTimeout(100);
+  if (await ev('skNah()')) throw new Error('Nah-Modus endet nach dem Lösen nicht');
+  await page.waitForTimeout(1300);
+  if (await ev('skNah()')) throw new Error('gelöste Kammer startet sofort wieder');
+  await ev('ST.energy=MAXE; bombs.length=0; dropBomb(P.x+200,P.y-300,true)');
+  if (await ev('hero.mg') !== 2 || await ev('ST.energy') !== await ev('MAXE') || !(await ev('bombs.length===1&&bombs[0].big'))) throw new Error('Riesenbombe nicht aus dem Vorrat');
+  if (await ev("$('mega-n').textContent") !== '2') throw new Error('Vorrat nicht im HUD');
+  await ev(`bombs.length=0; hero.mg=0; hudLoot(); P.x=${home[0]}; P.y=${home[1]}; P.vx=0; P.vy=0`);
+  await page.waitForTimeout(600);
 });
 
 test('Rohrwand: Grotte wird eingebaut, im Spielstand gemerkt und wiederhergestellt', async ({ ev }) => {
@@ -441,7 +489,7 @@ test('Tastenkürzel: F öffnet Fahrzeuge, X steigt aus', async ({ ev, page }) =>
 
 test('Absturzschutz: kaputtes Nebensystem friert das Spiel nicht ein', async ({ ev, page, errs }) => {
   const names = await ev("SIDE.map(s=>s.name).join(' ')");
-  if (names !== 'arrowsTick monTick geyTick metTick wreckTick flyTick harpTick worldTick deepTick winterTick findsTick questTick autosave drain fogTick mkTick rohrTick rohrWand sprengTick sprengBau') throw new Error('SIDE: ' + names);
+  if (names !== 'arrowsTick monTick geyTick metTick wreckTick flyTick harpTick worldTick deepTick winterTick findsTick questTick autosave drain fogTick mkTick rohrTick rohrWand sprengTick sprengBau sprengNah') throw new Error('SIDE: ' + names);
   const n = errs.length;
   await ev("OVS.forEach(o=>o.hidden=true); ST.paused=false; setMode('walk'); for(const k in FX) FX[k]=0; teleport(1200); window.__keep=SIDE.slice(); SIDE.push({name:'testKaputt',tick:function(){ throw new Error('Test: absichtlich kaputt'); }})");
   const x0 = await ev('P.x');
@@ -516,16 +564,16 @@ test('Bombe kostet 15 Akku, alter Vorrat zuerst', async ({ ev, page }) => {
   await ev('setTool(null); ST.energy=MAXE'); await page.waitForTimeout(2200);
 });
 
-test('Riesenbombe kostet 75 Akku, sprengt größer, nur mit genug Akku', async ({ ev, page }) => {
-  await ev("OVS.forEach(o=>o.hidden=true); ST.paused=false; setMode('walk'); hero.tnt=1; ST.energy=MAXE; setTool('mega')");
+test('Riesenbombe kostet 375 Akku, sprengt größer, nur mit genug Akku', async ({ ev, page }) => {
+  await ev("OVS.forEach(o=>o.hidden=true); ST.paused=false; setMode('walk'); hero.tnt=1; hero.mg=0; ST.energy=MAXE; setTool('mega')");
   await page.waitForTimeout(300);
   if (await ev('ST.energy') !== await ev('MAXE')) throw new Error('Riesenbombe zieht Akku ohne Bombe');
   await ev('dropBomb(P.x+200,P.y-300,true)');
   if (await ev('hero.tnt') !== 1) throw new Error('Riesenbombe verbraucht alten Vorrat');
-  if (await ev('MAXE-ST.energy') !== 75) throw new Error('Riesenbombe kostet ' + await ev('MAXE-ST.energy'));
+  if (await ev('MAXE-ST.energy') !== 375) throw new Error('Riesenbombe kostet ' + await ev('MAXE-ST.energy'));
   if (!(await ev('bombs[bombs.length-1].big'))) throw new Error('Bombe nicht als Riesenbombe markiert');
-  await ev('ST.energy=74; bombs.length=0; dropBomb(P.x+200,P.y-300,true)');
-  if (await ev('bombs.length') !== 0 || await ev('ST.energy') !== 74) throw new Error('Riesenbombe ohne genug Akku gelegt');
+  await ev('ST.energy=374; bombs.length=0; dropBomb(P.x+200,P.y-300,true)');
+  if (await ev('bombs.length') !== 0 || await ev('ST.energy') !== 374) throw new Error('Riesenbombe ohne genug Akku gelegt');
   const n = await ev(`(()=>{ const x=3000, y=ground(3000)+400; let a=0, b=0;
     const fill=()=>{ for(let r=Math.floor((y-170-TOP)/CELL);r<=Math.floor((y+170-TOP)/CELL);r++) for(let c=Math.floor((x-170)/CELL);c<=Math.floor((x+170)/CELL);c++) grid[r*GX+c]=EARTH; };
     const cnt=()=>{ let c=0; for(let dy=-160;dy<=160;dy+=CELL) for(let dx=-160;dx<=160;dx+=CELL){ const t=cellAt(x+dx,y+dy); if(t) c++; } return c; };
