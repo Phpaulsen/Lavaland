@@ -315,7 +315,7 @@ Erzeugt aus den Exporten. `export let` ist Zustand, den das Modul besitzt und nu
 - `src/systems/sights.js`: Sehenswürdigkeiten (PR 17): Geysire, Sternschnuppen, Schiffswracks, Glühwürmchen und Kristallharfen, je mit tick und draw.
   Funktionen: `geysersWith`, `geyPhaseWith`, `geyTickWith`, `drawGeysWith`, `metSkyWith`, `metTickWith`, `drawMetsWith`, `wrecksWith`, `wreckTickWith`, `drawWrecksWith`, `flyTickWith`, `jarPosWith`, `drawFliesWith`, `harpTickWith`, `drawHarpsWith`, `sightsWith`. Zustand (`export let`): `GEYS`, `geyKey`, `METS`, `MROCKS`, `metNext`, `WRECKS`, `wrKey`, `FLIES`, `JAR`, `HARPS`, `harpKey`.
 - `src/systems/spreng.js`: Sprengkammern (Backlog-Idee 7, Schritt 1): Lunte und Pulver im Zellautomaten.
-  Funktionen: `igniteWith`, `powderWith`, `sprengTickWith`, `skRand`, `skBuildWith`, `skTickWith`, `sprengWith`. Werte: `FUSET`, `POWMAX`, `BURN`, `SKON`.
+  Funktionen: `igniteWith`, `powderWith`, `sprengTickWith`, `skRand`, `skNextWith`, `skBuildWith`, `skTickWith`, `sprengWith`. Werte: `FUSET`, `POWMAX`, `BURN`, `SKON`.
 - `src/systems/tracks.js`: Schienen: die Vorführbahn neben dem Start.
   Funktionen: `demoTrackWith`.
 - `src/systems/winter.js`: Winter-Leben: Schneebälle, Feuerwerk, Schneemänner, Pinguine und die Figuren am Schneeberg und am Vulkan.
@@ -416,7 +416,7 @@ Regeln: Formate nur rückwärtskompatibel ändern; neue Daten bekommen neue Schl
 - `node tools/build.mjs` baut `index.html` (Produktion) und `dist/index.test.html` (Testbuild), `--watch` baut laufend. Grundlage: `src/index.html` mit den Marken `<!-- @css -->` und `<!-- @js -->`.
 - **Testbuild:** An der Marke `/*@test-hook*/` in `wire()` steht `window.__lv`, ein Objekt mit Gettern für jeden dort sichtbaren Namen und Settern für `let`, `var` und `function`, erzeugt aus dem AST des fertigen Bundles. Ein eigenes Skript davor stellt `window.__ev(s)` bereit: Tests schreiben Ausdrücke, die über `with(window.__lv)` ausgewertet werden. Im Produktionsbuild gibt es beides nicht (`tests/prod.mjs`).
 - **CSP** in `src/index.html`: nur eigene Quellen, Skript und Stil inline, kein `eval`. Keine fremden Skripte (`tests/static.mjs`).
-- **Größenbudget:** 530 KB roh, 178 KB gzip (`tests/static.mjs`), Ratsche aus dem Vereinfachungsplan Schritt 7. Produktionsbuild mit `minifyWhitespace` und `minifySyntax`, Testbuild ohne (ADR 0003).
+- **Größenbudget:** 536 KB roh, 178 KB gzip (`tests/static.mjs`), Ratsche aus dem Vereinfachungsplan Schritt 7. Produktionsbuild mit `minifyWhitespace` und `minifySyntax`, Testbuild ohne (ADR 0003).
 - **Auslieferung** (ADR 0004): Nach jedem Merge auf `main` baut `deploy.yml` die Seite, prüft sie (`tests/static.mjs`, `tests/prod.mjs`) und liefert `index.html`, `sw.js`, `manifest.json`, Icons, `fonts/` und `audio/` über GitHub Pages aus (Quelle „GitHub Actions“). Scheitert ein Schritt, bleibt die alte Version live.
 - **Service Worker** `sw.js`: lädt die Seite zuerst aus dem Netz, Dateien aus dem Cache. Ändert sich die Dateiliste, steigt `CACHE`.
 

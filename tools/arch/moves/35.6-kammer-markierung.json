@@ -1,0 +1,13 @@
+{
+  "pr": 35.6,
+  "note": "Feature (kein Umzug): nächste ungelöste Sprengkammer als Bombe auf der Karte, auch im Dunkel (skNextWith). Budget 536 KB roh (Nachtrag ADR 0003), gekürzte Sprachtexte zurück",
+  "changed": [
+    "renderFogWith",
+    "LM"
+  ],
+  "removed": [],
+  "added": [
+    "skNext",
+    "skNextWith"
+  ]
+}
