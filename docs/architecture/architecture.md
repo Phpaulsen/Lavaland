@@ -359,7 +359,7 @@ Erzeugt aus den Exporten. `export let` ist Zustand, den das Modul besitzt und nu
 - `src/ui/learn.js`: Lernen auf dem Bildschirm: Akku-Anzeige, Lernaufgabe mit Ziffernblock, Rechentafel.
   Funktionen: `renderBattWith`, `needWith`, `openQuizWith`, `closeQuizWith`, `nextQWith`, `holeShowWith`, `padKeyWith`, `padSubmitWith`, `answerWith`, `winWith`, `loseWith`, `tafCellWith`, `renderTafelWith`, `openTafelWith`.
 - `src/ui/map.js`: Karten, Werkstatt und Aufzug: Reisekarte, Erkundungskarte, goldene Eier, Werkstatt von Professor Zahnrad, Aufzugskarten.
-  Funktionen: `renderMapWith`, `renderFogWith`, `mapClickWith`, `renderEggsWith`, `eggClickWith`, `missingWith`, `renderLabWith`, `openLabWith`, `labBuildWith`, `renderMineWith`, `openMineWith`, `liftGoWith`, `labBindWith`.
+  Funktionen: `renderMapWith`, `renderFogWith`, `mapClickWith`, `renderEggsWith`, `eggClickWith`, `missingWith`, `renderLabWith`, `ubBuildWith`, `openLabWith`, `labBuildWith`, `renderMineWith`, `openMineWith`, `liftGoWith`, `labBindWith`. Werte: `UBMS`.
 - `src/ui/paint.js`: Malen mit dem Finger: Bildschirm zu Welt, Pinsel, Radierer, Zauberkasten-Kosten, Werkzeuge je Finger, Loslassen.
   Funktionen: `toWorldWith`, `discWith`, `eraseWith`, `paintCountWith`, `paintAtWith`, `paintPayWith`, `paintDoWith`, `paintStepWith`, `endPointerWith`, `ptrBindWith`.
 - `src/ui/parent.js`: Elternansicht: Schranke, Auswertung des Spielprotokolls, Schulstand, Neuigkeiten, Speicher, Fehler, Stimme, Übungsblatt, Rechentafel-Balken.

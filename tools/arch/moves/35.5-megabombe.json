@@ -1,0 +1,32 @@
+{
+  "pr": 35.5,
+  "note": "Feature (kein Umzug): Megabombe als Endgame. Frei nach Kammer 12 (hero.spr M), in der Werkstatt aus 2 Meistersteinen gebaut (hero.ub), nur aus dem Vorrat, 5-facher Radius mit Druckwelle",
+  "changed": [
+    "LM",
+    "LH",
+    "drawBombsWith",
+    "blastWith",
+    "updateWith",
+    "renderLabWith",
+    "labBindWith",
+    "dropBombWith",
+    "TOOLS",
+    "BOOMT",
+    "hudLootWith",
+    "uiBindWith",
+    "paintStepWith",
+    "skWinWith",
+    "skStartWith",
+    "skStepWith",
+    "skHintWith",
+    "skFireWith",
+    "hero"
+  ],
+  "removed": [],
+  "added": [
+    "ubBuild",
+    "UBMS",
+    "ubBuildWith"
+  ],
+  "stmtsAdded": 1
+}

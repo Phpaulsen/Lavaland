@@ -107,7 +107,7 @@ export function renderLabWith(LM){
   /* Megabombe (Endgame): nach Kammer 12 eine Zeile mehr. Sie kostet UBMS Meistersteine je Stück und kommt in den Vorrat hero.ub. */
   if((hero.spr||'').indexOf('M')>=0){
     const n=hero.mat.ms|0, can=n>=UBMS;
-    h+='<div class="rc"><button class="tl" data-ub="i" aria-label="Megabombe, du hast '+(hero.ub|0)+'"><span aria-hidden="true">🌟</span><i aria-hidden="true">'+(hero.ub|0)+'</i></button><div class="need"><button class="chipm '+(can?'ok':'no')+'" data-mat="ms" aria-label="Meistersteine: '+Math.min(n,UBMS)+' von '+UBMS+'"><span aria-hidden="true">💠</span>'+Math.min(n,UBMS)+'/'+UBMS+'</button></div><button class="mk '+(can?'go':'wait')+'" data-ub="mk" aria-label="Megabombe bauen">🔨</button></div>';
+    h+='<div class="rc"><button class="tl" data-ub="i" aria-label="Megabombe">🌟<i>'+(hero.ub|0)+'</i></button><div class="need"><button class="chipm '+(can?'ok':'no')+'" data-mat="ms">💠'+Math.min(n,UBMS)+'/'+UBMS+'</button></div><button class="mk '+(can?'go':'wait')+'" data-ub="mk" aria-label="Megabombe bauen">🔨</button></div>';
   }
   LM.$('lab-rcp').innerHTML=h;
   h='';
@@ -120,7 +120,7 @@ export const UBMS=2;
 /** Megabombe in der Werkstatt: erklären oder bauen. @param {Port} LM @param {boolean} make */
 export function ubBuildWith(LM,make){
   const n=hero.mat.ms|0;
-  if(!make||n<UBMS){ LM.speak('Die Megabombe ist die stärkste Bombe von allen. Sie kostet '+UBMS+' Meistersteine.'+(n<UBMS?' Dir fehlen noch '+(UBMS-n)+'.':' Tippe auf den Hammer.')); return; }
+  if(!make||n<UBMS){ LM.speak('Die Megabombe ist die stärkste Bombe. Sie kostet '+UBMS+' Meistersteine.'+(n<UBMS?' Dir fehlen noch '+(UBMS-n)+'.':'')); return; }
   hero.mat.ms=n-UBMS; hero.ub=(hero.ub|0)+1; LM.saveHero(); LM.hudLoot(); renderLabWith(LM); jingle();
   LM.speak('Die Megabombe ist fertig! Du findest sie im Sprengkasten.');
 }

@@ -61,7 +61,7 @@ function skStartWith(SQ,k){
     phase:'lay',sim:null,fx:null,stepT:0,waitT:0,T:{id:'spreng'},m:{quiz:false},lv:k,fails:0,hint:0,won:false,busy:false,wall:true};
   SQ.pzc=skc; SQ.LOG.pStart(skc);
   const go=skc.lava?'tippe auf die Lava':'tippe auf die Flamme';
-  SQ.speak(k===0?'Eine Sprengkammer! Leg die Teile auf die gelben Felder. Dann '+go+'. Die Kette soll den Sprengfels wegsprengen.':'Leg die Teile auf die gelben Felder und '+go+'.');
+  SQ.speak('Leg die Teile auf die gelben Felder und '+go+'. Die Kette soll den Sprengfels wegsprengen.');
 }
 /** Nah-Modus beginnen, halten oder beenden; Kette weiterlaufen lassen; Kamera und Zoom nachführen. @param {Port} SQ @param {number} dt */
 export function skUiTickWith(SQ,dt){
@@ -102,7 +102,7 @@ function skStepWith(SQ,c){
   if(!skLeft(S.t)){ skWinWith(SQ,c); return; }
   c.fails++; c.phase='fail'; c.waitT=SKWAIT;
   if(c.fails%3===0&&skHintWith(SQ,c)) return;
-  SQ.speak(c.fails===1?'Fast! Der Sprengfels steht noch. Leg die Teile anders hin.':'Probier es noch einmal anders.');
+  SQ.speak('Der Sprengfels steht noch. Leg die Teile anders hin.');
 }
 /** Tipp nach je drei Fehlversuchen: ein Teil der vorgesehenen Lösung festlegen (höchstens alle bis auf eins). @param {Port} SQ @param {any} c @returns {boolean} */
 function skHintWith(SQ,c){
@@ -114,7 +114,7 @@ function skHintWith(SQ,c){
     /* Liegt dasselbe Teil woanders, nimmt der Tipp es dort weg, damit die Zahl der Teile stimmt. */
     if(c.lay[d]!==parts[j]){ const o=c.lay.findIndex(/** @param {string} ch @param {number} i */ function(ch,i){ return ch===parts[j]&&!c.lock[i]; }); if(o>=0) c.lay[o]=''; }
     c.lay[d]=parts[j]; c.lock[d]=true; c.hint++; SQ.LOG.pHint(c);
-    SQ.speak('Ein Teil lege ich dir richtig hin. Es leuchtet golden. Den Rest schaffst du!');
+    SQ.speak('Ein Teil lege ich dir hin. Es leuchtet golden.');
     return true;
   }
   return false;
@@ -128,7 +128,7 @@ function skWinWith(SQ,c){
     o.st=1; hero.mg=(hero.mg|0)+3; SQ.heroDirty(); SQ.hudLoot();
     SQ.banner('💣💣💣',2600);
     SQ.say('','Geschafft! Dafür bekommst du drei Riesenbomben.');
-  }else SQ.say('','Geschafft! Super gesprengt.');
+  }else SQ.say('','Geschafft!');
   /* Fass und Lunte, die das Kind in der Kammer gelegt hat, werden im Sprengkasten frei (Entscheidung 18.12.: erst im Rätsel benutzen, dann in der Sandbox). */
   const spr=hero.spr||'';
   let add='';
@@ -137,7 +137,7 @@ function skWinWith(SQ,c){
   /* Letzte Kammer: Die Megabombe wird frei (Endgame, Entscheidung 20.12.). Gebaut wird sie in der Werkstatt aus Meistersteinen. */
   if(c.k===SKM.N-1&&(hero.spr||'').indexOf('M')<0){
     hero.spr=(hero.spr||'')+'M'; SQ.heroDirty(); SQ.hudLoot();
-    setTimeout(function(){ SQ.banner('🌟💣🌟',3200); SQ.say('','Du hast alle Sprengkammern geschafft! Jetzt kannst du in der Werkstatt die Megabombe bauen.'); },2800);
+    setTimeout(function(){ SQ.banner('🌟💣🌟',3200); SQ.say('','Alle Sprengkammern geschafft! In der Werkstatt kannst du jetzt die Megabombe bauen.'); },2800);
   }
 }
 /** Tippen im Nah-Modus. Gibt true zurück, wenn die Kammer das Tippen nimmt (dann malt und sprengt nichts). @param {Port} SQ @param {number} wx @param {number} wy @returns {boolean} */
@@ -168,7 +168,7 @@ function skCycle(c,j){
 /** Zünden: nur wenn alle Teile liegen. @param {Port} SQ @param {any} c */
 function skFireWith(SQ,c){
   const pl=skPlaceOf(c);
-  if(!pl){ sfx('pop'); SQ.speak('Leg erst alle Teile auf die gelben Felder.'); return; }
+  if(!pl){ sfx('pop'); SQ.speak('Leg erst alle Teile hin.'); return; }
   c.sim=skSim(c.kam,pl); c.phase='run'; c.stepT=SKSTEP; c.fx=null;
   sfx('pop');
 }

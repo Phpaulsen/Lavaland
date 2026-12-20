@@ -179,7 +179,7 @@ function drawBombsWith(DR,ctx){
   for(const bm of DR.bombs){
     const u=bm.big===2, r=u?18:bm.big?13:7;
     /* Megabombe: golden, mit pulsierendem Schein. */
-    if(u){ ctx.fillStyle='rgba(255,210,63,'+(.25+.2*Math.sin(DR.time*12)).toFixed(2)+')'; DR.circle(bm.x,bm.y,r+8); }
+    if(u){ ctx.fillStyle='#ffd23f55'; DR.circle(bm.x,bm.y,r+5+3*Math.sin(DR.time*12)); }
     ctx.fillStyle=u?'#ffc21a':bm.big?'#8a1f2a':'#3a3438'; DR.circle(bm.x,bm.y,r);
     ctx.fillStyle=(bm.t*8|0)%2?'#ffd23f':'#ff5a1f'; DR.circle(bm.x+r*.85,bm.y-r*1.15,bm.big?4:3);
   }
