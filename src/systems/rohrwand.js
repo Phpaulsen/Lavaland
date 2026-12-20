@@ -37,11 +37,11 @@ export function blocked(RP,m,pl){
   /* Nebelkarte: Wo der Held schon war, könnte er gegraben oder gebaut haben. */
   const fa=RP.fogArr(), F=RP.FGT;
   for(let ty=Math.floor(pl.y0/F);ty<=Math.floor(pl.y1/F);ty++) for(let tx=Math.floor(pl.x0/F);tx<=Math.floor(pl.x1/F);tx++) if(RP.fogHas(fa,tx,ty)) return true;
-  if(any(RP.MACH,function(q){ return q!==m&&inB(q.x,q.y); })) return true;
+  if(any(ST.MACH,function(q){ return q!==m&&inB(q.x,q.y); })) return true;
   if(any(ST.STR,function(q){ return q.k==='room'&&Math.abs(q.x-m.x)>1&&inB(q.x,q.y); })) return true;
-  if(any(RP.VAULTS,function(q){ return inB(q.x,q.fy); })) return true;
-  if(any(RP.MATS,function(q){ return !ST.matGot[q.id]&&inB(q.x,q.y); })) return true;
-  for(const a of [ST.CRE,ST.PADS,ST.EGGS,ST.LOOT,ST.props,ST.hidden,RP.ZDEC]) if(any(a,function(q){ return inB(q.x,q.y); })) return true;
+  if(any(ST.VAULTS,function(q){ return inB(q.x,q.fy); })) return true;
+  if(any(ST.MATS,function(q){ return !ST.matGot[q.id]&&inB(q.x,q.y); })) return true;
+  for(const a of [ST.CRE,ST.PADS,ST.EGGS,ST.LOOT,ST.props,ST.hidden,ST.ZDEC]) if(any(a,function(q){ return inB(q.x,q.y); })) return true;
   for(const k in parked){ const o=parked[k]; if(o&&inB(o.x,o.y)) return true; }
   if(any(ST.tracks,function(T){ return T.pts.some(/** @param {any} q */ function(q){ return inB(q[0],q[1]); }); })) return true;
   if(any(ST.zips,function(z){ return inB(z.a[0],z.a[1])||inB(z.b[0],z.b[1]); })) return true;
@@ -133,7 +133,7 @@ export function rwSolvedWith(RP,m,k){
 export function rwTickWith(RP,dt){
   if(!RWON.on||RP.realm) return;
   rwT-=dt; if(rwT>0) return; rwT=.5;
-  for(const m of RP.MACH) if(m.t==='rohre'&&!rw[m.id]&&m.y===m.y&&m.y>-3000&&Math.abs(P.x-m.x)<1800&&Math.abs(P.y-m.y)<1400){ rwBuildWith(RP,m); return; }
+  for(const m of ST.MACH) if(m.t==='rohre'&&!rw[m.id]&&m.y===m.y&&m.y>-3000&&Math.abs(P.x-m.x)<1800&&Math.abs(P.y-m.y)<1400){ rwBuildWith(RP,m); return; }
 }
 /** @param {Port} RP @returns {import('./index.js').System[]} */
 export function rohrWith(RP){

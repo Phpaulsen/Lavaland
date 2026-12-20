@@ -12,6 +12,7 @@ import { P, cam, hero } from '../state/game.js';
 import { CELL, TOP } from '../core/world/const.js';
 import { KAMMERN, SKM, T, CH, parseKammer, skSim, skLeft } from '../core/world/spreng.js';
 import { sfx } from '../audio/sound.js';
+import { ST } from '../state/facade.js';
 
 /** @typedef {Record<string, any>} Port */
 
@@ -59,7 +60,7 @@ function skStartWith(SQ,k){
   if(!ign.length) for(let p=0;p<Pk.t.length;p++) if(Pk.t[p]===T.LAVA) ign.push(p);
   skc={k:k,kam:kam,P:Pk,base:Pk.t.slice(),ign:ign,lava:Pk.t[ign[0]]===T.LAVA,lay:Pk.slots.map(function(){ return ''; }),lock:Pk.slots.map(function(){ return false; }),
     phase:'lay',sim:null,fx:null,stepT:0,waitT:0,T:{id:'spreng'},m:{quiz:false},lv:k,fails:0,hint:0,won:false,busy:false,wall:true};
-  SQ.pzc=skc; SQ.LOG.pStart(skc);
+  ST.pzc=skc; SQ.LOG.pStart(skc);
   const go=skc.lava?'tippe auf die Lava':'tippe auf die Flamme';
   SQ.speak(k===0?'Eine Sprengkammer! Leg die Teile auf die gelben Felder. Dann '+go+'. Die Kette soll den Sprengfels wegsprengen.':'Leg die Teile auf die gelben Felder und '+go+'.');
 }
@@ -69,19 +70,19 @@ export function skUiTickWith(SQ,dt){
   if(skRest>=0&&(!skBuilt(skRest)||!skIn(skRest,20))) skRest=-1;
   if(skc){
     const c=skc;
-    if(SQ.pzc!==c){ if(c.won) skRest=c.k; skc=null; skCool=1; }
-    else if(SQ.realm||!skBuilt(c.k)||!skIn(c.k,20)||P.mode!=='walk'){ SQ.LOG.pQuit(c); SQ.pzc=null; skc=null; skCool=1; }
+    if(ST.pzc!==c){ if(c.won) skRest=c.k; skc=null; skCool=1; }
+    else if(SQ.realm||!skBuilt(c.k)||!skIn(c.k,20)||P.mode!=='walk'){ SQ.LOG.pQuit(c); ST.pzc=null; skc=null; skCool=1; }
     else if(c.phase==='run'){
       c.stepT-=dt;
       while(c.stepT<=0&&c.phase==='run'){ c.stepT+=SKSTEP; skStepWith(SQ,c); }
     }else if(c.phase==='fail'||c.phase==='won'){
       c.waitT-=dt;
       if(c.waitT<=0){
-        if(c.phase==='won'){ skRest=c.k; SQ.pzc=null; skc=null; skCool=1; }
+        if(c.phase==='won'){ skRest=c.k; ST.pzc=null; skc=null; skCool=1; }
         else{ c.phase='lay'; c.sim=null; c.fx=null; }
       }
     }
-  }else if(skCool<=0&&!SQ.realm&&!SQ.pzc&&P.on&&P.mode==='walk'&&!SQ.uiOpen()){
+  }else if(skCool<=0&&!SQ.realm&&!ST.pzc&&P.on&&P.mode==='walk'&&!SQ.uiOpen()){
     for(let k=0;k<SKM.N;k++) if(skBuilt(k)&&k!==skRest&&KAMMERN[k]&&skIn(k)){ skStartWith(SQ,k); break; }
   }
   skZk+=((skc?1:0)-skZk)*Math.min(1,dt*5); if(skZk<.002) skZk=0;

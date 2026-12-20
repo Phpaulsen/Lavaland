@@ -15,7 +15,7 @@ export let trexT=0;
 /** @param {Port} CR @param {any} c */
 export function creInitWith(CR,c){
   if(c.k==='swim') return true;
-  if(c.x>(CR.genF-6)*CELL) return false;
+  if(c.x>(ST.genF-6)*CELL) return false;
   if(c.y!==c.y) c.y=CR.surfaceY(c.x);
   if(c.k==='fly') c.y0=CR.surfaceY(c.hx)-64-c.ph*8;
   return true;

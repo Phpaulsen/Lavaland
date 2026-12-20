@@ -15,9 +15,9 @@ import { rhFlow, rhDone } from '../core/puzzles/rohre.js';
 /** @param {Port} PZ @param {any} s @param {any} c */
 export function tokWith(PZ,s,c){ return '<svg class="tok" viewBox="0 0 24 24" aria-hidden="true">'+PZ.PSHP[s]+' fill="'+PZ.PCOL[c]+'" stroke="#1d2a3a" stroke-width="2" stroke-linejoin="round"/></svg>'; }
 /** @param {Port} PZ @param {any} ms @param {any} fn */
-export function pzLaterWith(PZ,ms,fn){ const c=PZ.pzc; PZ.pzTm.push(setTimeout(function(){ if(PZ.pzc===c&&c) fn(); },ms)); }
+export function pzLaterWith(PZ,ms,fn){ const c=ST.pzc; ST.pzTm.push(setTimeout(function(){ if(ST.pzc===c&&c) fn(); },ms)); }
 /** @param {Port} PZ */
-export function pzClearWith(PZ){ for(const t of PZ.pzTm) clearTimeout(t); PZ.pzTm=[]; }
+export function pzClearWith(PZ){ for(const t of ST.pzTm) clearTimeout(t); ST.pzTm=[]; }
 /** @param {Port} PZ @param {any} c @param {any} r @param {any} ctl */
 export function pzCellWith(PZ,c,r,ctl){
   const land=PZ.H<=480, aw=land?(ctl?Math.min(PZ.W*.5,380):Math.min(PZ.W-90,560)):Math.min(PZ.W-64,480), ah=land?PZ.H-124:PZ.H-(ctl?340:215);
@@ -27,20 +27,20 @@ export function pzCellWith(PZ,c,r,ctl){
 export function pzOpenWith(PZ,m){
   const T=PZ.PZI[m.t], lv=clamp((hero.pz[m.t]|0)+(m.zb|0),0,9);
   keys.l=keys.r=keys.u=keys.d=keys.a=false; ST.talkLock=0;
-  PZ.pzc={m:m,T:T,lv:lv,fails:0,hint:0,won:false,busy:false,st:null}; PZ.LOG.pStart(PZ.pzc);
+  ST.pzc={m:m,T:T,lv:lv,fails:0,hint:0,won:false,busy:false,st:null}; PZ.LOG.pStart(ST.pzc);
   PZ.$('pz-ic').textContent=T.e;
   let h=''; for(let i=0;i<10;i++) h+='<i'+(i<=lv?' class="on"':'')+'></i>';
   PZ.$('pz-lv').innerHTML=h;
   PZ.$('pz-sheet').setAttribute('aria-label','Rätselmaschine: '+T.n+', Stufe '+(lv+1)+' von 10');
   PZ.$('pz-body').classList.remove('win');
-  PZ.pzc.st=T.make(lv);
+  ST.pzc.st=T.make(lv);
   PZ.$('pz').hidden=false;
-  pzDrawWith(PZ); pzHintUiWith(PZ); PZ.speak(T.say(PZ.pzc.st));
-  if(T.start) T.start(PZ.pzc.st);
+  pzDrawWith(PZ); pzHintUiWith(PZ); PZ.speak(T.say(ST.pzc.st));
+  if(T.start) T.start(ST.pzc.st);
 }
 /** @param {Port} PZ */
 export function pzDrawWith(PZ){
-  const c=PZ.pzc, o=c.T.draw(c.st);
+  const c=ST.pzc, o=c.T.draw(c.st);
   PZ.$('pz-body').innerHTML=o[0]; PZ.$('pz-ctl').innerHTML=o[1]||'';
   PZ.$('pz-sheet').classList.toggle('noctl',!o[1]);
   if(c.T.post) c.T.post(c.st);
@@ -48,23 +48,23 @@ export function pzDrawWith(PZ){
 /** @param {Port} PZ */
 export function pzCloseWith(PZ){
   if(PZ.$('pz').hidden) return;
-  const c=PZ.pzc;
+  const c=ST.pzc;
   PZ.LOG.pQuit(c);
-  pzClearWith(PZ); PZ.$('pz').hidden=true; PZ.pzc=null;
+  pzClearWith(PZ); PZ.$('pz').hidden=true; ST.pzc=null;
   speakStop();
   /* Wer nach vielen Fehlversuchen aufgibt, bekommt beim nächsten Mal ein leichteres Rätsel dieser Art. */
   if(c&&!c.won&&c.fails>=3){ hero.pz[c.T.id]=Math.max(0,(hero.pz[c.T.id]|0)-1); PZ.saveHero(); }
   /* Vom Akku aus geöffnet: wie beim Schließen der Lernaufgabe. Ist schon etwas geladen, geht es mit dem weiter, wofür der Akku gebraucht wurde. Sonst bliebe der Auftrag liegen und käme viel später aus dem Nichts. */
-  if(c&&c.m.quiz&&!c.won){ const f=PZ.pending; PZ.pending=null; if(ST.energy>0){ if(f) f(); } else{ PZ.setTool(null,true); if(P.mode!=='walk') PZ.setMode('walk'); PZ.pulse('batt'); } }
+  if(c&&c.m.quiz&&!c.won){ const f=ST.pending; ST.pending=null; if(ST.energy>0){ if(f) f(); } else{ PZ.setTool(null,true); if(P.mode!=='walk') PZ.setMode('walk'); PZ.pulse('batt'); } }
 }
 /* Tipps: erst nach dem ersten Fehlversuch, einer pro Rätsel (ab Stufe 7 zwei). So hilft der Tipp beim Hängenbleiben, löst aber nicht das Rätsel. */
 /** @param {Port} PZ @param {any} c */
 export function pzHintMaxWith(PZ,c){ return c.lv>=6?2:1; }
 /** @param {Port} PZ */
-export function pzHintUiWith(PZ){ const c=PZ.pzc; if(c) PZ.$('pz-hint').classList.toggle('off',c.fails<1||c.hint>=pzHintMaxWith(PZ,c)); }
+export function pzHintUiWith(PZ){ const c=ST.pzc; if(c) PZ.$('pz-hint').classList.toggle('off',c.fails<1||c.hint>=pzHintMaxWith(PZ,c)); }
 /** @param {Port} PZ @param {any} [quiet] */
 export function pzFailWith(PZ,quiet){
-  const c=PZ.pzc; c.fails++;
+  const c=ST.pzc; c.fails++;
   if(!quiet) tone([170],'sawtooth');
   if(c.fails===3&&c.hint<pzHintMaxWith(PZ,c)) PZ.pulse('pz-hint');
   pzHintUiWith(PZ);
@@ -72,12 +72,12 @@ export function pzFailWith(PZ,quiet){
 /* Falsche Antwort bei Auswahl-Rätseln: Lösung kurz zeigen, dann ein neues Rätsel gleicher Stufe. Durchprobieren der übrigen Antworten geht so nicht. */
 /** @param {Port} PZ @param {any} text */
 export function pzRevealWith(PZ,text){
-  const c=PZ.pzc; c.busy=true; PZ.speak(text);
+  const c=ST.pzc; c.busy=true; PZ.speak(text);
   pzLaterWith(PZ,2200,function(){ c.busy=false; c.st=c.T.make(c.lv); pzDrawWith(PZ); PZ.speak(c.T.say(c.st)); });
 }
 /** @param {Port} PZ */
 export function pzWinWith(PZ){
-  const c=PZ.pzc; if(!c||c.won) return;
+  const c=ST.pzc; if(!c||c.won) return;
   c.won=true; c.busy=true; pzClearWith(PZ); PZ.LOG.pWin(c);
   const id=c.T.id, first=!c.m.quiz&&!ST.pzGot[c.m.id], clean=c.fails<=1&&!c.hint;
   tone([523,659,784,1047]);
@@ -86,20 +86,20 @@ export function pzWinWith(PZ){
   hero.pzn=(hero.pzn|0)+1; PZ.dayAdd('pz');
   /* Akku: voll nur ohne Fehler und Tipp, sonst ein Strich weniger je Fehler und Tipp, mindestens einer. */
   const segs=clean?5:Math.max(1,5-c.fails-c.hint), full=segs>=5||ST.energy>=PZ.MAXE;
-  ST.lootDirty=true; ST.energy=Math.max(ST.energy,segs*PZ.SEG); PZ.battShown=-1; PZ.renderBatt(); PZ.qEvent('pz',1);
+  ST.lootDirty=true; ST.energy=Math.max(ST.energy,segs*PZ.SEG); ST.battShown=-1; PZ.renderBatt(); PZ.qEvent('pz',1);
   if(first){ ST.pzGot[c.m.id]=1; hero.mat.zr=(hero.mat.zr|0)+1; hero.mk.zr=1; }
   PZ.saveHero();
   PZ.$('pz-body').classList.add('win');
   PZ.banner(first?'⚙️ +1':'⭐',2000);
   setTimeout(function(){
-    if(PZ.pzc!==c) return;
-    PZ.$('pz').hidden=true; PZ.pzc=null; PZ.confetti(P.x,P.y); jingle();
+    if(ST.pzc!==c) return;
+    PZ.$('pz').hidden=true; ST.pzc=null; PZ.confetti(P.x,P.y); jingle();
     if(c.m.door){ PZ.labBadge(true); PZ.doorOpen(c.m.door); return; }
     if(first) PZ.say('',hero.pzn===1?'Geschafft! Die Maschine läuft wieder und schenkt dir ein Zahnrad. Der Akku ist auch wieder geladen. Zahnräder braucht Professor Zahnrad in der Werkstatt.':clean?'Geschafft, ganz ohne Fehler! Noch ein Zahnrad. Das nächste Rätsel dieser Art wird kniffliger.':'Geschafft! Noch ein Zahnrad.');
     else if(clean) PZ.say('',c.m.quiz?'Ohne Fehler! Der Akku ist voll. Das nächste Rätsel dieser Art wird kniffliger.':'Ohne Fehler! Das nächste Rätsel dieser Art wird kniffliger.');
     else if(c.m.quiz) PZ.say('',full?'Geschafft! Der Akku ist wieder voll.':'Geschafft! Der Akku ist ein Stück geladen. Ohne Fehler und Tipp wird er ganz voll.');
     PZ.labBadge(true);
-    if(c.m.quiz){ const f=PZ.pending; PZ.pending=null; if(f) f(); }
+    if(c.m.quiz){ const f=ST.pending; ST.pending=null; if(f) f(); }
   },1500);
 }
 /** @param {Port} PZ @param {any} t */
@@ -243,7 +243,7 @@ export function acRoboWith(PZ,st,a){
 /** @param {Port} PZ @param {any} st */
 export function rbRunWith(PZ,st){
   if(!st.prog.length){ PZ.speak('Tippe erst auf die Pfeile. Dann auf Los.'); return; }
-  const c=PZ.pzc, steps=/** @type {any[]} */ ([]), all=(1<<st.gems.length)-1;
+  const c=ST.pzc, steps=/** @type {any[]} */ ([]), all=(1<<st.gems.length)-1;
   st.prog.forEach(/** @param {any} q @param {any} i */ function(q,i){ for(let k=0;k<q.n;k++) steps.push([q.d,i]); });
   c.busy=true; st.pos=st.s; st.got=0; st.bad=-1; st.cur=-1;
   let i=0;
@@ -267,7 +267,7 @@ export function rbRunWith(PZ,st){
 }
 /** @param {Port} PZ @param {any} st */
 export function hiRoboWith(PZ,st){
-  const n=Math.max(1,Math.min(Math.floor(st.sol.length/2),PZ.pzc.hint));
+  const n=Math.max(1,Math.min(Math.floor(st.sol.length/2),ST.pzc.hint));
   st.prog=st.sol.slice(0,n).map(/** @param {any} q */ function(q){ return {d:q.d,n:q.n}; }); st.bad=-1; st.pos=st.s; st.got=0;
   pzDrawWith(PZ); PZ.speak('Ich zeige dir den Anfang. Fahr den Weg mit dem Finger nach. Wie geht es weiter?');
 }
@@ -322,7 +322,7 @@ export function acWaageWith(PZ,st,a,b){
   const d=wgDiffWith(PZ,st);
   if(d<0&&!st.over){ st.over=true; pzFailWith(PZ,true); } else if(d>=0) st.over=false;
   pzDrawWith(PZ);
-  if(d===0){ PZ.pzc.busy=true; pzLaterWith(PZ,650,function(){ PZ.pzc.busy=false; pzWinWith(PZ); }); }
+  if(d===0){ ST.pzc.busy=true; pzLaterWith(PZ,650,function(){ ST.pzc.busy=false; pzWinWith(PZ); }); }
 }
 /** @param {Port} PZ @param {any} st */
 export function hiWaageWith(PZ,st){
@@ -363,7 +363,7 @@ export function acRohreWith(PZ,st,a,b){
   const p=+a; if(st.lk[p]) return;
   st.r[p]=(st.r[p]+1)%4; st.ang[p]+=90; st.taps++;
   b.firstChild.style.transform='rotate('+st.ang[p]+'deg)'; sfx('tick');
-  if(st.taps===st.need*2+6) PZ.pzc.fails=Math.max(PZ.pzc.fails,2);
+  if(st.taps===st.need*2+6) ST.pzc.fails=Math.max(ST.pzc.fails,2);
   rhPaintWith(PZ,st);
 }
 /** @param {Port} PZ @param {any} st */
@@ -386,16 +386,16 @@ export function syRohreWith(PZ){ return 'Dreh die Rohre, bis das Wasser vom Wass
 export function pzBindWith(PQ){
 PQ.$('pz').addEventListener('click',/** @param {any} e */ function(e){
   if(e.target===PQ.$('pz')||e.target.closest('.xb')){ PQ.pzClose(); return; }
-  if(!PQ.pzc) return;
-  if(e.target.closest('#pz-say')){ PQ.speak(PQ.pzc.T.say(PQ.pzc.st)); return; }
-  if(PQ.pzc.busy) return;
+  if(!ST.pzc) return;
+  if(e.target.closest('#pz-say')){ PQ.speak(ST.pzc.T.say(ST.pzc.st)); return; }
+  if(ST.pzc.busy) return;
   if(e.target.closest('#pz-hint')){
-    if(PQ.pzc.hint>=PQ.pzHintMax(PQ.pzc)){ PQ.speak('Den Tipp hast du schon bekommen. Du schaffst den Rest!'); return; }
-    if(PQ.pzc.fails<1){ PQ.speak('Probier es erst einmal selbst. Wenn es nicht klappt, gibt es einen Tipp.'); return; }
-    PQ.LOG.pHint(PQ.pzc); PQ.pzc.hint++; PQ.pzHintUi(); PQ.pzc.T.hint(PQ.pzc.st); return;
+    if(ST.pzc.hint>=PQ.pzHintMax(ST.pzc)){ PQ.speak('Den Tipp hast du schon bekommen. Du schaffst den Rest!'); return; }
+    if(ST.pzc.fails<1){ PQ.speak('Probier es erst einmal selbst. Wenn es nicht klappt, gibt es einen Tipp.'); return; }
+    PQ.LOG.pHint(ST.pzc); ST.pzc.hint++; PQ.pzHintUi(); ST.pzc.T.hint(ST.pzc.st); return;
   }
   const b=e.target.closest('[data-a]');
-  if(b&&!b.disabled) PQ.pzc.T.act(PQ.pzc.st,b.dataset.a,b);
+  if(b&&!b.disabled) ST.pzc.T.act(ST.pzc.st,b.dataset.a,b);
 });
 /* Am Akku: ein Rätsel statt fünf Lernaufgaben. Die Arten wechseln der Reihe nach, damit keine ausgelassen wird. */
 PQ.$('quiz-pz').addEventListener('click',function(){

@@ -31,7 +31,7 @@ export function flashWith(HU,id,cls){ const el=HU.$(id); el.classList.add(cls); 
 /** @param {Port} HU @param {any} html @param {any} ms */
 export function bannerWith(HU,html,ms){
   HU.$('banner-in').innerHTML=html; HU.$('banner').classList.add('show');
-  clearTimeout(HU.bannerT); HU.bannerT=setTimeout(function(){ HU.$('banner').classList.remove('show'); },ms||1800);
+  clearTimeout(ST.bannerT); ST.bannerT=setTimeout(function(){ HU.$('banner').classList.remove('show'); },ms||1800);
 }
 /* Höchste Zahl beim Sternezählen im Fernrohr: nach Schulstand bis 10 oder 20. */
 /** @param {Port} HU */
@@ -84,7 +84,7 @@ export function actIconWith(HU){
   if(P.mode==='dragon') return 'flame';
   if(P.mode==='sub') return 'sonar';
   if(P.mode==='boat') return HU.boatWet()?'horn':'exit';
-  if(P.mode==='heli') return P.on&&!HU.heliLoad?'exit':'hook';
+  if(P.mode==='heli') return P.on&&!ST.heliLoad?'exit':'hook';
   if(P.mode==='car') return 'turbo';
   if(P.mode==='bagger') return (P.arm<-.15&&P.load>0)?'down':'dig';
   if(P.mode==='loader') return (P.lift>18&&P.load>0)?'down':'dig';

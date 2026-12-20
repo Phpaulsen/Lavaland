@@ -73,7 +73,7 @@ export function placeFindWith(TW,zone,r){
 }
 /** @param {Port} TW */
 export function hideFindsWith(TW){
-  const r=rng(TW.SEED*7+13), order=TW.FINDS.slice();
+  const r=rng(ST.SEED*7+13), order=TW.FINDS.slice();
   for(let i=order.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)), t=order[i]; order[i]=order[j]; order[j]=t; }
   order.sort(/** @param {any} a @param {any} b */ function(a,b){ return (ST.found[a[0]]?1:0)-(ST.found[b[0]]?1:0); });
   ST.hidden=[];
@@ -156,8 +156,8 @@ export function blastWith(TW,x,y,big){
 /** @param {Port} TW */
 export function sonarTargetWith(TW){
   let b=null, bd=1e12;
-  for(const e of ST.EGGS){ if(ST.eggGot[e.b]||e.x>(TW.genF-10)*CELL) continue; const d=Math.hypot(e.x-P.x,e.y-P.y); if(d<bd){ bd=d; b=e; } }
-  if(bd>4000) for(const l of ST.LOOT){ if(ST.lootGot[l.id]||l.x>(TW.genF-10)*CELL) continue; const d=Math.hypot(l.x-P.x,l.y-P.y)*1.5; if(d<bd){ bd=d; b=l; } }
+  for(const e of ST.EGGS){ if(ST.eggGot[e.b]||e.x>(ST.genF-10)*CELL) continue; const d=Math.hypot(e.x-P.x,e.y-P.y); if(d<bd){ bd=d; b=e; } }
+  if(bd>4000) for(const l of ST.LOOT){ if(ST.lootGot[l.id]||l.x>(ST.genF-10)*CELL) continue; const d=Math.hypot(l.x-P.x,l.y-P.y)*1.5; if(d<bd){ bd=d; b=l; } }
   return b?[b.x,b.y]:null;
 }
 /** @param {Port} TW @param {any} b */
@@ -248,12 +248,12 @@ export function scopeOpenWith(TW){
   const pts=TW.shuffle(cells).slice(0,n);
   pts.sort(/** @param {any} a @param {any} b */ function(a,b){ return Math.atan2(a[1]-50,a[0]-50)-Math.atan2(b[1]-50,b[0]-50); });
   const opt=[n]; while(opt.length<3){ const o=Math.max(2,n+(Math.random()<.5?-1:1)*(1+Math.floor(Math.random()*2))); if(opt.indexOf(o)<0) opt.push(o); }
-  TW.SCQ={n:n,pts:pts,opt:TW.shuffle(opt),done:false};
+  ST.SCQ={n:n,pts:pts,opt:TW.shuffle(opt),done:false};
   scopeRenderWith(TW,-1); TW.$('scope').hidden=false; TW.speak('Wie viele Sterne siehst du?');
 }
 /** @param {Port} TW @param {any} cnt */
 export function scopeRenderWith(TW,cnt){
-  const q=TW.SCQ; let s='<path d="M'+q.pts.map(/** @param {any} p */ function(p){ return p[0].toFixed(1)+' '+p[1].toFixed(1); }).join('L')+'Z" stroke="rgba(160,190,255,.35)" stroke-width=".8" fill="none"/>';
+  const q=ST.SCQ; let s='<path d="M'+q.pts.map(/** @param {any} p */ function(p){ return p[0].toFixed(1)+' '+p[1].toFixed(1); }).join('L')+'Z" stroke="rgba(160,190,255,.35)" stroke-width=".8" fill="none"/>';
   q.pts.forEach(/** @param {any} p @param {any} i */ function(p,i){
     s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(i<cnt?4.2:3)+'" fill="'+(i<cnt?'#ffd23f':'#fff8e6')+'"/>';
     if(i<cnt) s+='<text x="'+p[0].toFixed(1)+'" y="'+(p[1]-6).toFixed(1)+'" fill="#ffd23f" font-size="7" font-weight="700" text-anchor="middle">'+(i+1)+'</text>';
@@ -263,10 +263,10 @@ export function scopeRenderWith(TW,cnt){
 }
 /** @param {Port} TW @param {any} v */
 export function scopePickWith(TW,v){
-  const q=TW.SCQ; if(!q||q.done) return;
+  const q=ST.SCQ; if(!q||q.done) return;
   if(v===q.n){ q.done=true; scopeRenderWith(TW,q.n); TW.speak(q.n+' Sterne! Richtig!'); jingle(); ST.lootDirty=true; TW.banner('🔭',1800); return; }
   q.done=true; TW.$('scope-b').innerHTML='';
-  for(let i=1;i<=q.n;i++) setTimeout(function(){ if(TW.SCQ!==q) return; scopeRenderWith(TW,i); TW.speak(String(i)); if(i===q.n) setTimeout(function(){ if(TW.SCQ===q){ scopeRenderWith(TW,q.n); TW.speak('Es sind '+q.n+' Sterne.'); } },700); },i*700);
+  for(let i=1;i<=q.n;i++) setTimeout(function(){ if(ST.SCQ!==q) return; scopeRenderWith(TW,i); TW.speak(String(i)); if(i===q.n) setTimeout(function(){ if(ST.SCQ===q){ scopeRenderWith(TW,q.n); TW.speak('Es sind '+q.n+' Sterne.'); } },700); },i*700);
 }
 /** @param {Port} TW */
 export function sonarWith(TW){

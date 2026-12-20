@@ -257,7 +257,7 @@ function drawPointersWith(DR){
   { const qp=DR.questPoint(); if(qp) DR.pointTo(qp[0],qp[1],'#58b548'); }
   if(DR.FX.sonar>0){ const so=DR.sonarTarget(); if(so) DR.pointTo(so[0],so[1],'#ffd23f'); }
   const gp=DR.guidePoint(); if(gp) DR.pointTo(gp[0],gp[1],'#ff8a1f');
-  if(hero.up.compass>0&&DR.nearF&&!DR.nearF.got&&DR.nearD<[0,900,2600,1e9][hero.up.compass]) DR.pointTo(DR.nearF.x,DR.nearF.y,'#5fd4e6');
+  if(hero.up.compass>0&&ST.nearF&&!ST.nearF.got&&ST.nearD<[0,900,2600,1e9][hero.up.compass]) DR.pointTo(ST.nearF.x,ST.nearF.y,'#5fd4e6');
 }
 /** @param {Port} DR @param {CanvasRenderingContext2D} ctx @param {any} buf @param {any} n @param {any} col @param {any} lift */
 export function fillCellsWith(DR,ctx,buf,n,col,lift){

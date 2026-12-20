@@ -1,0 +1,350 @@
+{
+ "pr": 35.7,
+ "note": "Aufräumen B, Ports verkleinern (verhaltensneutral): Port-Einträge, die nur an die Fassade ST weiterreichten, entfallen; die Module lesen und schreiben ST.x direkt (tools/arch/reroute.mjs)",
+ "reroute": [
+  {
+   "param": "SP",
+   "to": "ST",
+   "names": [
+    "genF"
+   ]
+  },
+  {
+   "param": "TP",
+   "to": "ST",
+   "names": [
+    "bakIn"
+   ]
+  },
+  {
+   "param": "SV",
+   "to": "ST",
+   "names": [
+    "FS",
+    "SEED",
+    "genF"
+   ]
+  },
+  {
+   "param": "HU",
+   "to": "ST",
+   "names": [
+    "bannerT",
+    "heliLoad"
+   ]
+  },
+  {
+   "param": "SY",
+   "to": "ST",
+   "names": [
+    "SEED"
+   ]
+  },
+  {
+   "param": "CR",
+   "to": "ST",
+   "names": [
+    "genF"
+   ]
+  },
+  {
+   "param": "FP",
+   "to": "ST",
+   "names": [
+    "genF"
+   ]
+  },
+  {
+   "param": "WT",
+   "to": "ST",
+   "names": [
+    "genF"
+   ]
+  },
+  {
+   "param": "QP",
+   "to": "ST",
+   "names": [
+    "quest",
+    "qShown",
+    "qDoneT",
+    "SPACE"
+   ]
+  },
+  {
+   "param": "DP",
+   "to": "ST",
+   "names": [
+    "nearF",
+    "nearD",
+    "nearT",
+    "fogT",
+    "mkShown",
+    "quest",
+    "genF",
+    "MACH",
+    "MATS",
+    "SPACE"
+   ]
+  },
+  {
+   "param": "RP",
+   "to": "ST",
+   "names": [
+    "ZDEC",
+    "MACH",
+    "VAULTS",
+    "MATS"
+   ]
+  },
+  {
+   "param": "VH",
+   "to": "ST",
+   "names": [
+    "quest",
+    "heliLoad"
+   ]
+  },
+  {
+   "param": "TW",
+   "to": "ST",
+   "names": [
+    "SEED",
+    "genF",
+    "SCQ"
+   ]
+  },
+  {
+   "param": "VR",
+   "to": "ST",
+   "names": [
+    "heliLoad"
+   ]
+  },
+  {
+   "param": "ZO",
+   "to": "ST",
+   "names": [
+    "fogDirty",
+    "genF",
+    "VAULTS",
+    "doorQ",
+    "cutX",
+    "MACH",
+    "MATS"
+   ]
+  },
+  {
+   "param": "LM",
+   "to": "ST",
+   "names": [
+    "genF",
+    "MACH",
+    "VAULTS"
+   ]
+  },
+  {
+   "param": "PZ",
+   "to": "ST",
+   "names": [
+    "pzc",
+    "pzTm",
+    "pending",
+    "battShown"
+   ]
+  },
+  {
+   "param": "PQ",
+   "to": "ST",
+   "names": [
+    "pzc"
+   ]
+  },
+  {
+   "param": "CT",
+   "to": "ST",
+   "names": [
+    "lefty"
+   ]
+  },
+  {
+   "param": "BK",
+   "to": "ST",
+   "names": [
+    "bakIn"
+   ]
+  },
+  {
+   "param": "UB",
+   "to": "ST",
+   "names": [
+    "qcur",
+    "quest",
+    "lefty",
+    "bakIn"
+   ]
+  },
+  {
+   "param": "LK",
+   "to": "ST",
+   "names": [
+    "battLow",
+    "warnS",
+    "FS",
+    "lastF",
+    "lastDom"
+   ]
+  },
+  {
+   "param": "QZ",
+   "to": "ST",
+   "names": [
+    "battShown",
+    "pending",
+    "doorQ",
+    "qcur",
+    "FS",
+    "tafTab"
+   ]
+  },
+  {
+   "param": "KB",
+   "to": "ST",
+   "names": [
+    "qcur"
+   ]
+  },
+  {
+   "param": "SC",
+   "to": "ST",
+   "names": [
+    "MATS",
+    "MACH",
+    "VAULTS",
+    "ZDEC"
+   ]
+  },
+  {
+   "param": "DR",
+   "to": "ST",
+   "names": [
+    "nearF",
+    "nearD"
+   ]
+  },
+  {
+   "param": "PV",
+   "to": "ST",
+   "names": [
+    "DAY",
+    "LIM",
+    "newsOpen",
+    "parStore",
+    "FS",
+    "parStum"
+   ]
+  },
+  {
+   "param": "DY",
+   "to": "ST",
+   "names": [
+    "DAY",
+    "dayT",
+    "LIM",
+    "campT"
+   ]
+  },
+  {
+   "param": "PB",
+   "to": "ST",
+   "names": [
+    "tafTab",
+    "parStum",
+    "LIM",
+    "DAY"
+   ]
+  },
+  {
+   "param": "APP",
+   "to": "ST",
+   "names": [
+    "SEED",
+    "heliLoad",
+    "quest",
+    "battShown"
+   ]
+  },
+  {
+   "param": "PL",
+   "to": "ST",
+   "names": [
+    "heliLoad",
+    "handT",
+    "handHint"
+   ]
+  },
+  {
+   "param": "RQ",
+   "to": "ST",
+   "names": [
+    "MACH",
+    "pzc"
+   ]
+  },
+  {
+   "param": "SK",
+   "to": "ST",
+   "names": [
+    "SEED",
+    "genF",
+    "MACH",
+    "MATS",
+    "VAULTS",
+    "ZDEC"
+   ]
+  },
+  {
+   "param": "SQ",
+   "to": "ST",
+   "names": [
+    "pzc"
+   ]
+  }
+ ],
+ "changed": [
+  "SP",
+  "TP",
+  "SV",
+  "HU",
+  "SY",
+  "CR",
+  "FP",
+  "WT",
+  "QP",
+  "DP",
+  "RP",
+  "VH",
+  "TW",
+  "VR",
+  "ZO",
+  "LM",
+  "PZ",
+  "PQ",
+  "CT",
+  "BK",
+  "UB",
+  "LK",
+  "QZ",
+  "KB",
+  "SC",
+  "DR",
+  "PV",
+  "DY",
+  "PB",
+  "APP",
+  "PL",
+  "RQ",
+  "SK",
+  "SQ"
+ ]
+}

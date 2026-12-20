@@ -29,7 +29,7 @@ export function pickTickWith(FP,dt){
   const foot=P.mode==='walk'||P.mode==='ski';
   for(const q of ST.PICKS){
     if(q.t>FP.time||Math.abs(q.x-P.x)>500) continue;
-    if(q.y!==q.y){ if(q.x>(FP.genF-6)*CELL) continue; q.y=FP.surfaceY(q.x)-14; }
+    if(q.y!==q.y){ if(q.x>(ST.genF-6)*CELL) continue; q.y=FP.surfaceY(q.x)-14; }
     if(Math.abs(q.x-P.x)<17&&Math.abs(q.y-(P.y-14))<30&&(foot||q.ty==='food')){ q.t=FP.time+25; grabWith(FP,q); }
   }
   for(let i=ST.DROPS.length-1;i>=0;i--){

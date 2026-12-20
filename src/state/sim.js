@@ -6,6 +6,7 @@
 import { grid, stamp, LIFE } from './world.js';
 import { BED, CELL, FIRE, FUSE, GX, GY, ICE, LAVA, MAX_FIRE, MAX_LAVA, MAX_WATER, POWDER, ROCK, ROWW, SNOW, SW, TOP, WATER, WINW, WOOD } from '../core/world/const.js';
 import { inGrid } from '../core/world/shape.js';
+import { ST } from './facade.js';
 
 /** Ports aus legacy.js (const SP dort). @typedef {Record<string, any>} SimPorts */
 
@@ -141,7 +142,7 @@ export function stepWith(SP){
   for(const tr of SP.trees){
     if(tr.state>=2) continue;
     const cx=Math.floor(tr.x/CELL);
-    if(cx>=SP.genF-1) continue;
+    if(cx>=ST.genF-1) continue;
     if(grid[tr.row*GX+cx]<4){ SP.dust(tr.x,tr.gy); tr.state=3; continue; }
     if(tr.state!==0||cx<bx0-2||cx>bx1+2) continue;
     let hit=false;

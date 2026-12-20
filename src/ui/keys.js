@@ -31,7 +31,7 @@ export function keysBindWith(KB){
 /** @type {Record<string, string>} */
 const keymap={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',a:'l',d:'r',w:'u',s:'d'};
 window.addEventListener('keydown',function(e){
-  if(KB.qcur&&KB.qcur.pad&&!KB.$('quiz').hidden){
+  if(ST.qcur&&ST.qcur.pad&&!KB.$('quiz').hidden){
     if(/^[0-9]$/.test(e.key)){ KB.padKey(e.key); e.preventDefault(); return; }
     if(e.key==='Backspace'){ KB.padKey('del'); e.preventDefault(); return; }
     if(e.key==='Enter'){ KB.padKey('ok'); e.preventDefault(); return; }

@@ -15,11 +15,11 @@ export let saveT=0, lootT=0;
 export function saveFindsWith(SV){ if(ST.frozen) return; try{ localStorage.setItem(K_FINDS,JSON.stringify({ids:ST.found,gold:ST.gold,gems:ST.gems})); }catch(_){} }
 /** @param {any} SV @param {any} [pre] @param {any} [pf] */
 export function snapshotWith(SV,pre,pf){
-  const F=pf==null?SV.genF:pf, g=pre||SV.packRuns(F);
+  const F=pf==null?ST.genF:pf, g=pre||SV.packRuns(F);
   const pk=/** @type {any} */ ({});
   for(const k in parked) pk[k]=parked[k]?Object.assign({},parked[k]):null;
   if(P.mode!=='walk'&&P.mode!=='coaster'&&P.mode!=='ski'&&P.mode!=='dragon') pk[P.mode]=SV.park();
-  const o=/** @type {any} */ ({v:5,w:2,vt:1,rl:SV.realm,gy:GY,f:F,snow:1,seed:SV.SEED,runs:g,tracks:ST.tracks.map(/** @param {any} T */ function(T){return {raw:T.raw,user:T.user,rb:!!T.rb};}),zips:ST.zips,px:P.x,py:P.y,parked:pk,
+  const o=/** @type {any} */ ({v:5,w:2,vt:1,rl:SV.realm,gy:GY,f:F,snow:1,seed:ST.SEED,runs:g,tracks:ST.tracks.map(/** @param {any} T */ function(T){return {raw:T.raw,user:T.user,rb:!!T.rb};}),zips:ST.zips,px:P.x,py:P.y,parked:pk,
     trees:SV.trees.map(/** @param {any} t */ function(t){return t.state===1?2:t.state;}),hidden:ST.hidden,energy:ST.energy,props:ST.props,seen:ST.seen,eggGot:ST.eggGot,lootGot:ST.lootGot,orbGot:ST.orbGot,matGot:ST.matGot,pzGot:ST.pzGot});
   /* Rohrwand-Orte (Backlog-Idee 6) nur, wenn es welche gibt: Ältere Stände und der Golden Master bleiben so, wie sie sind. */
   if(Object.keys(rw).length) o.rw=rw;
@@ -31,7 +31,7 @@ export function snapshotWith(SV,pre,pf){
 /** @type {any} */
 export let packJob=null;
 /** @param {any} SV */
-export function packStartWith(SV){ if(ST.saving||!ST.ready||ST.frozen||ST.traveling||packJob) return; packJob={cx:0,f:SV.genF,rl:SV.realm,out:new Uint8Array(1<<20),n:0}; }
+export function packStartWith(SV){ if(ST.saving||!ST.ready||ST.frozen||ST.traveling||packJob) return; packJob={cx:0,f:ST.genF,rl:SV.realm,out:new Uint8Array(1<<20),n:0}; }
 /** @param {any} SV */
 export function packStepWith(SV){
   const J=packJob;
@@ -79,4 +79,4 @@ export function autosaveWith(SV,dt){
 /** @param {any} SV */
 export function saveHeroWith(SV){ if(ST.frozen) return; try{ localStorage.setItem(K_HERO,JSON.stringify(hero)); }catch(_){} }
 /** @param {any} SV */
-export function saveFactsWith(SV){ if(ST.frozen) return; try{ localStorage.setItem(K_FACTS,JSON.stringify(SV.FS)); }catch(_){} }
+export function saveFactsWith(SV){ if(ST.frozen) return; try{ localStorage.setItem(K_FACTS,JSON.stringify(ST.FS)); }catch(_){} }

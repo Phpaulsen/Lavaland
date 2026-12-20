@@ -73,16 +73,16 @@ document.querySelectorAll('.ov').forEach(function(o){
 UB.tap(UB.$('batt'),function(){ UB.openQuiz(null); });
 UB.$('quiz-x').addEventListener('click',UB.closeQuiz);
 UB.$('quiz-go').addEventListener('click',UB.closeQuiz);
-UB.$('quiz-say').addEventListener('click',function(){ if(UB.qcur) UB.speak(UB.qcur.say); });
+UB.$('quiz-say').addEventListener('click',function(){ if(ST.qcur) UB.speak(ST.qcur.say); });
 UB.tap(UB.$('btn-menu'),function(){ UB.$('menu').hidden=false; });
 UB.tap(UB.$('btn-map'),function(){ UB.mapPg=0; UB.renderMap(); UB.$('map').hidden=false; UB.renderFog(); });
 UB.tap(UB.$('btn-lab'),UB.openLab);
 UB.$('map-cards').addEventListener('click',UB.mapClick);
 UB.$('eggs').addEventListener('click',UB.eggClick);
-UB.tap(UB.$('quest'),function(){ if(UB.quest&&!UB.quest.done){ const d=UB.QDEF[UB.quest.type]; UB.speak(d.say(UB.quest)); UB.pulse(d.hint(UB.quest)); } });
+UB.tap(UB.$('quest'),function(){ if(ST.quest&&!ST.quest.done){ const d=UB.QDEF[ST.quest.type]; UB.speak(d.say(ST.quest)); UB.pulse(d.hint(ST.quest)); } });
 /* Linkshänder: Laufen rechts, Springen und Aktion links. */
 document.body.classList.toggle('calm',UB.OPT.calm);
-UB.$('hand').addEventListener('click',function(){ UB.lefty=!UB.lefty; try{ localStorage.setItem(UB.K_LEFTY,UB.lefty?'1':'0'); }catch(_){} UB.syncHand(); sfx('pop'); UB.speak(UB.lefty?'Steuerung gespiegelt: Laufen jetzt rechts.':'Steuerung wie vorher: Laufen links.'); });
+UB.$('hand').addEventListener('click',function(){ ST.lefty=!ST.lefty; try{ localStorage.setItem(UB.K_LEFTY,ST.lefty?'1':'0'); }catch(_){} UB.syncHand(); sfx('pop'); UB.speak(ST.lefty?'Steuerung gespiegelt: Laufen jetzt rechts.':'Steuerung wie vorher: Laufen links.'); });
 UB.syncHand();
 UB.$('sound').addEventListener('click',function(){
   if(AU.muted){ AU.muted=false; AU.fxOff=false; } else if(AU.fxOff){ AU.muted=true; AU.fxOff=false; } else AU.fxOff=true;
@@ -105,7 +105,7 @@ UB.$('fs').addEventListener('click',UB.fsToggle);
 UB.$('exp').addEventListener('click',UB.bakSave);
 UB.$('imp').addEventListener('click',function(){ UB.$('imp-file').value=''; UB.$('imp-file').click(); });
 UB.$('imp-file').addEventListener('change',function(){ UB.bakPick(UB.$('imp-file').files[0]); });
-UB.$('imp-no').addEventListener('click',function(){ UB.bakIn=null; UB.$('imp-ok').hidden=true; });
+UB.$('imp-no').addEventListener('click',function(){ ST.bakIn=null; UB.$('imp-ok').hidden=true; });
 UB.$('imp-yes').addEventListener('click',function(){ UB.$('imp-ok').hidden=true; UB.bakLoad(); });
 /* Neue Welt fragt erst nach, weil dabei alles Gebaute verloren geht. */
 UB.$('reset').addEventListener('click',function(){ UB.$('menu').hidden=true; UB.$('confirm').hidden=false; UB.speak('Neue Welt? Alles Gebaute geht dann verloren.'); });

@@ -24,7 +24,7 @@ export function takeWith(VH,i,boom){
   if(m===FUSE&&boom){ if(IGN.length<256) IGN.push(i); return 0; }
   if(m===SHELL&&!VH.shellOk(i)) return 0;
   grid[i]=0;
-  if(VH.quest&&VH.quest.type==='dig'&&!VH.quest.done) VH.quest.p++;
+  if(ST.quest&&ST.quest.type==='dig'&&!ST.quest.done) ST.quest.p++;
   if(m===GOLD||m===GEM){
     /* Gold und Edelsteine zählen nicht mehr (Vereinfachungsplan Schritt 2): Erz klingt und glitzert nur. */
     if(m===GOLD) VH.qEvent('gold',1); else VH.qEvent('gems',1);
@@ -410,20 +410,20 @@ export function updHeliWith(VH,dt,ix,u,d){
   if(VH.mover(dt,30,46,16,18)) P.vx*=-.3;
   if(P.on){ if(P.landed&&P.vy>120) VH.dust(P.x,P.y); P.vy=0; }
   P.ang+=((P.on?Math.atan(P.gs)*.5:clamp(P.vx/240,-1,1)*.22*P.face)-P.ang)*Math.min(1,dt*5);
-  const o=VH.heliLoad&&parked[VH.heliLoad];
+  const o=ST.heliLoad&&parked[ST.heliLoad];
   if(o){ o.x=P.x; o.y=P.y+70; o.vy=0; o.ang=0; o.face=P.face; if(P.on||VH.solidW(o.x,o.y+2)) heliDropWith(VH); }
-  else VH.heliLoad='';
+  else ST.heliLoad='';
 }
 /** @param {Port} VH */
 export function heliHookWith(VH){
-  if(VH.heliLoad){ heliDropWith(VH); return; }
+  if(ST.heliLoad){ heliDropWith(VH); return; }
   let best='', bd=1e9;
   for(const k in parked){ const o=parked[k]; if(!o||k==='heli') continue; const dx=Math.abs(o.x-P.x), dy=o.y-P.y; if(dx<70&&dy>-10&&dy<170&&dx+dy<bd){ bd=dx+dy; best=k; } }
-  if(best){ VH.heliLoad=best; sfx('pop'); }
+  if(best){ ST.heliLoad=best; sfx('pop'); }
   else{ tone([330,262],'triangle'); VH.pulse('act'); }
 }
 /** @param {Port} VH */
-export function heliDropWith(VH){ if(VH.heliLoad&&parked[VH.heliLoad]) parked[VH.heliLoad].vy=0; VH.heliLoad=''; sfx('pop'); }
+export function heliDropWith(VH){ if(ST.heliLoad&&parked[ST.heliLoad]) parked[ST.heliLoad].vy=0; ST.heliLoad=''; sfx('pop'); }
 /* Segelboot: schwimmt auf jedem Wasser, auch auf selbst gemaltem. Der Wind hilft beim Segeln, an Land rutscht es nur mühsam. Hoch lässt es über Wellen hüpfen, die Aktionstaste tutet. */
 /** @param {Port} VH */
 export function boatWetWith(VH){ return cellAt(P.x,P.y+5)===WATER||cellAt(P.x-14,P.y+5)===WATER||cellAt(P.x+14,P.y+5)===WATER; }

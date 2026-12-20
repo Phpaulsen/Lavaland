@@ -13,8 +13,8 @@ import { FASTMS } from '../core/learn/leitner.js';
 /** @param {Port} QZ */
 export function renderBattWith(QZ){
   const k=Math.ceil(ST.energy/QZ.SEG*8);
-  if(k===QZ.battShown) return;
-  QZ.battShown=k;
+  if(k===ST.battShown) return;
+  ST.battShown=k;
   for(const id of ['batt-cells','quiz-cells']){
     const cells=QZ.$(id).children;
     for(let i=0;i<5;i++) cells[i].firstChild.style.height=Math.round(clamp((ST.energy-i*QZ.SEG)/QZ.SEG,0,1)*100)+'%';
@@ -26,7 +26,7 @@ export function renderBattWith(QZ){
 export function needWith(QZ,fn){ if(ST.energy>0) fn(); else openQuizWith(QZ,fn); }
 /** @param {Port} QZ @param {any} then */
 export function openQuizWith(QZ,then){
-  if(then) QZ.pending=then;
+  if(then) ST.pending=then;
   ST.paused=true; keys.l=keys.r=keys.u=keys.d=keys.a=false; ST.talkLock=0;
   QZ.$('quiz').hidden=false; QZ.LOG.qOpen(); nextQWith(QZ);
   QZ.$('quiz-pz').textContent=QZ.PZT[(hero.pzn|0)%QZ.PZT.length].e; QZ.$('quiz-pz').classList.toggle('near',(hero.pzn|0)<3);
@@ -34,17 +34,17 @@ export function openQuizWith(QZ,then){
 /** @param {Port} QZ */
 export function closeQuizWith(QZ){
   QZ.LOG.qClose();
-  QZ.doorQ=null; QZ.$('quiz-pz').hidden=false;
+  ST.doorQ=null; QZ.$('quiz-pz').hidden=false;
   QZ.$('quiz').hidden=true; ST.paused=false;
   speakStop();
-  const f=QZ.pending; QZ.pending=null;
+  const f=ST.pending; ST.pending=null;
   if(ST.energy>0){ if(f) f(); }
   else{ if(!QZ.HANDT[ST.tool]) QZ.setTool(null,true); if(P.mode!=='walk'){ const air=!P.on; QZ.setMode('walk'); if(air){ P.chute=true; P.vy=Math.min(P.vy,0); } } QZ.pulse('batt'); }
 }
 /** @param {Port} QZ */
 export function nextQWith(QZ){
-  QZ.qcur=QZ.genQ();
-  const q=QZ.qcur;
+  ST.qcur=QZ.genQ();
+  const q=ST.qcur;
   QZ.$('q').innerHTML=q.html;
   const ans=QZ.$('ans'); ans.innerHTML=''; ans.classList.toggle('kp',q.pad);
   if(q.pad){
@@ -69,7 +69,7 @@ export function nextQWith(QZ){
       ans.appendChild(b);
     });
   }
-  QZ.battShown=-1; renderBattWith(QZ);
+  ST.battShown=-1; renderBattWith(QZ);
   const u=QZ.speak(q.say);
   QZ.LOG.qStart(q,u);
   /* Für den Schnellaufstieg zählt die Zeit ab Ende der Vorlesung. */
@@ -80,7 +80,7 @@ export function nextQWith(QZ){
 export function holeShowWith(QZ,t){ const h=QZ.$('q').querySelector('.hole'); if(h) h.textContent=t; }
 /** @param {Port} QZ @param {any} k */
 export function padKeyWith(QZ,k){
-  const q=QZ.qcur;
+  const q=ST.qcur;
   if(!q||q.lock||!q.pad) return;
   if(k==='ok'){ if(q.inp) padSubmitWith(QZ); return; }
   if(k==='del') q.inp=q.inp.slice(0,-1);
@@ -89,7 +89,7 @@ export function padKeyWith(QZ,k){
 }
 /** @param {Port} QZ */
 export function padSubmitWith(QZ){
-  const q=QZ.qcur, v=String(+q.inp);
+  const q=ST.qcur, v=String(+q.inp);
   if(v===q.ans){ QZ.LOG.qTap(v); winWith(QZ,q,q.tries?'ok2':'ok'); return; }
   if(!q.tries){
     /* Erster Fehler am Ziffernblock: nochmal, denn oft ist es nur vertippt. */
@@ -103,7 +103,7 @@ export function padSubmitWith(QZ){
 }
 /** @param {Port} QZ @param {any} b @param {any} v */
 export function answerWith(QZ,b,v){
-  const q=QZ.qcur;
+  const q=ST.qcur;
   if(!q||q.lock) return;
   if(!q.k1) q.k1=performance.now();
   QZ.LOG.qTap(v);
@@ -121,12 +121,12 @@ export function winWith(QZ,q,how){
   if(mg){ QZ.banner('💠 '+(hero.mat.ms|0),2400); setTimeout(function(){ jingle(); QZ.speak('Meisterstein! '+fName(q.f)+' sitzt jetzt richtig gut.'); },350); QZ.labBadge(false); }
   QZ.dayAdd('q');
   ST.energy=Math.min(QZ.MAXE,ST.energy+QZ.SEG); tone(how==='ok'?[660,880]:[520,660]); QZ.qEvent('quiz',1);
-  QZ.battShown=-1; renderBattWith(QZ);
-  if(QZ.doorQ){
-    QZ.doorQ.n++; QZ.banner('🚪 '+'●'.repeat(QZ.doorQ.n)+'○'.repeat(Math.max(0,3-QZ.doorQ.n)),1500);
-    if(QZ.doorQ.n>=3){ const v=QZ.doorQ.v; setTimeout(function(){ if(QZ.qcur!==q) return; closeQuizWith(QZ); QZ.doorOpen(v); },800); return; }
+  ST.battShown=-1; renderBattWith(QZ);
+  if(ST.doorQ){
+    ST.doorQ.n++; QZ.banner('🚪 '+'●'.repeat(ST.doorQ.n)+'○'.repeat(Math.max(0,3-ST.doorQ.n)),1500);
+    if(ST.doorQ.n>=3){ const v=ST.doorQ.v; setTimeout(function(){ if(ST.qcur!==q) return; closeQuizWith(QZ); QZ.doorOpen(v); },800); return; }
   }
-  setTimeout(function(){ if(QZ.$('quiz').hidden||QZ.qcur!==q) return; if(ST.energy>=QZ.MAXE&&!QZ.doorQ) closeQuizWith(QZ); else nextQWith(QZ); },800);
+  setTimeout(function(){ if(QZ.$('quiz').hidden||ST.qcur!==q) return; if(ST.energy>=QZ.MAXE&&!ST.doorQ) closeQuizWith(QZ); else nextQWith(QZ); },800);
 }
 /* Falsch: Die Lösung wird gezeigt und vorgelesen, beim Rechnen mit Punkten. Keine Strafe, der Fakt kommt bald wieder. */
 /** @param {Port} QZ @param {any} q */
@@ -140,19 +140,19 @@ export function loseWith(QZ,q){
     for(const o of QZ.$('ans').children) o.disabled=true;
   }
   QZ.speak(q.sol);
-  setTimeout(function(){ if(QZ.$('quiz').hidden||QZ.qcur!==q) return; nextQWith(QZ); },q.pad?3600:2200);
+  setTimeout(function(){ if(QZ.$('quiz').hidden||ST.qcur!==q) return; nextQWith(QZ); },q.pad?3600:2200);
 }
 /** @param {Port} QZ @param {any} k @param {any} t */
-export function tafCellWith(QZ,k,t){ const r=QZ.FS.f[k], b=r?r[0]:0; return '<span class="'+(b?'b'+b:'')+'">'+(b>=5?'⭐':b>=QZ.MBOX?'💠':t)+'</span>'; }
+export function tafCellWith(QZ,k,t){ const r=ST.FS.f[k], b=r?r[0]:0; return '<span class="'+(b?'b'+b:'')+'">'+(b>=5?'⭐':b>=QZ.MBOX?'💠':t)+'</span>'; }
 /** @param {Port} QZ */
 export function renderTafelWith(QZ){
-  QZ.$('taf-tabs').innerHTML=[['p','＋'],['m','−'],['z','🏠'],['l','Aa']].map(function(q){ return '<button data-tt="'+q[0]+'"'+(QZ.tafTab===q[0]?' class="on"':'')+' aria-label="'+(q[0]==='p'?'Plus':q[0]==='m'?'Minus':q[0]==='z'?'Zahlenhäuser':'Buchstaben')+'">'+q[1]+'</button>'; }).join('');
+  QZ.$('taf-tabs').innerHTML=[['p','＋'],['m','−'],['z','🏠'],['l','Aa']].map(function(q){ return '<button data-tt="'+q[0]+'"'+(ST.tafTab===q[0]?' class="on"':'')+' aria-label="'+(q[0]==='p'?'Plus':q[0]==='m'?'Minus':q[0]==='z'?'Zahlenhäuser':'Buchstaben')+'">'+q[1]+'</button>'; }).join('');
   const all=/** @type {Record<string, number>} */ ({}); STAGES.m.forEach(function(s){ s.forEach(function(k){ all[k]=1; }); }); STAGES.l.forEach(function(s){ s.forEach(function(k){ all[k]=1; }); });
   let h='', cols=9;
-  if(QZ.tafTab==='z'){
+  if(ST.tafTab==='z'){
     cols=10;
     for(let n=4;n<=10;n++){ h+='<span class="hd">'+n+'</span>'; for(let a=1;a<=9;a++) h+=a<n?tafCellWith(QZ,'zl:'+n+':'+a,a+'+'+(n-a)):'<span class="x"></span>'; }
-  }else if(QZ.tafTab==='l'){
+  }else if(ST.tafTab==='l'){
     cols=4;
     WORDS.forEach(function(wd){ h+=tafCellWith(QZ,'anlaut:'+wd.w,wd.w.charAt(0)+'…')+tafCellWith(QZ,'word:'+wd.w,wd.w); });
     SYL.forEach(function(x){ h+=tafCellWith(QZ,'syl:'+x[0],x[2].replace(/-/g,'·')); });
@@ -160,7 +160,7 @@ export function renderTafelWith(QZ){
     WORDS.forEach(function(wd){ h+=tafCellWith(QZ,'lies:'+wd.w,'📖 '+wd.w); });
     CASES.split('').forEach(function(c){ h+=tafCellWith(QZ,'case:'+c,c+' '+c.toLowerCase()); });
   }else{
-    const op=QZ.tafTab==='p'?'+':'-';
+    const op=ST.tafTab==='p'?'+':'-';
     for(let a=1;a<=19;a++){
       let row='', any=false;
       for(let b=1;b<=9;b++){ const k=a+op+b; if(all[k]){ any=true; row+=tafCellWith(QZ,k,a+(op==='+'?'+':'−')+b); } else row+='<span class="x"></span>'; }
@@ -170,4 +170,4 @@ export function renderTafelWith(QZ){
   const g=QZ.$('taf-grid'); g.style.gridTemplateColumns='repeat('+cols+',minmax(0,1fr))'; g.innerHTML=h;
 }
 /** @param {Port} QZ */
-export function openTafelWith(QZ){ QZ.tafTab='p'; renderTafelWith(QZ); QZ.$('tafel').hidden=false; QZ.speak('Deine Rechentafel. Je mehr Farbe, desto besser sitzt die Aufgabe. Ein blauer Stein ist ein Meisterstein.'); }
+export function openTafelWith(QZ){ ST.tafTab='p'; renderTafelWith(QZ); QZ.$('tafel').hidden=false; QZ.speak('Deine Rechentafel. Je mehr Farbe, desto besser sitzt die Aufgabe. Ein blauer Stein ist ein Meisterstein.'); }

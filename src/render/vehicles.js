@@ -219,7 +219,7 @@ export function drawBalloonWith(VR,ctx,x,y,ang,occ,heat){
 /** @param {Port} VR @param {CanvasRenderingContext2D} ctx @param {any} x @param {any} y @param {any} ang @param {any} face @param {any} occ @param {any} spin */
 export function drawHeliWith(VR,ctx,x,y,ang,face,occ,spin){
   ctx.save(); ctx.translate(x,y); ctx.rotate(ang); ctx.scale(face,1);
-  if(occ&&VR.heliLoad&&parked[VR.heliLoad]){ ctx.strokeStyle=VR.INK; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(0,-6); ctx.lineTo(0,40); ctx.stroke(); }
+  if(occ&&ST.heliLoad&&parked[ST.heliLoad]){ ctx.strokeStyle=VR.INK; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(0,-6); ctx.lineTo(0,40); ctx.stroke(); }
   ctx.strokeStyle=VR.INK; ctx.lineWidth=3; ctx.lineCap='round';
   ctx.beginPath(); ctx.moveTo(-20,-2); ctx.lineTo(22,-2); ctx.moveTo(-12,-2); ctx.lineTo(-10,-10); ctx.moveTo(12,-2); ctx.lineTo(10,-10); ctx.stroke();
   ctx.fillStyle=VR.INK; VR.rr(-46,-28,34,6,3); ctx.fillStyle='#3f8f3a'; VR.rr(-45,-27,32,4,2);

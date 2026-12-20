@@ -5,6 +5,7 @@
 import { speakStop, voicesDe, VCLIP, VRATES, VOICE, synth } from '../audio/sound.js';
 import { hero } from '../state/game.js';
 import { STAGES, CASES, fDom } from '../core/learn/facts.js';
+import { ST } from '../state/facade.js';
 
 /** @typedef {Record<string, any>} Port */
 
@@ -131,8 +132,8 @@ export function parSchoolWith(PV){
   h+='<p>Buchstaben, die schon dran waren:</p><div class="par-lt">'+PV.ABC.map(/** @param {any} c */ function(c){ return '<button data-lt="'+c+'"'+(PV.SCH.on&&PV.SCH.l.indexOf(c)>=0?' class="on"':'')+'>'+c+'</button>'; }).join('')+'</div>';
   if(PV.SCH.on) h+='<div class="par-act"><button id="par-sall">Schulstand aufheben</button></div>';
   PV.dayLoad();
-  h+='<h3>Spielzeit am Tag</h3><p>Heute bisher '+minsWith(PV,PV.DAY.t)+'. Ist die Zeit erreicht, kommt das Lagerfeuer mit Gute-Nacht-Ansage, danach alle 10 Minuten wieder. Das Spiel sperrt nicht.</p>';
-  h+='<div class="par-tabs">'+PV.LIMS.map(/** @param {any} n */ function(n){ return '<button data-lim="'+n+'"'+(PV.LIM===n?' class="on"':'')+'>'+(n?n+' min':'aus')+'</button>'; }).join('')+'</div>';
+  h+='<h3>Spielzeit am Tag</h3><p>Heute bisher '+minsWith(PV,ST.DAY.t)+'. Ist die Zeit erreicht, kommt das Lagerfeuer mit Gute-Nacht-Ansage, danach alle 10 Minuten wieder. Das Spiel sperrt nicht.</p>';
+  h+='<div class="par-tabs">'+PV.LIMS.map(/** @param {any} n */ function(n){ return '<button data-lim="'+n+'"'+(ST.LIM===n?' class="on"':'')+'>'+(n?n+' min':'aus')+'</button>'; }).join('')+'</div>';
   h+='<h3>Spielwelt</h3><p>Höhlenmonster tief unter der Erde. Sie tun nichts, schubsen nur zurück und platzen bei einem Treffer zu Sternen.</p>';
   h+='<div class="par-tabs"><button data-opt="mon1"'+(PV.OPT.mon?' class="on"':'')+'>an</button><button data-opt="mon0"'+(PV.OPT.mon?'':' class="on"')+'>aus</button></div>';
   h+='<p>Ruhige Darstellung: kein Wackeln, kein Blinken, weniger Konfetti.'+(PV.reducedSys?' Ist schon an, weil das Gerät „Bewegung reduzieren“ eingestellt hat.':'')+'</p>';
@@ -141,8 +142,8 @@ export function parSchoolWith(PV){
 }
 /** @param {Port} PV */
 export function parNewsWith(PV){
-  if(PV.newsOpen===null){ let seen=0; try{ seen=+/** @type {any} */ (localStorage.getItem(PV.K_NEWS))||0; }catch(_){} PV.newsOpen=seen<PV.NEWS.v; if(PV.newsOpen) try{ localStorage.setItem(PV.K_NEWS,String(PV.NEWS.v)); }catch(_){} }
-  const fresh=PV.newsOpen;
+  if(ST.newsOpen===null){ let seen=0; try{ seen=+/** @type {any} */ (localStorage.getItem(PV.K_NEWS))||0; }catch(_){} ST.newsOpen=seen<PV.NEWS.v; if(ST.newsOpen) try{ localStorage.setItem(PV.K_NEWS,String(PV.NEWS.v)); }catch(_){} }
+  const fresh=ST.newsOpen;
   return '<details class="par-news"'+(fresh?' open':'')+'><summary>Neu: '+PV.NEWS.t+'</summary><ul>'+PV.NEWS.items.map(/** @param {any} t */ function(t){ return '<li>'+t+'</li>'; }).join('')+'</ul></details>';
 }
 /** @param {Port} PV */
@@ -152,7 +153,7 @@ export function parSafeWith(PV){
   let h='<h3>Spielstand</h3>';
   if(d<0||d>=14) h+='<p class="par-note">'+(d<0?'Noch nie als Datei gesichert.':'Letzte Sicherung vor '+d+' Tagen.')+' Wird der Browser-Speicher gelöscht, ist sonst alles weg.</p>';
   else h+='<p>Zuletzt gesichert '+(d===0?'heute':d===1?'gestern':'vor '+d+' Tagen')+'.</p>';
-  if(PV.parStore) h+='<p>'+PV.parStore+'</p>';
+  if(ST.parStore) h+='<p>'+ST.parStore+'</p>';
   /* Welche Spielversion läuft: Datum, an dem GitHub Pages die geladene Seite veröffentlicht hat (kommt auch aus dem Offline-Speicher mit). */
   const lm=/** @type {any} */ (new Date(document.lastModified));
   /* Ohne Last-Modified-Kopf meldet der Browser die Ladezeit; die wäre keine Version. */
@@ -164,7 +165,7 @@ export function parStoreInfoWith(PV){
   if(!(navigator.storage&&navigator.storage.persisted)) return;
   Promise.all([navigator.storage.persisted(),navigator.storage.estimate?navigator.storage.estimate():Promise.resolve(null)]).then(function(r){
     const t=(r[0]?'Der Browser schützt den Speicher vor automatischem Löschen.':'Der Browser darf den Speicher bei Platzmangel löschen. Installiert (Zum Startbildschirm) ist er meist geschützt.')+(r[1]&&r[1].usage?' Belegt: '+(r[1].usage/1048576).toFixed(1)+' MB.':'');
-    if(t!==PV.parStore){ PV.parStore=t; if(!PV.$('par').hidden) PV.parLoad(); }
+    if(t!==ST.parStore){ ST.parStore=t; if(!PV.$('par').hidden) PV.parLoad(); }
   }).catch(function(){});
 }
 /** @param {Port} PV */
@@ -194,12 +195,12 @@ export function sheetPickWith(PV,stumble){
   const out=/** @type {any} */ ([]), seen=/** @type {any} */ ({});
   const add=/** @param {any} k */ function(k){ if(out.length<PV.SHEETN&&!seen[k]&&sheetOkWith(PV,k)){ seen[k]=1; out.push(k); } };
   stumble.forEach(add);
-  Object.keys(PV.FS.f).filter(function(k){ return PV.FS.f[k][0]<=2; }).sort(function(a,b){ return PV.FS.f[a][0]-PV.FS.f[b][0]; }).forEach(add);
+  Object.keys(ST.FS.f).filter(function(k){ return ST.FS.f[k][0]<=2; }).sort(function(a,b){ return ST.FS.f[a][0]-ST.FS.f[b][0]; }).forEach(add);
   for(let st=0;st<STAGES.m.length&&out.length<PV.SHEETN;st++){
-    const fr=STAGES.m[st].filter(function(k){ return !PV.FS.f[k]&&PV.schoolOk(k,st); });
+    const fr=STAGES.m[st].filter(function(k){ return !ST.FS.f[k]&&PV.schoolOk(k,st); });
     for(let i=fr.length-1;i>0;i--){ const j=PV.ri(0,i), t=fr[i]; fr[i]=fr[j]; fr[j]=t; }
     fr.forEach(add);
-    if(st>=PV.FS.u.m&&out.length>=8) break;
+    if(st>=ST.FS.u.m&&out.length>=8) break;
   }
   for(let i=out.length-1;i>0;i--){ const j=PV.ri(0,i), t=out[i]; out[i]=out[j]; out[j]=t; }
   return out;
@@ -243,7 +244,7 @@ export function parStumbleWith(PV,qs){
   const by=/** @type {any} */ ({});
   qs.forEach(/** @param {any} e */ function(e){ if(typeof e.f!=='string'||e.f.indexOf('seq:')===0) return; const r=by[e.f]||(by[e.f]={n:0,x:0,w:{}}); r.n++; if(!e.first){ r.x++; const v=e.taps[0]&&e.taps[0][0]; if(v!=null&&v!==e.ok) r.w[v]=(r.w[v]||0)+1; } });
   const L0=Object.keys(by).filter(function(k){ return by[k].n>=2&&by[k].x>0; }).sort(function(a,b){ return by[b].x/by[b].n-by[a].x/by[a].n||by[b].n-by[a].n; });
-  PV.parStum=L0; const L=L0.slice(0,6);
+  ST.parStum=L0; const L=L0.slice(0,6);
   let h='<h3>Stolperaufgaben</h3>';
   if(!L.length) return h+'<p>Keine Aufgabe ist im Zeitraum mehrfach danebengegangen.</p>';
   h+='<table><tr><th>Aufgabe</th><th>gestellt</th><th>nicht auf Anhieb</th><th>meist getippt</th></tr>';
@@ -254,9 +255,9 @@ export function parStumbleWith(PV,qs){
 /** @param {Port} PV */
 export function parFactsWith(PV){
   const c=/** @type {any} */ ({m:[0,0,0,0,0,0],l:[0,0,0,0,0,0]});
-  for(const k in PV.FS.f) c[fDom(k)][PV.FS.f[k][0]]++;
-  const tot=/** @type {any} */ ({m:0,l:0}); ['m','l'].forEach(function(d){ /** @type {any} */ (STAGES)[d].forEach(/** @param {any} s @param {any} i */ function(s,i){ if(i<=PV.FS.u[d]) tot[d]+=s.length; }); });
-  const row=/** @param {any} n @param {any} d */ function(n,d){ const a=c[d]; return '<tr><td>'+n+'</td><td>'+(tot[d]-a[1]-a[2]-a[3]-a[4]-a[5])+'</td><td>'+a[1]+'</td><td>'+a[2]+'</td><td>'+(a[3]+a[4])+'</td><td>'+a[5]+'</td><td>'+(PV.FS.u[d]+1)+' / '+/** @type {any} */ (STAGES)[d].length+'</td></tr>'; };
+  for(const k in ST.FS.f) c[fDom(k)][ST.FS.f[k][0]]++;
+  const tot=/** @type {any} */ ({m:0,l:0}); ['m','l'].forEach(function(d){ /** @type {any} */ (STAGES)[d].forEach(/** @param {any} s @param {any} i */ function(s,i){ if(i<=ST.FS.u[d]) tot[d]+=s.length; }); });
+  const row=/** @param {any} n @param {any} d */ function(n,d){ const a=c[d]; return '<tr><td>'+n+'</td><td>'+(tot[d]-a[1]-a[2]-a[3]-a[4]-a[5])+'</td><td>'+a[1]+'</td><td>'+a[2]+'</td><td>'+(a[3]+a[4])+'</td><td>'+a[5]+'</td><td>'+(ST.FS.u[d]+1)+' / '+/** @type {any} */ (STAGES)[d].length+'</td></tr>'; };
   return '<table><tr><th>Fakten</th><th>neu</th><th>Fach 1</th><th>Fach 2</th><th>Fach 3–4</th><th>sitzt</th><th>Stufe</th></tr>'+row('Rechnen','m')+row('Buchstaben','l')+'</table><p>Fach 1 übt er gerade, „sitzt“ heißt mehrfach mit Abstand richtig. Neu zählt nur, was in den freigeschalteten Stufen noch nicht drankam.</p>';
 }
 /* Gestapelte Balken für die letzten 14 Tage, Minuten je Tag. */
@@ -305,7 +306,7 @@ PB.$('par').querySelector('.xb').addEventListener('click',function(){ PB.$('par'
 PB.$('lab-taf').addEventListener('click',function(){ PB.$('lab').hidden=true; PB.openTafel(); });
 PB.$('tafel').addEventListener('click',/** @param {any} e */ function(e){
   if(e.target===PB.$('tafel')||e.target.closest('.xb')){ PB.$('tafel').hidden=true; return; }
-  const b=e.target.closest('[data-tt]'); if(b){ PB.tafTab=b.dataset.tt; PB.renderTafel(); }
+  const b=e.target.closest('[data-tt]'); if(b){ ST.tafTab=b.dataset.tt; PB.renderTafel(); }
 });
 PB.$('camp-go').addEventListener('click',function(){ PB.$('camp').hidden=true; });
 PB.$('camp-rest').addEventListener('click',function(){ if(PB.$('camp-s').classList.contains('night')){ PB.$('camp').hidden=true; return; } PB.campRest(); });
@@ -334,13 +335,13 @@ PB.$('par-body').addEventListener('click',/** @param {any} e */ function(e){
     if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ PB.flash('par-vmc','ok'); },function(){});
     return;
   }
-  if(e.target.closest('#par-sheet')){ PB.sheetPrint(PB.parStum); return; }
+  if(e.target.closest('#par-sheet')){ PB.sheetPrint(ST.parStum); return; }
   if(e.target.closest('#par-bak')){ PB.bakSave(); setTimeout(PB.parLoad,1500); return; }
   if(e.target.closest('#par-sall')){ PB.SCH.on=false; PB.saveSchool(); PB.parLoad(); return; }
   const op=e.target.closest('[data-opt]');
   if(op){ const k=op.dataset.opt; if(k==='mon1'||k==='mon0') PB.OPT.mon=k==='mon1'; else { PB.OPT.calm=k==='calm1'; PB.reduced=PB.reducedSys||PB.OPT.calm; document.body.classList.toggle('calm',PB.OPT.calm); } PB.optSave(); PB.parLoad(); return; }
   const lm=e.target.closest('[data-lim]');
-  if(lm){ PB.LIM=+lm.dataset.lim; try{ localStorage.setItem(PB.K_LIMIT,String(PB.LIM)); }catch(_){} PB.dayLoad(); PB.DAY.lim=0; PB.daySave(); PB.parLoad(); return; }
+  if(lm){ ST.LIM=+lm.dataset.lim; try{ localStorage.setItem(PB.K_LIMIT,String(ST.LIM)); }catch(_){} PB.dayLoad(); ST.DAY.lim=0; PB.daySave(); PB.parLoad(); return; }
   if(e.target.closest('#par-exp')){
     PB.parGet().then(/** @param {any} o */ function(o){
       const b=new Blob([JSON.stringify({app:'lavaland-log',at:new Date().toISOString(),ev:o.ev,day:o.day,err:PB.errLoad(),dev:{ua:navigator.userAgent,mem:/** @type {any} */ (navigator).deviceMemory||null,w:innerWidth,h:innerHeight,dpr:devicePixelRatio}})],{type:'application/json'});
