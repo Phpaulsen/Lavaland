@@ -75,6 +75,8 @@ IC.mega='<circle cx="10" cy="14" r="9" fill="#8a1f2a" '+S1+' stroke-width="1.6"/
 /* Sprengkasten (Backlog-Idee 7, Schritt 5): Lunte und Fass. */
 IC.fuse='<path d="M3 18c3-6 5 2 8-4s5 2 7-4" stroke="#8a6a3a" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M3 18c3-6 5 2 8-4s5 2 7-4" stroke="#e8d6a8" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M18 10l1-3M18 10l3-.5M18 10l2.4 2" stroke="#ff8a1f" stroke-width="1.8" stroke-linecap="round"/>';
 IC.powder='<rect x="5" y="6" width="13" height="15" rx="3" fill="#c0392b" '+S1+' stroke-width="1.6"/><path d="M5 10.5h13M5 16.5h13" '+S1+' stroke-width="1.4"/><path d="M14 6l2-3" '+S1+' stroke-width="2"/><path d="M16 3l.6-2M16 3l2-.4" stroke="#ff8a1f" stroke-width="1.6" stroke-linecap="round"/>';
+/* Megabombe (Endgame): golden mit Stern. */
+IC.ultra='<circle cx="10.5" cy="14" r="9" fill="#ffc21a" '+S1+' stroke-width="1.6"/><path d="M16.5 7.5l2.5-2.5" '+S1+' stroke-width="2.4"/><path d="M19 5l.8-3M19 5l3-.6M19 5l2.4 1.8" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><path d="M10.5 8.6l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#fff" '+S1+' stroke-width="1"/>';
 IC.tnt='<circle cx="10.5" cy="14.5" r="7.5" fill="#3a3438" '+S1+' stroke-width="1.6"/><path d="M15.5 9l3-3" '+S1+' stroke-width="2.4"/><path d="M18.5 6l.8-3M18.5 6l3-.6M18.5 6l2.4 1.800" stroke="#ff8a1f" stroke-width="1.8" stroke-linecap="round"/><path d="M7 12a4 4 0 0 1 3-2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/>';
 
 QI.bolt='<path d="M13.5 2L4 14h6l-1.5 8L19 10h-6z" fill="#ffd23f" '+S1+' stroke-width="1.6"/>';

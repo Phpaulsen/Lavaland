@@ -27,7 +27,7 @@ UB.$('garage-cards').innerHTML=UB.VEH.map(/** @param {any} v */ function(v){
 }).join('');
 const toolCard=/** @param {any} t */ function(t){
   const cool=!UB.HANDT[t[0]];
-  return '<button class="card pick'+(cool?' cool':'')+'" id="tool-'+t[0]+'" data-tool="'+t[0]+'" aria-label="'+t[1]+'" aria-pressed="false">'+UB.svg24(IC[t[0]])+(cool?LOCK:'')+(t[0]==='tnt'?'<span class="badge" id="tnt-n" hidden>0</span>':t[0]==='mega'?'<span class="badge" id="mega-n" hidden>0</span>':'')+'</button>';
+  return '<button class="card pick'+(cool?' cool':'')+'" id="tool-'+t[0]+'" data-tool="'+t[0]+'" aria-label="'+t[1]+'" aria-pressed="false">'+UB.svg24(IC[t[0]])+(cool?LOCK:'')+(t[0]==='tnt'?'<span class="badge" id="tnt-n" hidden>0</span>':t[0]==='mega'?'<span class="badge" id="mega-n" hidden>0</span>':t[0]==='ultra'?'<span class="badge" id="ultra-n" hidden>0</span>':'')+'</button>';
 };
 /* Sprengkasten (Backlog-Idee 7, Schritt 5): Bombe, Riesenbombe, Fass und Lunte stecken in einer Karte an erster Stelle; Fass und Lunte sind versteckt, bis sie frei sind (ui/controls.js). */
 UB.$('tool-cards').innerHTML='<button class="card pick cool" id="tool-boom" aria-label="Sprengkasten: Bombe, Riesenbombe, Fass oder Lunte" aria-pressed="false">'+UB.svg24(IC.tnt)+LOCK+'<span class="badge" id="boom-n" hidden>0</span></button>'+UB.TOOLS.filter(/** @param {any} t */ function(t){ return !UB.PAINT[t[0]]&&!UB.BOOMT[t[0]]; }).map(/** @param {any} t @param {any} i */ function(t,i){

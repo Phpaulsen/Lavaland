@@ -104,11 +104,25 @@ export function renderLabWith(LM){
     }
     h+='</div><button class="mk '+(t>=3?'max':can?'go':'wait')+'" data-mk="'+g+'" aria-label="'+G.n+(t>=3?' ist fertig':' bauen')+'">'+(t>=3?'✓':'🔨')+'</button></div>';
   }
+  /* Megabombe (Endgame): nach Kammer 12 eine Zeile mehr. Sie kostet UBMS Meistersteine je Stück und kommt in den Vorrat hero.ub. */
+  if((hero.spr||'').indexOf('M')>=0){
+    const n=hero.mat.ms|0, can=n>=UBMS;
+    h+='<div class="rc"><button class="tl" data-ub="i" aria-label="Megabombe, du hast '+(hero.ub|0)+'"><span aria-hidden="true">🌟</span><i aria-hidden="true">'+(hero.ub|0)+'</i></button><div class="need"><button class="chipm '+(can?'ok':'no')+'" data-mat="ms" aria-label="Meistersteine: '+Math.min(n,UBMS)+' von '+UBMS+'"><span aria-hidden="true">💠</span>'+Math.min(n,UBMS)+'/'+UBMS+'</button></div><button class="mk '+(can?'go':'wait')+'" data-ub="mk" aria-label="Megabombe bauen">🔨</button></div>';
+  }
   LM.$('lab-rcp').innerHTML=h;
   h='';
   for(const p of LM.PZT){ const l=hero.pz[p.id]|0; h+='<button data-pzt="'+p.id+'" aria-label="'+p.n+': Stufe '+(l+1)+' von 10"><span aria-hidden="true">'+p.e+'</span><i><b style="width:'+((l+1)*10)+'%"></b></i></button>'; }
   LM.$('lab-brain').innerHTML=h;
   LM.$('lab-taf').innerHTML='<span aria-hidden="true">🔢</span><span aria-hidden="true">💠</span>'+(hero.mat.ms|0);
+}
+/** Meistersteine je Megabombe (Entscheidung 20.12.). */
+export const UBMS=2;
+/** Megabombe in der Werkstatt: erklären oder bauen. @param {Port} LM @param {boolean} make */
+export function ubBuildWith(LM,make){
+  const n=hero.mat.ms|0;
+  if(!make||n<UBMS){ LM.speak('Die Megabombe ist die stärkste Bombe von allen. Sie kostet '+UBMS+' Meistersteine.'+(n<UBMS?' Dir fehlen noch '+(UBMS-n)+'.':' Tippe auf den Hammer.')); return; }
+  hero.mat.ms=n-UBMS; hero.ub=(hero.ub|0)+1; LM.saveHero(); LM.hudLoot(); renderLabWith(LM); jingle();
+  LM.speak('Die Megabombe ist fertig! Du findest sie im Sprengkasten.');
 }
 /** @param {Port} LM */
 export function openLabWith(LM){
@@ -163,6 +177,8 @@ LH.$('lab').addEventListener('click',/** @param {any} e */ function(e){
   if(b){ const k=b.dataset.mat; LH.guide={k:k,t:LH.time+300}; LH.speak(LH.MAT[k][1]+'. Du hast '+(hero.mat[k]|0)+'. '+LH.MAT[k][3]+' Der orange Pfeil zeigt dir den Weg.'); return; }
   b=e.target.closest('[data-tl]');
   if(b){ const g=b.dataset.tl, G=LH.GEAR[g], t=LH.gearLv(g); LH.speak(t>=3?G.n+' ist ganz fertig.':G.n+', Stufe '+(t+1)+'. '+G.what[t]+(LH.canBuild(g)?' Du hast alles dafür. Tippe auf den Hammer.':' Dafür fehlen noch '+LH.missing(g)+'.')); return; }
+  b=e.target.closest('[data-ub]');
+  if(b){ LH.ubBuild(b.dataset.ub==='mk'); return; }
   b=e.target.closest('[data-mk]');
   if(b){ LH.labBuild(b.dataset.mk); return; }
   b=e.target.closest('[data-pzt]');

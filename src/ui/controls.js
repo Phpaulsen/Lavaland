@@ -16,6 +16,10 @@ export function hudLootWith(CT){
   const spr=hero.spr||'', f=CT.$('tool-fuse'), p=CT.$('tool-powder');
   if(f) f.hidden=spr.indexOf('-')<0;
   if(p) p.hidden=spr.indexOf('P')<0;
+  /* Megabombe: Karte erst nach Kammer 12 (M), Zahl aus hero.ub. */
+  const u=CT.$('tool-ultra'), un=CT.$('ultra-n');
+  if(u) u.hidden=spr.indexOf('M')<0;
+  if(un){ un.textContent=String(hero.ub|0); un.hidden=!(hero.ub>0); }
 }
 /** @param {Port} CT @param {any} inner */
 export function svg24With(CT,inner){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+inner+'</svg>'; }

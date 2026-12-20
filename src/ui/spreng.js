@@ -134,6 +134,11 @@ function skWinWith(SQ,c){
   let add='';
   for(const ch of c.kam.parts) if((ch==='-'||ch==='P')&&spr.indexOf(ch)<0&&add.indexOf(ch)<0) add+=ch;
   if(add){ hero.spr=spr+add; SQ.heroDirty(); SQ.hudLoot(); SQ.pulse('tool-'+(add.indexOf('P')>=0?'powder':'fuse')); }
+  /* Letzte Kammer: Die Megabombe wird frei (Endgame, Entscheidung 20.12.). Gebaut wird sie in der Werkstatt aus Meistersteinen. */
+  if(c.k===SKM.N-1&&(hero.spr||'').indexOf('M')<0){
+    hero.spr=(hero.spr||'')+'M'; SQ.heroDirty(); SQ.hudLoot();
+    setTimeout(function(){ SQ.banner('🌟💣🌟',3200); SQ.say('','Du hast alle Sprengkammern geschafft! Jetzt kannst du in der Werkstatt die Megabombe bauen.'); },2800);
+  }
 }
 /** Tippen im Nah-Modus. Gibt true zurück, wenn die Kammer das Tippen nimmt (dann malt und sprengt nichts). @param {Port} SQ @param {number} wx @param {number} wy @returns {boolean} */
 export function skTapWith(SQ,wx,wy){
