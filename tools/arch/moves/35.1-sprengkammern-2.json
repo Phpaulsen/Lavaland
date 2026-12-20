@@ -1,0 +1,7 @@
+{
+  "pr": 35.1,
+  "note": "Feature (kein Umzug, Backlog-Idee 7 Schritt 2): 12 Sprengkammern als Kachelkarten und ein Löser in core/world/spreng.js (noch nicht eingebaut); Pulver im Sprengradius zündet mit statt wegzufliegen",
+  "changed": ["takeWith"],
+  "removed": [],
+  "added": ["T", "CH", "RPOW", "RRIESE", "BURNT", "KAMMERN", "parseKammer", "runKammer", "solveKammer"]
+}
