@@ -129,6 +129,11 @@ function skWinWith(SQ,c){
     SQ.banner('💣💣💣',2600);
     SQ.say('','Geschafft! Dafür bekommst du drei Riesenbomben.');
   }else SQ.say('','Geschafft! Super gesprengt.');
+  /* Fass und Lunte, die das Kind in der Kammer gelegt hat, werden im Sprengkasten frei (Entscheidung 18.12.: erst im Rätsel benutzen, dann in der Sandbox). */
+  const spr=hero.spr||'';
+  let add='';
+  for(const ch of c.kam.parts) if((ch==='-'||ch==='P')&&spr.indexOf(ch)<0&&add.indexOf(ch)<0) add+=ch;
+  if(add){ hero.spr=spr+add; SQ.heroDirty(); SQ.hudLoot(); SQ.pulse('tool-'+(add.indexOf('P')>=0?'powder':'fuse')); }
 }
 /** Tippen im Nah-Modus. Gibt true zurück, wenn die Kammer das Tippen nimmt (dann malt und sprengt nichts). @param {Port} SQ @param {number} wx @param {number} wy @returns {boolean} */
 export function skTapWith(SQ,wx,wy){
