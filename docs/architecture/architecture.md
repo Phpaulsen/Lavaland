@@ -157,15 +157,9 @@ Zeile importiert Spalte: Zahl = Importe heute, · = erlaubt und ungenutzt, leer 
 
 | von \ nach | core | state | persistence | log | audio | systems | render | ui | app | testing |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-<<<<<<< HEAD
 | **core** | 22 |  |  |  |  |  |  |  |  |  |
-| **state** | 13 | 17 |  |  |  |  |  |  |  |  |
-| **persistence** | 1 | 6 | 4 |  |  |  |  |  |  |  |
-=======
-| **core** | 21 |  |  |  |  |  |  |  |  |  |
 | **state** | 13 | 18 |  |  |  |  |  |  |  |  |
-| **persistence** | 1 | 5 | 4 |  |  |  |  |  |  |  |
->>>>>>> claude/project-thread-11fglh
+| **persistence** | 1 | 6 | 4 |  |  |  |  |  |  |  |
 | **log** | 1 |  |  | · |  |  |  |  |  |  |
 | **audio** | · |  |  |  | · |  |  |  |  |  |
 | **systems** | 32 | 60 |  |  | 15 | 3 |  |  |  |  |
