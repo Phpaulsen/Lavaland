@@ -610,6 +610,30 @@ test('Sprengkasten: Bomben, Fass und Lunte in einer Karte, Fass und Lunte erst n
   await ev("setTool(null); delete hero.spr; hudLoot(); ST.energy=MAXE; OVS.forEach(o=>o.hidden=true)");
 });
 
+test('Megabombe: frei nach Kammer 12, gebaut aus 2 Meistersteinen, nur aus dem Vorrat, sprengt am größten', async ({ ev, page }) => {
+  await ev("OVS.forEach(o=>o.hidden=true); ST.paused=false; setMode('walk'); setTool(null); delete hero.spr; delete hero.ub; hudLoot()");
+  if (!(await ev("$('tool-ultra').hidden"))) throw new Error('Megabombe vor Kammer 12 sichtbar');
+  const u = await ev(`(function(){ const old=sk[11]; sk[11]={cx:0,cy:0,s:1,st:1};
+    skWinWith(SQ,{k:11,kam:KAMMERN[11],T:{id:'spreng'},m:{quiz:false},lv:11,fails:0,hint:0});
+    if(old) sk[11]=old; else delete sk[11]; return hero.spr; })()`);
+  if (!/M/.test(u || '')) throw new Error('Kammer 12 schaltet die Megabombe nicht frei: ' + u);
+  if (await ev("$('tool-ultra').hidden")) throw new Error('Megabombe nach Kammer 12 nicht im Sprengkasten');
+  await ev("hero.mat.ms=3; openLab(); $('lab-rcp').querySelector('[data-ub=\"mk\"]').click()");
+  if (await ev('hero.mat.ms') !== 1 || await ev('hero.ub') !== 1) throw new Error('Werkstatt baut falsch: ' + await ev('[hero.mat.ms,hero.ub]'));
+  await ev("$('lab-rcp').querySelector('[data-ub=\"mk\"]').click()");
+  if (await ev('hero.mat.ms') !== 1 || await ev('hero.ub') !== 1) throw new Error('baut ohne genug Meistersteine');
+  await ev("OVS.forEach(o=>o.hidden=true); ST.energy=MAXE; bombs.length=0; dropBomb(P.x+200,P.y-300,2)");
+  if (await ev('hero.ub') !== 0 || await ev('ST.energy') !== await ev('MAXE') || !(await ev('bombs.length===1&&bombs[0].big===2'))) throw new Error('Megabombe nicht aus dem Vorrat');
+  await ev('bombs.length=0; dropBomb(P.x+200,P.y-300,2)');
+  if (await ev('bombs.length') !== 0 || await ev('ST.energy') !== await ev('MAXE')) throw new Error('Megabombe ohne Vorrat gelegt');
+  const n = await ev(`(()=>{ const x=3000, y=ground(3000)+500, R=320;
+    const fill=()=>{ for(let r=Math.floor((y-R-TOP)/CELL);r<=Math.floor((y+R-TOP)/CELL);r++) for(let c=Math.floor((x-R)/CELL);c<=Math.floor((x+R)/CELL);c++) grid[r*GX+c]=EARTH; };
+    const cnt=()=>{ let c=0; for(let dy=-R+10;dy<=R-10;dy+=CELL) for(let dx=-R+10;dx<=R-10;dx+=CELL){ if(cellAt(x+dx,y+dy)) c++; } return c; };
+    fill(); let a=cnt(); blast(x,y,true); const s=a-cnt(); fill(); a=cnt(); blast(x,y,2); return [s,a-cnt()]; })()`);
+  if (!(n[1] > n[0] * 3)) throw new Error('Megabombe nicht größer: ' + n.join(' / '));
+  await ev("delete hero.spr; delete hero.ub; hero.mat.ms=0; hudLoot(); ST.energy=MAXE; parts.length=0"); await page.waitForTimeout(800);
+});
+
 test('Schutz wird in der Werkstatt gebaut', async ({ ev }) => {
   await ev("OVS.forEach(o=>o.hidden=true); ST.paused=false; setMode('walk'); hero.up.heat=0; hero.mat.zr=9; P.x=WSX; P.y=ground(WSX); P.on=true");
   await ev("openLab(); $('lab-rcp').querySelector('[data-mk=\"hs\"]').click()");

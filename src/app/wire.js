@@ -52,7 +52,7 @@ import { drawSnowmanWith, drawDragonWith, drawGondolaWith, drawSkierWith, drawRo
 import { drawWith } from '../render/draw.js';
 import { pzOpenWith, pzCloseWith, pzHintMaxWith, pzHintUiWith, drMusterWith, acMusterWith, hiMusterWith, syMusterWith, drSternWith, acSternWith, hiSternWith, sySternWith, drSpiegelWith, acSpiegelWith, hiSpiegelWith, sySpiegelWith, drRoboWith, acRoboWith, hiRoboWith, syRoboWith, drWaageWith, poWaageWith, acWaageWith, hiWaageWith, syWaageWith, drRohreWith, acRohreWith, hiRohreWith, syRohreWith } from '../ui/puzzles.js';
 import { renderBattWith, needWith, openQuizWith, closeQuizWith, nextQWith, padKeyWith, padSubmitWith, tafCellWith, renderTafelWith, openTafelWith } from '../ui/learn.js';
-import { renderMapWith, renderFogWith, mapClickWith, renderEggsWith, eggClickWith, missingWith, openLabWith, labBuildWith, openMineWith, liftGoWith } from '../ui/map.js';
+import { renderMapWith, renderFogWith, mapClickWith, renderEggsWith, eggClickWith, missingWith, openLabWith, labBuildWith, ubBuildWith, openMineWith, liftGoWith } from '../ui/map.js';
 import { pgOpenWith, pgDrawWith, parOpenWith, parGetWith, guessedWith, parLoadWith, parRenderWith, sheetPrintWith } from '../ui/parent.js';
 import { hudLootWith, svg24With, armGhostWith, tapWith, holdWith, syncHandWith, fsSyncWith, fsToggleWith } from '../ui/controls.js';
 import { toWorldWith, discWith, paintPayWith, paintStepWith, endPointerWith } from '../ui/paint.js';
@@ -939,7 +939,7 @@ function portalTick(dt){ return portalTickWith(TW,dt); }
 /* ---------- Held: Stufen der Verbesserungen, Bomben aus dem alten Vorrat, Aufträge und Werkstatt-Stand. ---------- */
 try{
   const o=JSON.parse(localStorage.getItem(K_HERO)||'null');
-  if(o&&o.up){ for(const k in hero.up) hero.up[k]=clamp(o.up[k]|0,0,3); hero.xp=o.xp|0; hero.lvl=Math.max(1,o.lvl|0); hero.own=o.own||{}; hero.pet=''; hero.hat=''; hero.tnt=o.tnt|0; hero.qn=o.qn|0; hero.quest=o.quest||null; hero.day=o.day||'';  hero.eggs=o.eggs|0; hero.trail=!!o.trail; hero.ext=!!o.ext; hero.big=!!o.big; hero.dr=clamp(o.dr|0,0,3); hero.rk=clamp(o.rk|0,0,3); hero.lp=clamp(o.lp|0,0,3); hero.zn=clamp(o.zn|0,0,6); hero.mat=o.mat||{}; hero.mk=o.mk||{}; hero.pz=o.pz||{}; hero.pzn=o.pzn|0; hero.deep=!!o.deep; hero.fin=o.fin|0; if(o.mg>0) hero.mg=o.mg|0; if(typeof o.spr==='string') hero.spr=o.spr; }
+  if(o&&o.up){ for(const k in hero.up) hero.up[k]=clamp(o.up[k]|0,0,3); hero.xp=o.xp|0; hero.lvl=Math.max(1,o.lvl|0); hero.own=o.own||{}; hero.pet=''; hero.hat=''; hero.tnt=o.tnt|0; hero.qn=o.qn|0; hero.quest=o.quest||null; hero.day=o.day||'';  hero.eggs=o.eggs|0; hero.trail=!!o.trail; hero.ext=!!o.ext; hero.big=!!o.big; hero.dr=clamp(o.dr|0,0,3); hero.rk=clamp(o.rk|0,0,3); hero.lp=clamp(o.lp|0,0,3); hero.zn=clamp(o.zn|0,0,6); hero.mat=o.mat||{}; hero.mk=o.mk||{}; hero.pz=o.pz||{}; hero.pzn=o.pzn|0; hero.deep=!!o.deep; hero.fin=o.fin|0; if(o.mg>0) hero.mg=o.mg|0; if(typeof o.spr==='string') hero.spr=o.spr; if(o.ub>0) hero.ub=o.ub|0; }
 }catch(_){}
 const bombs=[], pet={x:820,y:0};
 function saveHero(){ return saveHeroWith(SV); }
@@ -1500,6 +1500,7 @@ const LM={
   gearSet,
   ground,
   grow,
+  hudLoot,
   labBadge,
   marks,
   nearCab,
@@ -1517,6 +1518,7 @@ const LM={
 function missing(g){ return missingWith(LM,g); }
 function openLab(){ return openLabWith(LM); }
 function labBuild(g){ return labBuildWith(LM,g); }
+function ubBuild(make){ return ubBuildWith(LM,make); }
 
 /* ---------- Aufzug: fährt zu jeder Zone, die man selbst schon erreicht hat. Bodenfahrzeuge fahren mit. ---------- */
 function openMine(){ return openMineWith(LM); }
@@ -1548,6 +1550,7 @@ const LH={
   canBuild,
   gearLv,
   labBuild,
+  ubBuild,
   liftGo,
   missing,
   mkTap,
@@ -1688,12 +1691,12 @@ const CT={
   keyTap
 };
 const VEH=[['walk','Laufen'],['ski','Ski fahren'],['car','Auto'],['plane','Flugzeug'],['rocket','Rakete'],['bagger','Bagger'],['loader','Radlader'],['dumper','Kipper'],['tbm','Tunnelbohrmaschine'],['sub','U-Boot'],['balloon','Heißluftballon'],['heli','Hubschrauber'],['boat','Segelboot'],['bug','Kletterkäfer'],['coaster','Achterbahn fahren'],['dragon','Auf Mama Glut fliegen']];
-const TOOLS=[['tnt','Bombe legen'],['mega','Riesenbombe legen'],['powder','Fass hinstellen'],['fuse','Lunte legen'],['lava','Lava malen'],['fire','Feuer malen'],['water','Wasser malen'],['ice','Eis malen'],['earth','Erde malen'],['blocks','Bauklötze setzen'],['track','Schiene malen'],['erase','Radierer'],['snow','Schnee malen'],['ball','Schneeball werfen'],['man','Schneemann bauen'],['fw','Feuerwerk zünden'],['rope','Seilrutsche spannen'],['shovel','Schaufel'],['pick','Spitzhacke'],['bow','Pfeil und Bogen']];
+const TOOLS=[['tnt','Bombe legen'],['mega','Riesenbombe legen'],['ultra','Megabombe legen'],['powder','Fass hinstellen'],['fuse','Lunte legen'],['lava','Lava malen'],['fire','Feuer malen'],['water','Wasser malen'],['ice','Eis malen'],['earth','Erde malen'],['blocks','Bauklötze setzen'],['track','Schiene malen'],['erase','Radierer'],['snow','Schnee malen'],['ball','Schneeball werfen'],['man','Schneemann bauen'],['fw','Feuerwerk zünden'],['rope','Seilrutsche spannen'],['shovel','Schaufel'],['pick','Spitzhacke'],['bow','Pfeil und Bogen']];
 const MODES=VEH.map(function(v){return v[0];}), TOOLN=TOOLS.map(function(t){return t[0];});
 /* Zauberkasten (Vereinfachungsplan 1b): Die sechs Malstoffe stecken in einer Karte der Werkzeugkiste und öffnen sich als eigenes Fenster. */
 const PAINT={lava:1,fire:1,water:1,ice:1,earth:1,snow:1};
 /* Sprengkasten (Backlog-Idee 7, Schritt 5): Bomben, Fass und Lunte in einer Karte, wie der Zauberkasten. Fass und Lunte erst, wenn sie in einer Sprengkammer vorkamen (hero.spr). */
-const BOOMT={tnt:1,mega:1,powder:1,fuse:1};
+const BOOMT={tnt:1,mega:1,ultra:1,powder:1,fuse:1};
 function svg24(inner){ return svg24With(CT,inner); }
 
 /* Geister-Klick: Öffnet ein Tippen schon beim Aufsetzen ein Fenster, landet der Klick nach dem Loslassen im neuen Fenster, etwa auf dem Hintergrund, der es wieder schließt. Ein Klick, der nicht dort ankommt, wo der Finger aufgesetzt hat, wird verschluckt. */

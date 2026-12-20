@@ -117,30 +117,41 @@ export function portalTickWith(TW,dt){
   }
   if(hit){ TW.portalT+=dt; if(TW.portalT>.9) TW.travel(hit); } else TW.portalT=0;
 }
-/** @param {Port} TW @param {any} x @param {any} y @param {boolean} [big] */
+/** @param {Port} TW @param {any} x @param {any} y @param {boolean|number} [big] 2 = Megabombe */
 export function dropBombWith(TW,x,y,big){
   /* Riesenbombe: zuerst aus dem Vorrat der Sprengkammern (hero.mg), sonst kostet sie RIESE Akku (fünf Aufgaben). Reicht der Akku nicht, blinkt er.
      Der alte Vorrat hero.tnt gilt nur für kleine Bomben. Jeder Wurf kommt ins Protokoll (k 'b'). */
   let src='akku';
-  if(big){
+  /* Megabombe (Endgame): nur aus dem Vorrat hero.ub, gebaut in der Werkstatt aus Meistersteinen. Nie für Akku. */
+  if(big===2){
+    if(!(hero.ub>0)){ TW.pulse('tool-ultra'); sfx('pop'); return; }
+    hero.ub--; ST.heroDirty=true; TW.hudLoot(); src='vorrat';
+  }
+  else if(big){
     if(hero.mg>0){ hero.mg--; ST.heroDirty=true; TW.hudLoot(); src='vorrat'; }
     else{ if(ST.energy<TW.RIESE){ TW.pulse('batt'); sfx('pop'); return; } TW.paintPay(TW.RIESE); }
   }
   else if(hero.tnt>0){ hero.tnt--; ST.heroDirty=true; TW.hudLoot(); src='vorrat'; }
   else{ if(ST.energy<=0) return; TW.paintPay(TW.BOMBE); }
-  TW.LOG.bomb(!!big,src);
-  TW.bombs.push({x:x,y:y,vy:0,t:big?2.4:1.8,big:!!big});
+  TW.LOG.bomb(big===2?2:!!big,src);
+  TW.bombs.push({x:x,y:y,vy:0,t:big===2?3.2:big?2.4:1.8,big:big===2?2:!!big});
 }
-/** @param {Port} TW @param {any} x @param {any} y @param {boolean} [big] */
+/** @param {Port} TW @param {any} x @param {any} y @param {boolean|number} [big] 2 = Megabombe */
 export function blastWith(TW,x,y,big){
-  /* Riesenbombe: 2,5-facher Radius (rund sechsmal so viel Fläche), mehr Funken, stärkeres Wackeln. */
-  const k=big?2.5:1, nf=big?55:30, ns=big?24:14;
+  /* Riesenbombe: 2,5-facher Radius (rund sechsmal so viel Fläche), mehr Funken, stärkeres Wackeln. Megabombe: 5-facher Radius, Druckwelle, Regenbogen. */
+  const mega=big===2, k=mega?5:big?2.5:1, nf=mega?90:big?55:30, ns=big?24:14;
   TW.bore(x,y,58*k,true);
   for(const tr of TW.trees) if(tr.state<3&&Math.hypot(tr.x-x,tr.gy-20-y)<70*k) tr.state=3;
   for(let i=0;i<nf;i++) TW.spawn(1,x,y,(Math.random()-.5)*420*k,(Math.random()-.6)*420*k,.5+Math.random()*.5,8+Math.random()*9);
   for(let i=0;i<ns;i++) TW.spawn(5,x,y,(Math.random()-.5)*520*k,-120-Math.random()*380*k,.9,2);
-  TW.smoke(x,y-10,big?30:12); TW.shake=big?1.1:.5; sfx('boom'); if(big) setTimeout(function(){ sfx('boom'); },160); TW.qEvent('bomb',1);
-  if(P.mode!=='coaster'&&Math.hypot(P.x-x,P.y-16-y)<84*k) TW.burn();
+  TW.smoke(x,y-10,big?30:12); TW.shake=mega?2.2:big?1.1:.5; sfx('boom'); if(big) setTimeout(function(){ sfx('boom'); },160); TW.qEvent('bomb',1);
+  if(mega){
+    /* Druckwelle: ein Ring aus Funken, dann bunte Sterne und ein dritter Knall. */
+    for(let i=0;i<72;i++){ const a=i/72*6.2832; TW.spawn(1,x,y,Math.cos(a)*700,Math.sin(a)*700,.7,7); }
+    for(let i=0;i<6;i++) TW.confetti(x+(Math.random()-.5)*360,y+(Math.random()-.5)*240);
+    TW.shout(x,y-60,'MEGA!','#ffd23f'); setTimeout(function(){ sfx('boom'); },380);
+  }
+  if(P.mode!=='coaster'&&Math.hypot(P.x-x,P.y-16-y)<84*Math.min(k,2.5)) TW.burn();
 }
 /** @param {Port} TW */
 export function sonarTargetWith(TW){
