@@ -2,7 +2,7 @@
 // PR 28a. Bewegt aus legacy.js. Laufen, mover, update, setMode und die Seilrutsche bleiben vorerst in app/wire.js (PR 28b).
 // Was die Fahrzeuge vom übrigen Spiel brauchen, kommt über den Port VH.
 import { grid } from '../../state/world.js';
-import { BED, CORE, SHELL, GLUT, CRACK, POWDER, GOLD, GEM, GX, CELL, TOP, EARTH, ICE, WATER, clamp, G, SNOW, TAU, FIRE } from '../../core/world/const.js';
+import { BED, CORE, SHELL, GLUT, CRACK, POWDER, FUSE, GOLD, GEM, GX, CELL, TOP, EARTH, ICE, WATER, clamp, G, SNOW, TAU, FIRE } from '../../core/world/const.js';
 import { ST } from '../../state/facade.js';
 import { sfx, tone } from '../../audio/sound.js';
 import { inGrid } from '../../core/world/shape.js';
@@ -20,6 +20,8 @@ export function takeWith(VH,i,boom){
   if(m===CRACK&&!boom) return 0;
   /* Pulver im Sprengradius fliegt nicht weg, es zündet mit (Kette aus Fässern). */
   if(m===POWDER&&boom){ if(IGN.length<256) IGN.push(i); return 0; }
+  /* Lunte im Sprengradius fängt Feuer statt wegzufliegen (Sprengkasten: Bombe zündet Lunte). */
+  if(m===FUSE&&boom){ if(IGN.length<256) IGN.push(i); return 0; }
   if(m===SHELL&&!VH.shellOk(i)) return 0;
   grid[i]=0;
   if(VH.quest&&VH.quest.type==='dig'&&!VH.quest.done) VH.quest.p++;

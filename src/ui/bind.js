@@ -27,12 +27,14 @@ UB.$('garage-cards').innerHTML=UB.VEH.map(/** @param {any} v */ function(v){
 }).join('');
 const toolCard=/** @param {any} t */ function(t){
   const cool=!UB.HANDT[t[0]];
-  return '<button class="card pick'+(cool?' cool':'')+'" id="tool-'+t[0]+'" data-tool="'+t[0]+'" aria-label="'+t[1]+'" aria-pressed="false">'+UB.svg24(IC[t[0]])+(cool?LOCK:'')+(t[0]==='tnt'?'<span class="badge" id="tnt-n" hidden>0</span>':'')+'</button>';
+  return '<button class="card pick'+(cool?' cool':'')+'" id="tool-'+t[0]+'" data-tool="'+t[0]+'" aria-label="'+t[1]+'" aria-pressed="false">'+UB.svg24(IC[t[0]])+(cool?LOCK:'')+(t[0]==='tnt'?'<span class="badge" id="tnt-n" hidden>0</span>':t[0]==='mega'?'<span class="badge" id="mega-n" hidden>0</span>':t[0]==='ultra'?'<span class="badge" id="ultra-n" hidden>0</span>':'')+'</button>';
 };
-UB.$('tool-cards').innerHTML=UB.TOOLS.filter(/** @param {any} t */ function(t){ return !UB.PAINT[t[0]]; }).map(/** @param {any} t @param {any} i */ function(t,i){
-  return (i===2?'<button class="card pick cool" id="tool-magic" aria-label="Zauberkasten: Lava, Feuer, Wasser, Eis, Erde oder Schnee malen" aria-pressed="false"><span class="mg" aria-hidden="true">🪄</span>'+LOCK+'</button>':'')+toolCard(t);
+/* Sprengkasten (Backlog-Idee 7, Schritt 5): Bombe, Riesenbombe, Fass und Lunte stecken in einer Karte an erster Stelle; Fass und Lunte sind versteckt, bis sie frei sind (ui/controls.js). */
+UB.$('tool-cards').innerHTML='<button class="card pick cool" id="tool-boom" aria-label="Sprengkasten: Bombe, Riesenbombe, Fass oder Lunte" aria-pressed="false">'+UB.svg24(IC.tnt)+LOCK+'<span class="badge" id="boom-n" hidden>0</span></button>'+UB.TOOLS.filter(/** @param {any} t */ function(t){ return !UB.PAINT[t[0]]&&!UB.BOOMT[t[0]]; }).map(/** @param {any} t @param {any} i */ function(t,i){
+  return (i===0?'<button class="card pick cool" id="tool-magic" aria-label="Zauberkasten: Lava, Feuer, Wasser, Eis, Erde oder Schnee malen" aria-pressed="false"><span class="mg" aria-hidden="true">🪄</span>'+LOCK+'</button>':'')+toolCard(t);
 }).join('');
 UB.$('magic-cards').innerHTML=UB.TOOLS.filter(/** @param {any} t */ function(t){ return UB.PAINT[t[0]]; }).map(toolCard).join('');
+UB.$('boom-cards').innerHTML=UB.TOOLS.filter(/** @param {any} t */ function(t){ return UB.BOOMT[t[0]]; }).map(toolCard).join('');
 window.addEventListener('pointerdown',function(){ UB.ghostEl=null; },true);
 window.addEventListener('keydown',function(){ UB.ghostEl=null; },true);
 window.addEventListener('click',function(e){
@@ -49,13 +51,14 @@ document.querySelectorAll('[data-mode]').forEach(function(b){ b.addEventListener
   if(m==='walk') UB.setMode(m); else UB.need(function(){ UB.setMode(m); });
 }); });
 document.querySelectorAll('[data-tool]').forEach(function(b){ b.addEventListener('click',function(){
-  UB.$('toolbox').hidden=true; UB.$('magic').hidden=true;
+  UB.$('toolbox').hidden=true; UB.$('magic').hidden=true; UB.$('boom').hidden=true;
   if(UB.HANDT[/** @type {any} */ (b).dataset.tool]){ if(P.mode!=='walk') UB.setMode('walk'); UB.setTool(/** @type {any} */ (b).dataset.tool); return; }
   UB.need(function(){ UB.setTool(/** @type {any} */ (b).dataset.tool); });
 }); });
 UB.tap(UB.$('btn-veh'),function(){ UB.$('garage').hidden=false; });
 UB.tap(UB.$('btn-tool'),function(){ UB.$('toolbox').hidden=false; });
 UB.$('tool-magic').addEventListener('click',function(){ UB.$('toolbox').hidden=true; UB.$('magic').hidden=false; });
+UB.$('tool-boom').addEventListener('click',function(){ UB.$('toolbox').hidden=true; UB.$('boom').hidden=false; });
 /* Funde liegen in der Werkstatt (Vereinfachungsplan: 6 Knöpfe im HUD). */
 UB.$('lab-finds').innerHTML='<span aria-hidden="true">'+UB.svg24(QI.gem)+'</span><span id="found" hidden>0</span>';
 UB.$('lab-finds').addEventListener('click',function(){ UB.$('lab').hidden=true; UB.renderAlbum(); UB.$('finds').hidden=false; });

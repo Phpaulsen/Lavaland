@@ -4,7 +4,7 @@
 import { cam, P } from '../state/game.js';
 import { inGrid } from '../core/world/shape.js';
 import { grid } from '../state/world.js';
-import { GX, CELL, TOP, LAVA, FIRE, WATER, ICE, WOOD, SNOW, MAX_LAVA, MAX_WATER, EARTH } from '../core/world/const.js';
+import { GX, CELL, TOP, LAVA, FIRE, WATER, ICE, WOOD, SNOW, MAX_LAVA, MAX_WATER, EARTH, FUSE } from '../core/world/const.js';
 import { lifeS, lavaCount, waterCount } from '../state/sim.js';
 import { ST } from '../state/facade.js';
 
@@ -75,6 +75,7 @@ export function paintDoWith(PT,wx,wy,cx,cy){
   else if(ST.tool==='earth') discWith(PT,cx,cy,1.7,EARTH);
   else if(ST.tool==='ice') discWith(PT,cx,cy,2.3,ICE);
   else if(ST.tool==='snow') discWith(PT,cx,cy,2.3,SNOW);
+  else if(ST.tool==='fuse'){ if(inGrid(cx,cy)&&grid[cy*GX+cx]===0) grid[cy*GX+cx]=FUSE; }
   else if(ST.tool==='blocks') PT.fillBlock(cx>>2,cy>>2);
   else if(ST.tool==='erase') eraseWith(PT,wx,wy);
 }
@@ -85,7 +86,8 @@ export function paintStepWith(PT){
   if(PT.HANDT[ST.tool]){ PT.pointers.forEach(/** @param {any} p */ function(p){ const w=toWorldWith(PT,p.x,p.y); if(Math.hypot(w[0]-P.x,w[1]-P.y+20)<95) PT.handDig(w[0],w[1]); }); return; }
   PT.pointers.forEach(/** @param {any} p */ function(p){
     const w=toWorldWith(PT,p.x,p.y);
-    if(ST.tool==='tnt'||ST.tool==='mega'){ if(!p.has){ p.has=true; PT.dropBomb(w[0],w[1],ST.tool==='mega'); } return; }
+    if(ST.tool==='tnt'||ST.tool==='mega'||ST.tool==='ultra'){ if(!p.has){ p.has=true; PT.dropBomb(w[0],w[1],ST.tool==='ultra'?2:ST.tool==='mega'); } return; }
+    if(ST.tool==='powder'){ if(!p.has){ p.has=true; PT.dropBarrel(w[0],w[1]); } return; }
     if(ST.tool==='ball'||ST.tool==='fw'){ if(!p.has||PT.time-p.bt>(ST.tool==='ball'?.28:.4)){ p.has=true; p.bt=PT.time; if(ST.tool==='ball') PT.throwBall(w[0],w[1]); else PT.firework(w[0],w[1]); } return; }
     if(ST.tool==='man'){ if(!p.has){ p.has=true; PT.addMan(w[0]); } return; }
     if(p.has){

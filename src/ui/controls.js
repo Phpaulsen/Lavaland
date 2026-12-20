@@ -8,6 +8,18 @@ import { hero, keys } from '../state/game.js';
 /** @param {Port} CT */
 export function hudLootWith(CT){
   CT.$('tnt-n').textContent=String(hero.tnt); CT.$('tnt-n').hidden=hero.tnt<=0;
+  /* Riesenbomben aus Sprengkammern (ui/spreng.js). */
+  const m=CT.$('mega-n'), b=CT.$('boom-n'), n=String(hero.mg|0);
+  if(m){ m.textContent=n; m.hidden=!(hero.mg>0); }
+  if(b){ b.textContent=n; b.hidden=!(hero.mg>0); }
+  /* Sprengkasten: Fass und Lunte erst, wenn sie in einer gelösten Sprengkammer vorkamen. */
+  const spr=hero.spr||'', f=CT.$('tool-fuse'), p=CT.$('tool-powder');
+  if(f) f.hidden=spr.indexOf('-')<0;
+  if(p) p.hidden=spr.indexOf('P')<0;
+  /* Megabombe: Karte erst nach Kammer 12 (M), Zahl aus hero.ub. */
+  const u=CT.$('tool-ultra'), un=CT.$('ultra-n');
+  if(u) u.hidden=spr.indexOf('M')<0;
+  if(un){ un.textContent=String(hero.ub|0); un.hidden=!(hero.ub>0); }
 }
 /** @param {Port} CT @param {any} inner */
 export function svg24With(CT,inner){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+inner+'</svg>'; }
