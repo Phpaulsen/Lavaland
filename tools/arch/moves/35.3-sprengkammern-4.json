@@ -14,7 +14,8 @@
     "uiBindWith",
     "hudLootWith",
     "parRenderWith",
-    "runKammer"
+    "runKammer",
+    "SKON"
   ],
   "removed": [],
   "added": [
