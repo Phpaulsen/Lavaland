@@ -382,6 +382,8 @@ Danach folgt der Schluss als 29g. Ports zwischen Modulen aufzulösen ist dort Um
 
 **Umgesetzt B4 (moves.json pr 34):** Zustand rund um den Helden (`quest`, `qShown`, `qDoneT`, `bannerT`, `handT`, `handHint`, `heliLoad`, `nearF`, `nearD`, `nearT`, `mkShown`) unverändert nach `state/hero.js`, alle über die Fassade `ST`. Absicherung wie B1.
 
+**Umgesetzt B5 (moves.json pr 35):** Welt-Zustand (`SEED`, `genF`, `OLD_N`, `OLD_END`, `cutX`, `MATS`, `MACH`, `ZDEC`, `SPACE`, `VAULTS`, `fogDirty`, `fogT`) unverändert nach `state/worldmeta.js`, alle über die Fassade `ST`; das Weltobjekt `WD` liest sie über `ST`. Messung vor und nach dem Umzug. Absicherung wie B1.
+
 ### PR 29g: Schluss
 
 - `legacy.js` ist leer und gelöscht. `G` ist leer und gelöscht. Testzugang ist die benannte API `window.__lv` im Testbuild, kein `eval`.
