@@ -103,6 +103,7 @@ Wurzel: `index.html` (gebaut, nicht im Repo), `sw.js` (Offline-Cache, Version `C
 | `src/ui/parent.js` | Elternansicht: Schranke, Auswertung des Spielprotokolls, Schulstand, Neuigkeiten, Speicher, Fehler, Stimme, Übungsblatt, Rechentafel-Balken. |
 | `src/ui/puzzles.js` | Rätselrahmen und Rätsel auf dem Bildschirm: Öffnen, Zeichnen, Antippen, Tipps, Ansagen, Gewinnen. |
 | `src/ui/rohrwand.js` | Rohrwand im Nah-Modus (Backlog-Idee 6, Schritte 3 und 4) |
+| `src/ui/spreng.js` | Sprengkammer im Nah-Modus (Backlog-Idee 7, Schritt 4) |
 | `tools/arch/analyze.mjs` | Ist-Analyse von index.html: Sektionen, Top-Level-Namen, wer welchen Namen liest/schreibt/aufruft, Zyklen, große Funktionen, DOM/Canvas/Speicher-Mischung, Zugriffe der Tests auf … |
 | `tools/arch/codemod.mjs` | Umschreiben über den AST: Bezüge auf Top-Level-Namen x werden zu F.x (Übergangsfassade, ADR 0001 Punkt 9). |
 | `tools/arch/deps.mjs` | Prüft die Schichtregeln aus docs/architecture/target.md Abschnitt 3 auf dem esbuild-Metafile (dieselbe Sicht wie der Bundler). |
@@ -163,8 +164,8 @@ Zeile importiert Spalte: Zahl = Importe heute, · = erlaubt und ungenutzt, leer 
 | **audio** | · |  |  |  | · |  |  |  |  |  |
 | **systems** | 32 | 60 |  |  | 15 | 3 |  |  |  |  |
 | **render** | 12 | 18 |  |  |  |  | · |  |  |  |
-| **ui** | 15 | 22 |  |  | 8 |  | · | 2 |  |  |
-| **app** | 22 | 17 | 7 | 1 | 2 | 22 | 7 | 17 | 1 |  |
+| **ui** | 17 | 24 |  |  | 9 |  | · | 2 |  |  |
+| **app** | 22 | 17 | 7 | 1 | 2 | 22 | 7 | 18 | 1 |  |
 | **testing** | · | · | · | · | · | · | · | · | · | · |
 | **main** | · | · | · | · | · | · | · | · | 1 | · |
 <!-- /doc.mjs -->
@@ -218,7 +219,7 @@ Erzeugt aus den Exporten. `export let` ist Zustand, den das Modul besitzt und nu
 - `src/core/world/shape.js`: Reine Formen der Welt: Schneeberg, Rauschen, Ellipse, Land-Arten und ihre Höhen.
   Funktionen: `msurf`, `vnoise`, `inGrid`, `ellipse`, `sm`, `colOf`, `hBio`, `craters`, `roomY`, `vFloor`. Werte: `SNX`, `SL0`, `PEAK`, `BACK`, `BEND`, `MH`, `SNB`, `CHX`, `CAVE`, `SNC0`, `SNC1`, `PX0`, `PM`, `PMC`, `LANDX`, `PADH`, `BT`, `WSX`, `LIFTX`, `SEA_T`, `SEA_L`, `SEA_B`, `HOUSE`, `FH`.
 - `src/core/world/spreng.js`: Sprengkammern (Backlog-Idee 7, Schritt 2): die 12 Kammern als Zeichenketten und ein Löser auf Kachelebene.
-  Funktionen: `parseKammer`, `runKammer`, `solveKammer`, `skCands`, `skDepth`, `skPlan`. Werte: `T`, `CH`, `RPOW`, `RRIESE`, `KAMMERN`, `SKM`.
+  Funktionen: `parseKammer`, `skSim`, `skLeft`, `runKammer`, `solveKammer`, `skCands`, `skDepth`, `skPlan`. Werte: `T`, `CH`, `RPOW`, `RRIESE`, `KAMMERN`, `SKM`.
 - `src/core/world/track.js`: Schienen: Punkt und Richtung auf einer Bahn.
   Funktionen: `trackAt`. Werte: `Q`.
 
@@ -367,6 +368,8 @@ Erzeugt aus den Exporten. `export let` ist Zustand, den das Modul besitzt und nu
   Funktionen: `tokWith`, `pzLaterWith`, `pzClearWith`, `pzCellWith`, `pzOpenWith`, `pzDrawWith`, `pzCloseWith`, `pzHintMaxWith`, `pzHintUiWith`, `pzFailWith`, `pzRevealWith`, `pzWinWith`, `tkHtmlWith`, `drMusterWith`, `acMusterWith`, `hiMusterWith`, `syMusterWith`, `stSideWith`, `drSternWith`, `stLineWith`, `acSternWith`, `hiSternWith`, `sySternWith`, `spWantWith`, `spGridWith`, `drSpiegelWith`, `spDoneWith`, `acSpiegelWith`, `hiSpiegelWith`, `sySpiegelWith`, `drRoboWith`, `acRoboWith`, `rbRunWith`, `hiRoboWith`, `syRoboWith`, `wgDiffWith`, `wgWWith`, `drWaageWith`, `poWaageWith`, `acWaageWith`, `hiWaageWith`, `syWaageWith`, `drRohreWith`, `rhPaintWith`, `acRohreWith`, `hiRohreWith`, `syRohreWith`, `pzBindWith`.
 - `src/ui/rohrwand.js`: Rohrwand im Nah-Modus (Backlog-Idee 6, Schritte 3 und 4)
   Funktionen: `rwHas`, `rwUiTickWith`, `rwTapWith`, `rwHintWith`, `rwDrawWith`, `rwCalmWith`, `rwNah`. Werte: `RWT`, `RWZ`. Zustand (`export let`): `rwc`.
+- `src/ui/spreng.js`: Sprengkammer im Nah-Modus (Backlog-Idee 7, Schritt 4)
+  Funktionen: `skGeo`, `skUiTickWith`, `skTapWith`, `skDrawWith`, `skNah`, `skSolved`. Werte: `SKT`, `SKSTEP`, `SKWAIT`, `SKZ`. Zustand (`export let`): `skc`.
 
 #### app
 

@@ -147,11 +147,17 @@ export function parseKammer(k){
 }
 
 /**
- * Kette ablaufen lassen. place[j] = Feldziffer (1…) für Teil j aus k.parts.
- * @param {Kammer} k @param {number[]} place
- * @returns {{ok: boolean, steps: number, booms: number, t: Uint8Array}}
+ * @typedef {{p: number, R: number, big: boolean}} SkBoom eine Explosion: Kachel, Radius in Kacheln, Riesenbombe?
+ * @typedef {{fire: number[], booms: SkBoom[], live: boolean}} SkStep was in einem Schritt passiert ist (für die Anzeige im Nah-Modus)
+ * @typedef {{w: number, h: number, t: Uint8Array, slots: number[], burn: Map<number, number>, steps: number, booms: number, done: boolean, step: () => SkStep}} SkSim
  */
-export function runKammer(k,place){
+/**
+ * Kette zum schrittweisen Ablaufen vorbereiten. place[j] = Feldziffer (1…) für Teil j aus k.parts.
+ * Der Nah-Modus (ui/spreng.js) ruft step() im Takt auf und zeichnet t; runKammer ruft es bis zum Ende. Kein Zufall.
+ * @param {Kammer} k @param {number[]} place
+ * @returns {SkSim}
+ */
+export function skSim(k,place){
   const P=parseKammer(k), w=P.w, h=P.h, t=P.t;
   place.forEach(function(d,j){ t[P.slots[d-1]]=CH[k.parts[j]]; });
   /** @type {Map<number, number>} */
@@ -172,13 +178,14 @@ export function runKammer(k,place){
       }
     }
   };
-  let booms=0;
-  const blast=/** @param {number[]} q */ function(q){
+  /** @param {number[]} q @param {SkBoom[]} out */
+  const blast=function(q,out){
     while(q.length){
       const p=/** @type {number} */ (q.shift()), c=t[p];
       if(c!==T.POW&&c!==T.RIESE) continue;
-      booms++; t[p]=T.E;
+      S.booms++; t[p]=T.E;
       const R=c===T.RIESE?RRIESE:RPOW, px=p%w, py=(p/w)|0;
+      out.push({p,R,big:c===T.RIESE});
       for(let y=Math.max(0,Math.floor(py-R));y<=Math.min(h-1,Math.ceil(py+R));y++) for(let x=Math.max(0,Math.floor(px-R));x<=Math.min(w-1,Math.ceil(px+R));x++){
         if((x-px)*(x-px)+(y-py)*(y-py)>R*R) continue;
         const i=y*w+x, m=t[i];
@@ -187,9 +194,11 @@ export function runKammer(k,place){
       }
     }
   };
-  settle();
-  let steps=0;
-  for(;steps<300;steps++){
+  /** @type {SkSim} */
+  const S={w,h,t,slots:P.slots,burn,steps:0,booms:0,done:false,step:function(){
+    /** @type {SkStep} */
+    const o={fire:[],booms:[],live:false};
+    if(S.done) return o;
     const src=[];
     for(let i=0;i<w*h;i++) if(t[i]===T.ZUND||t[i]===T.LAVA) src.push(i);
     for(const i of burn.keys()) src.push(i);
@@ -202,10 +211,27 @@ export function runKammer(k,place){
     let live=ign.length+q.length;
     for(const [i,r] of [...burn]){ if(r<=1){ burn.delete(i); t[i]=T.E; } else burn.set(i,r-1); live++; }
     for(const n of ign) if(t[n]===T.FUSE||t[n]===T.WOOD) burn.set(n,BURNT[t[n]]);
-    blast(q); settle();
-    if(!live) break;
-  }
-  return {ok:!t.some(function(c){ return c===T.CRACK; }), steps, booms, t};
+    blast(q,o.booms); settle();
+    o.fire=[...burn.keys()]; o.live=live>0;
+    if(live) S.steps++; else S.done=true;
+    if(S.steps>=300) S.done=true;
+    return o;
+  }};
+  settle();
+  return S;
+}
+/** Steht noch Sprengfels? @param {Uint8Array} t @returns {boolean} */
+export function skLeft(t){ return t.some(function(c){ return c===T.CRACK; }); }
+
+/**
+ * Kette ganz ablaufen lassen. place[j] = Feldziffer (1…) für Teil j aus k.parts.
+ * @param {Kammer} k @param {number[]} place
+ * @returns {{ok: boolean, steps: number, booms: number, t: Uint8Array}}
+ */
+export function runKammer(k,place){
+  const S=skSim(k,place);
+  while(!S.done) S.step();
+  return {ok:!skLeft(S.t), steps:S.steps, booms:S.booms, t:S.t};
 }
 
 /**
