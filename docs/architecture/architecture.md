@@ -176,7 +176,7 @@ Bewusste Abweichungen vom Zielbild (`target.md`), alle mit Entscheidung:
 - **Zellautomat in `state/sim.js`, nicht in `core/`** (ADR 0001 Punkt 17): Über ein Weltobjekt verdoppelte sich `step`. Das Modul besitzt den Fensterzustand und nutzt `Math.random`.
 - **Weltgenerierung in `core/world/gen.js` mit Weltobjekt `WD`** (ADR 0001 Punkt 16), gemessen ohne Verlust.
 - **Fassade `ST`** (`state/facade.js`, ADR 0001 Punkt 9, Name `ST` statt `G`, weil `G` die Schwerkraft ist): get/set für Namen, die mehrere Module neu zuweisen. Heiße Schleifen lesen nie über `ST` oder Getter, ohne vorher zu messen.
-- **Zustand in `wire()`** (Entscheidung 9.11.2026, Endzustand A): Was noch in `app/wire.js` steht, zieht in Aufräum-PRs je Bereich nach `state/` (`migration-plan.md`, „Später (B)“). Bis dahin hat `app/wire.js` `@ts-nocheck`; alle anderen Module prüft `tsc --checkJs`.
+- **Zustand in `wire()`** (Entscheidung 9.11.2026, Endzustand A): Was noch in `app/wire.js` steht, zieht in Aufräum-PRs je Bereich nach `state/` (`migration-plan.md`, „Später (B)“). Umgesetzt im Dezember 2026 (B1–B7): Lernkern, Rätsel, Sitzung, Held und Welt liegen in `state/`, Ports reichen keine Fassadennamen mehr weiter, und `tsc --checkJs` prüft auch `app/wire.js` (Parameter dort meist `any` per JSDoc).
 
 ## 4. Module
 
