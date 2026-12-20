@@ -31,7 +31,9 @@ export function renderFogWith(LM){
   const a=LM.fogArr(), cv=LM.$('map-c'), S=4, c0=Math.floor(LM.RC0/LM.FGT), c1=Math.min(LM.FGW-1,Math.floor(LM.RC1/LM.FGT)), w=c1-c0+1, dpr=Math.min(2,window.devicePixelRatio||1);
   /* Nur so tief zeigen, wie schon erkundet ist, plus ein Stück Dunkel darunter. */
   let deep=0; for(let ty=LM.FGH-1;ty>0&&!deep;ty--) for(let tx=c0;tx<=c1;tx++) if(LM.fogHas(a,tx,ty)){ deep=ty; break; }
-  const FH=Math.min(LM.FGH,Math.max(16,deep+5));
+  /* Die nächste ungelöste Sprengkammer steht immer auf der Karte, auch im Dunkel (Entscheidung 20.12.): Sonst findet man sie nur durch Zufall. */
+  const sn=LM.skNext(), sy=sn?LM.fRow(sn.y):0;
+  const FH=Math.min(LM.FGH,Math.max(16,deep+5,sy+3));
   cv.width=w*S*dpr; cv.height=FH*S*dpr; cv.style.width=(w*S)+'px'; cv.style.height=(FH*S)+'px';
   const g=cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.fillStyle='#151522'; g.fillRect(0,0,w*S,FH*S);
   for(let tx=c0;tx<=c1;tx++){
@@ -48,6 +50,7 @@ export function renderFogWith(LM){
   for(const m of LM.MACH) if(!ST.pzGot[m.id]&&!m.gone&&m.y===m.y) mark(m.x,m.y-20,'⚙️');
   for(const v of LM.VAULTS) if(LM.doorShut(v)) mark(v.x,v.fy-20,'🚪');
   for(const m of LM.marks()) mark(m[0],m[1]-14,'🔆');
+  if(sn){ const tx=Math.floor(sn.x/CELL/LM.FGT); if(tx>=c0&&tx<=c1){ const x=(tx-c0+.5)*S, y=sy*S+S/2; g.fillStyle='#ffd23f55'; g.beginPath(); g.arc(x,y,9,0,TAU); g.fill(); g.fillStyle='#fff'; g.font='15px sans-serif'; g.fillText('💣',x,y); g.font='12px sans-serif'; } }
   if(!LM.realm) mark(WSX,LM.ground(WSX)-30,'🏠'); else mark(LANDX,LM.ground(LANDX)-30,'🚀');
   const px=(P.x/CELL/LM.FGT-c0)*S, py=clamp((P.y-TOP)/CELL/LM.FGT,0,FH)*S;
   g.fillStyle='#ff3b3b'; g.strokeStyle='#fff'; g.lineWidth=2; g.beginPath(); g.arc(px,py,5,0,TAU); g.fill(); g.stroke();

@@ -15,7 +15,7 @@ import { mkWaageWith } from '../core/puzzles/waage.js';
 import { rhFlow, rhDone, mkRohreWith } from '../core/puzzles/rohre.js';
 import { rwBuildWith, rohrWith, rwRand, rwSolvedWith, rwDoorAt } from '../systems/rohrwand.js';
 import { rw } from '../state/rohrwand.js';
-import { sprengWith, skBuildWith, SKON } from '../systems/spreng.js';
+import { sprengWith, skBuildWith, skNextWith, SKON } from '../systems/spreng.js';
 import { sk } from '../state/spreng.js';
 import { skPlan } from '../core/world/spreng.js';
 import { rwUiTickWith, rwTapWith, rwHintWith, rwDrawWith, rwNah, rwHas, rwCalmWith } from '../ui/rohrwand.js';
@@ -1470,6 +1470,7 @@ const LM={
   get MACH(){ return ST.MACH; },
   get VAULTS(){ return ST.VAULTS; },
   get realm(){ return realm; },
+  skNext,
   get EGGSVG(){ return EGGSVG; },
   get WEAR(){ return WEAR; },
   get PETS(){ return PETS; },
@@ -2559,6 +2560,7 @@ const SK={
 };
 for(const s of sprengWith(SK)) register(s.name,s.tick);
 function skBuild(/** @type {number} */ k){ return skBuildWith(SK,k); }
+function skNext(){ return SKON.on&&!realm?skNextWith(SK):null; }
 /* Sprengkammer im Nah-Modus (ui/spreng.js): Zoom, Teile legen, Zünden, Lohn. */
 const SQ={
   get LOG(){ return LOG; }, get realm(){ return realm; },

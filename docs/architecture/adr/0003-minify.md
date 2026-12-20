@@ -24,3 +24,9 @@ Status: entschieden (18.12.2026, Maintainer). Ändert `target.md` (esbuild-Optio
 - Prod- und Testbuild unterscheiden sich jetzt auch in der Form. `tests/prod.mjs` ist der Test, der das ausgelieferte Bundle startet; er bleibt Pflicht in der CI.
 - Zeilennummern in Fehlermeldungen aus dem Produktionsbuild sind wenig aussagekräftig (fast alles steht in wenigen Zeilen). Funktionsnamen im Stack bleiben erhalten.
 - Diffs von `index.html` sind unlesbar; sie waren schon zugeklappt (ADR 0002).
+
+## Nachtrag 20.12.2026: Budget 536 KB roh
+
+- Nach Sprengkammern und Megabombe war das Budget voll (542 716 von 542 720 B). Für die Megabombe wurden dafür Sprachtexte gekürzt.
+- Der Maintainer stellt klar: Das Budget ist keine technische Grenze, sondern eine Bremse gegen stilles Wachstum. Wenn ein Feature nicht hineinpasst, entscheidet er jedes Mal selbst, ob das Budget steigt oder ob etwas anderes gestrichen wird. Gekürzt wird nicht von selbst.
+- Entschieden für die Markierung der Sprengkammern auf der Karte: **anheben auf 536 KB roh**, gzip bleibt bei 178 KB. Die gekürzten Sprachtexte kommen zurück. Stand danach laut `tests/static.mjs`: 531 KB roh, 177 KB gzip.

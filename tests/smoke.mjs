@@ -634,6 +634,17 @@ test('Megabombe: frei nach Kammer 12, gebaut aus 2 Meistersteinen, nur aus dem V
   await ev("delete hero.spr; delete hero.ub; hero.mat.ms=0; hudLoot(); ST.energy=MAXE; parts.length=0"); await page.waitForTimeout(800);
 });
 
+test('Karte zeigt die nächste ungelöste Sprengkammer, auch im Dunkel', async ({ ev }) => {
+  const r = await ev(`(function(){ const old=Object.assign({},sk); for(const k in sk) delete sk[k];
+    const a=skNext(); sk[0]={cx:a?Math.floor(a.x/CELL):0,cy:300,s:1,st:1}; sk[1]={no:1}; const b=skNext();
+    renderFog(); const h=+$('map-c').style.height.replace('px',''), sy=b?fRow(b.y):0;
+    for(const k in sk) delete sk[k]; Object.assign(sk,old);
+    return a&&b&&{a:a.k,ay:Math.round((a.y-ground(a.x))/CELL),b:b.k,fits:h>=sy*4}; })()`);
+  if (!r || r.a !== 0 || r.b !== 2) throw new Error('falsche Kammer markiert: ' + JSON.stringify(r));
+  if (!(r.ay > 60)) throw new Error('Markierung nicht in der Tiefe: ' + JSON.stringify(r));
+  if (!r.fits) throw new Error('Karte reicht nicht bis zur Markierung: ' + JSON.stringify(r));
+});
+
 test('Schutz wird in der Werkstatt gebaut', async ({ ev }) => {
   await ev("OVS.forEach(o=>o.hidden=true); ST.paused=false; setMode('walk'); hero.up.heat=0; hero.mat.zr=9; P.x=WSX; P.y=ground(WSX); P.on=true");
   await ev("openLab(); $('lab-rcp').querySelector('[data-mk=\"hs\"]').click()");

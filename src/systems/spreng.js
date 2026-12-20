@@ -80,6 +80,21 @@ export function skRand(seed,k){ return rng(Math.imul(seed|0,0x2f6b)+k*7919+0x5b1
 function skRow(SK,k,cx){ return Math.floor((SK.surfaceY((cx+.5)*CELL)-TOP)/CELL)+skDepth(k); }
 
 /**
+ * Wo liegt die nächste ungelöste Kammer? Für die Markierung auf der Karte (Entscheidung 20.12.). Eingebaut: an der Tür;
+ * noch nicht eingebaut: der erste Kandidat ohne Höhenausgleich, den der Einbau meist auch nimmt. Alle gelöst: null.
+ * @param {Port} SK @returns {{x:number,y:number,k:number}|null}
+ */
+export function skNextWith(SK){
+  for(let k=0;k<SKM.N;k++){
+    const o=sk[k];
+    if(o&&(o.no||o.st)) continue;
+    if(o) return {x:(o.cx+.5)*CELL,y:TOP+o.cy*CELL,k};
+    const c=skCands(skRand(SK.SEED,k))[0];
+    return {x:(c.cx+.5)*CELL,y:TOP+skRow(SK,k,c.cx)*CELL,k};
+  }
+  return null;
+}
+/**
  * Versucht den Einbau von Ort k. Ergebnis: der Ort, null (kein Platz, endgültig) oder 'wait' (der Held steht im Weg).
  * Nur in schon erzeugten Spalten, nie über harte Schichten, Glutstein oder Grundgestein (auch keine Rohrwand), nur wo der Held laut Nebelkarte nie war und nichts liegt.
  * @param {Port} SK Port: SEED, genF, surfaceY und alles, was blocked() aus systems/rohrwand.js braucht
