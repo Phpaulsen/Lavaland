@@ -258,8 +258,8 @@ export function solveKammer(k){
 
 /* ---------- Schritt 3: Orte in der Welt ---------- */
 /** Maße einer Sprengkammer in Zellen. W×H Rätselraum (16×8 Kacheln), V Vorraum für den Helden, D Trennwand, FR Rahmen, DH Türhöhe.
- * N Kammerorte, Tiefe des ersten unter der Oberfläche (D0) und Abstand nach unten (DD), Spalten, zwischen denen die Orte liegen (X0…X1). */
-export const SKM={W:48,H:24,V:14,D:2,FR:3,DH:7,N:12,D0:40,DD:45,X0:120,X1:1100,TRY:6};
+ * N Kammerorte, Tiefe des ersten unter der Oberfläche (D0, so tief, dass man ihn von oben nicht sieht) und Abstand nach unten (DD), Spalten, zwischen denen die Orte liegen (X0…X1). */
+export const SKM={W:48,H:24,V:14,D:2,FR:3,DH:7,N:12,D0:100,DD:40,X0:120,X1:1100,TRY:12};
 
 /** @typedef {{cx: number, cy: number, s: number}} SkSpot  linke bzw. rechte Außenkante des Vorraums (s +1: Tür links, Raum rechts), Bodenzeile
  * @typedef {{cells: number[], x0: number, x1: number, y0: number, y1: number, room: {x0: number, y0: number}, door: {x: number, y: number}}} SkPlan */
