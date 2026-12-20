@@ -384,6 +384,8 @@ Danach folgt der Schluss als 29g. Ports zwischen Modulen aufzulösen ist dort Um
 
 **Umgesetzt B5 (moves.json pr 35):** Welt-Zustand (`SEED`, `genF`, `OLD_N`, `OLD_END`, `cutX`, `MATS`, `MACH`, `ZDEC`, `SPACE`, `VAULTS`, `fogDirty`, `fogT`) unverändert nach `state/worldmeta.js`, alle über die Fassade `ST`; das Weltobjekt `WD` liest sie über `ST`. Messung vor und nach dem Umzug. Absicherung wie B1.
 
+**Umgesetzt B6 (moves 35.7, Ports verkleinern):** Port-Einträge in `app/wire.js`, die nur an die Fassade weiterreichten (`get x(){ return ST.x; }`, `set x(v){ ST.x=v; }`), sind aus 34 Ports entfernt; die Module lesen und schreiben `ST.x` direkt. Werkzeug `tools/arch/reroute.mjs`, Nachweis über die neue movecheck-Umschreibung `reroute` (`QZ.x` → `ST.x`). Ausgenommen sind Ports, deren Module `state/` nicht importieren dürfen (`WD`, `WG` für `core/`, `AP` für `audio/`, `LP` für `log/`) sowie `RWP`. Bundle −3,4 KB.
+
 ### PR 29g: Schluss
 
 - `legacy.js` ist leer und gelöscht. `G` ist leer und gelöscht. Testzugang ist die benannte API `window.__lv` im Testbuild, kein `eval`.

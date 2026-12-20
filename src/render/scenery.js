@@ -114,12 +114,12 @@ export function drawDarkWith(SC,ctx){
   };
   hole(P.x,P.y-20,[135,195,275,400][hero.lp|0]+SC.JAR.length*32,1);
   const vw=SC.W/SC.S+200, vh=SC.H/SC.S+200;
-  for(const m of SC.MATS) if(!ST.matGot[m.id]&&SC.MATON[m.k]&&Math.abs(m.x-cam.x)<vw&&Math.abs(m.y-cam.y)<vh) hole(m.x,m.y,46,.75);
-  for(const m of SC.MACH) if(m.y===m.y&&Math.abs(m.x-cam.x)<vw&&Math.abs(m.y-cam.y)<vh) hole(m.x,m.y-30,90,.9);
-  for(const v of SC.VAULTS) if(Math.abs(v.x-cam.x)<vw&&Math.abs(v.y-cam.y)<vh) hole(v.x-v.rx-8,v.fy-28,70,.85);
+  for(const m of ST.MATS) if(!ST.matGot[m.id]&&SC.MATON[m.k]&&Math.abs(m.x-cam.x)<vw&&Math.abs(m.y-cam.y)<vh) hole(m.x,m.y,46,.75);
+  for(const m of ST.MACH) if(m.y===m.y&&Math.abs(m.x-cam.x)<vw&&Math.abs(m.y-cam.y)<vh) hole(m.x,m.y-30,90,.9);
+  for(const v of ST.VAULTS) if(Math.abs(v.x-cam.x)<vw&&Math.abs(v.y-cam.y)<vh) hole(v.x-v.rx-8,v.fy-28,70,.85);
   for(const m of SC.marks()) if(Math.abs(m[0]-cam.x)<vw&&Math.abs(m[1]-cam.y)<vh) hole(m[0],m[1]-14,150,.9);
   for(const p of ST.PADS) if(p.y>900&&Math.abs(p.x-cam.x)<vw&&Math.abs(p.y-cam.y)<vh) hole(p.x,p.y,80,.8);
-  for(const d of SC.ZDEC) if(d.k==='cry'&&Math.abs(d.x-cam.x)<vw&&Math.abs(d.y-cam.y)<vh) hole(d.x,d.y-20,100,.8);
+  for(const d of ST.ZDEC) if(d.k==='cry'&&Math.abs(d.x-cam.x)<vw&&Math.abs(d.y-cam.y)<vh) hole(d.x,d.y-20,100,.8);
   if(Math.abs(LIFTX-cam.x)<vw) for(let k=1;k<SC.ZN.length;k++) if(Math.abs(SC.ZN[k].y-cam.y)<vh) hole(LIFTX,SC.ZN[k].y-30,150,.95);
   ctx.save(); ctx.setTransform(SC.DPR,0,0,SC.DPR,0,0); ctx.imageSmoothingEnabled=true;
   ctx.drawImage(SC.dkc,0,0,w,h,0,0,SC.W,SC.H);

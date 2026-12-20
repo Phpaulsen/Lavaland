@@ -28,13 +28,13 @@ export function fogArrWith(ZO){
   return a;
 }
 /** @param {Port} ZO @param {any} a @param {any} tx @param {any} ty */
-export function fogSetWith(ZO,a,tx,ty){ if(tx<0||ty<0||tx>=ZO.FGW||ty>=ZO.FGH) return; const i=ty*ZO.FGW+tx; if(!(a[i>>3]&(1<<(i&7)))){ a[i>>3]|=1<<(i&7); ZO.fogDirty=true; } }
+export function fogSetWith(ZO,a,tx,ty){ if(tx<0||ty<0||tx>=ZO.FGW||ty>=ZO.FGH) return; const i=ty*ZO.FGW+tx; if(!(a[i>>3]&(1<<(i&7)))){ a[i>>3]|=1<<(i&7); ST.fogDirty=true; } }
 /** @param {Port} ZO @param {any} a @param {any} tx @param {any} ty */
 export function fogHasWith(ZO,a,tx,ty){ const i=ty*ZO.FGW+tx; return !!(a[i>>3]&(1<<(i&7))); }
 /* Alte Spielstände: Oberfläche entdeckter Länder und der Aufzugschacht bis zur erreichten Zone sind schon bekannt. */
 /** @param {Port} ZO @param {any} a */
 export function fogSeedWith(ZO,a){
-  const c0=Math.floor(RC0/ZO.FGT), c1=Math.min(ZO.FGW-1,Math.floor(Math.min(RC1,ZO.genF)/ZO.FGT));
+  const c0=Math.floor(RC0/ZO.FGT), c1=Math.min(ZO.FGW-1,Math.floor(Math.min(RC1,ST.genF)/ZO.FGT));
   for(let tx=c0;tx<=c1;tx++){
     const x=(tx+.5)*ZO.FGT*CELL, bi=bix[clamp(Math.floor(x/CELL),0,GX-1)];
     if(!realm&&!(x<BEND||(bi&&ST.seen[bi-1]))) continue;
@@ -42,11 +42,11 @@ export function fogSeedWith(ZO,a){
     const gy=fRowWith(ZO,ground(x)); for(let ty=0;ty<=gy+1;ty++) fogSetWith(ZO,a,tx,ty);
   }
   if(!realm&&hero.zn>0){ const tx=Math.floor(LIFTX/CELL/ZO.FGT), r=ZO.ZN[Math.min(hero.zn,ZO.ZN.length-1)].row; for(let ty=0;ty<=Math.floor(r/ZO.FGT)+1;ty++){ fogSetWith(ZO,a,tx,ty); fogSetWith(ZO,a,tx-1,ty); } }
-  ZO.fogDirty=true;
+  ST.fogDirty=true;
 }
 /** @param {Port} ZO */
 export function fogSaveWith(ZO){
-  if(!ZO.fogDirty||ST.frozen) return; ZO.fogDirty=false;
+  if(!ST.fogDirty||ST.frozen) return; ST.fogDirty=false;
   for(const k in ZO.FOG){ let t=''; const a=ZO.FOG[k]; for(let i=0;i<a.length;i+=4096) t+=String.fromCharCode.apply(null,a.subarray(i,i+4096)); try{ localStorage.setItem(k,btoa(t)); }catch(_){} }
 }
 /** @param {Port} ZO @param {any} g */
@@ -82,9 +82,9 @@ export function shellOkWith(ZO,i){
 /** @param {Port} ZO @param {any} v */
 export function doorColsWith(ZO,v){ return [Math.floor((v.x-v.rx-20)/CELL),Math.floor((v.x-v.rx*.55)/CELL)]; }
 /** @param {Port} ZO @param {any} v */
-export function doorShutWith(ZO,v){ const c=Math.floor((v.x-v.rx-8)/CELL); return c<ZO.genF&&grid[(vFloor(v)-3)*GX+c]===BED; }
+export function doorShutWith(ZO,v){ const c=Math.floor((v.x-v.rx-8)/CELL); return c<ST.genF&&grid[(vFloor(v)-3)*GX+c]===BED; }
 /** @param {Port} ZO */
-export function nearDoorWith(ZO){ for(const v of ZO.VAULTS) if(Math.abs(P.x-(v.x-v.rx-28))<46&&Math.abs(P.y-v.fy)<44&&doorShutWith(ZO,v)) return v; return null; }
+export function nearDoorWith(ZO){ for(const v of ST.VAULTS) if(Math.abs(P.x-(v.x-v.rx-28))<46&&Math.abs(P.y-v.fy)<44&&doorShutWith(ZO,v)) return v; return null; }
 /** @param {Port} ZO @param {any} v */
 export function doorPzWith(ZO,v){ return v.id%2?ZO.DOORPZ[(v.id>>1)%ZO.DOORPZ.length]:''; }
 /** @param {Port} ZO @param {any} v */
@@ -92,7 +92,7 @@ export function doorAskWith(ZO,v){
   if(!ZO.$('quiz').hidden||!ZO.$('pz').hidden) return;
   const pt=doorPzWith(ZO,v);
   if(pt){ ZO.pzOpen({t:pt,zb:1,quiz:true,door:v}); return; }
-  ZO.doorQ={v:v,n:0}; ZO.$('quiz-pz').hidden=true;
+  ST.doorQ={v:v,n:0}; ZO.$('quiz-pz').hidden=true;
   ZO.openQuiz(null);
   ZO.banner('🚪 ○○○',1800);
 }
@@ -116,8 +116,8 @@ export function deepRestoreWith(ZO,sv){
     if(P.y>deep) P.y=deep;
     for(const n in parked){ const o=parked[n]; if(o&&o.y>deep) o.y=deep; }
   }
-  if(sv.v===3||ZO.cutX){
-    const lim=sv.v===3?ZO.genF*CELL-300:ZO.cutX;
+  if(sv.v===3||ST.cutX){
+    const lim=sv.v===3?ST.genF*CELL-300:ST.cutX;
     if(P.x>lim){ P.x=820; P.y=surfaceY(820)-2; }
     let k=0;
     for(const n in parked){ const o=parked[n]; if(o&&o.x>lim){ o.x=560+k*46; o.y=surfaceY(o.x); o.vy=0; o.ang=0; k++; } }
@@ -143,8 +143,8 @@ export function labBadgeWith(ZO,talk){
 }
 /** @param {Port} ZO */
 export function nextMachWith(ZO){
-  let b=null, bd=1e12; const lim=(ZO.genF-8)*CELL;
-  for(const m of ZO.MACH){
+  let b=null, bd=1e12; const lim=(ST.genF-8)*CELL;
+  for(const m of ST.MACH){
     if(ST.pzGot[m.id]||m.y!==m.y||m.x>lim) continue;
     const d=Math.abs(m.x-P.x)+2.5*Math.abs(m.y-P.y);
     if(d<bd){ bd=d; b=m; }
@@ -152,7 +152,7 @@ export function nextMachWith(ZO){
   return b;
 }
 /** @param {Port} ZO */
-export function nearMachWith(ZO){ for(const m of ZO.MACH) if(m.y===m.y&&Math.abs(P.x-m.x)<34&&Math.abs(P.y-m.y)<52) return m; return null; }
+export function nearMachWith(ZO){ for(const m of ST.MACH) if(m.y===m.y&&Math.abs(P.x-m.x)<34&&Math.abs(P.y-m.y)<52) return m; return null; }
 /** @param {Port} ZO */
 export function nearCabWith(ZO){ if(Math.abs(P.x-LIFTX)>46) return -1; for(let k=0;k<ZO.ZN.length;k++) if(Math.abs(P.y-stationYWith(ZO,k))<64) return k; return -1; }
 /** @param {Port} ZO */
@@ -180,12 +180,12 @@ export function deepTapWith(ZO,wx,wy){
     if(Math.hypot(P.x-LIFTX,P.y-y)<190) ZO.openMine(); else ZO.say('','Geh erst zum Aufzug hin.');
     return true;
   }
-  for(const v of ZO.VAULTS){
+  for(const v of ST.VAULTS){
     if(Math.abs(wx-(v.x-v.rx-8))>26||wy<v.fy-56||wy>v.fy+4||!doorShutWith(ZO,v)) continue;
     if(Math.hypot(P.x-v.x+v.rx,P.y-v.fy)<200) doorAskWith(ZO,v); else ZO.say('','Geh erst näher an die Tür heran.');
     return true;
   }
-  for(const m of ZO.MACH){
+  for(const m of ST.MACH){
     if(m.y!==m.y||Math.abs(wx-m.x)>28||wy<m.y-74||wy>m.y+8) continue;
     if(Math.hypot(P.x-m.x,P.y-m.y)<360) ZO.pzOpen(m); else ZO.say('','Geh erst näher an die Rätselmaschine heran.');
     return true;
@@ -199,12 +199,12 @@ export function matWhereWith(ZO,k){
   if(realm){
     /* Auf fremden Welten: zum nächsten Stück, sonst nach oben, heim zur Erde. */
     let b=null, bd=1e12;
-    if(k!=='lab') for(const m of ZO.MATS){ if(m.k!==k||ST.matGot[m.id]) continue; const d=Math.hypot(m.x-P.x,m.y-P.y); if(d<bd){ bd=d; b=m; } }
+    if(k!=='lab') for(const m of ST.MATS){ if(m.k!==k||ST.matGot[m.id]) continue; const d=Math.hypot(m.x-P.x,m.y-P.y); if(d<bd){ bd=d; b=m; } }
     return b?[b.x,b.y]:[P.x,P.y-500];
   }
   if(k==='lab') return [WSX,ground(WSX)-96];
   let b=null, bd=1e12;
-  for(const m of ZO.MATS){ if(m.k!==k||ST.matGot[m.id]) continue; const d=Math.hypot(m.x-P.x,m.y-P.y); if(d<bd){ bd=d; b=m; } }
+  for(const m of ST.MATS){ if(m.k!==k||ST.matGot[m.id]) continue; const d=Math.hypot(m.x-P.x,m.y-P.y); if(d<bd){ bd=d; b=m; } }
   return b?[b.x,b.y]:null;
 }
 /** @param {Port} ZO */

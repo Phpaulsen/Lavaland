@@ -37,18 +37,18 @@ export function findsTickWith(DP,dt){
     if(d<best){ best=d; nf=h; }
     if(d<36&&(findOpenWith(DP,h)||(h.tree>=0&&d<24))) collectWith(DP,h);
   }
-  DP.nearF=nf; DP.nearD=best;
+  ST.nearF=nf; ST.nearD=best;
   if(cellAt(P.x,P.y+3)===CORE&&!ST.found.crystal) collectWith(DP,{id:'crystal',e:'🔮',name:'den Kristall vom Erdkern',zone:'core',x:P.x,y:P.y-30,tree:-1,got:false});
-  DP.nearT-=dt;
-  if(DP.nearT<=0){
-    DP.nearT=.3;
+  ST.nearT-=dt;
+  if(ST.nearT<=0){
+    ST.nearT=.3;
     /* Spürnase: Seit die Funde in der Werkstatt liegen, leuchtet die Karte, wenn ein Fund nah ist. */
     const b=DP.$('btn-map'); b.classList.toggle('near',best<420&&best>=170); b.classList.toggle('hot',best<170);
   }
 }
 /** @param {Port} DP @param {any} dt */
 export function fogTickWith(DP,dt){
-  DP.fogT-=dt; if(DP.fogT>0) return; DP.fogT=.4;
+  ST.fogT-=dt; if(ST.fogT>0) return; ST.fogT=.4;
   const a=DP.fogArr(), tx=Math.floor(P.x/CELL/DP.FGT), ty=DP.fRow(P.y), r=1+(hero.lp|0);
   for(let dy=-r;dy<=r;dy++) for(let dx=-r-1;dx<=r+1;dx++) if(dx*dx+dy*dy<=(r+1)*(r+1)) DP.fogSet(a,tx+dx,ty+dy);
   if(P.y<DP.ground(P.x)) for(let y=0,gy=DP.fRow(DP.ground(P.x));y<=gy;y++) DP.fogSet(a,tx,y);
@@ -60,7 +60,7 @@ export function mkNearWith(DP){ const a=DP.marks(); for(let i=0;i<a.length;i++) 
 /** @param {Port} DP */
 export function mkTickWith(DP){
   const c=mkCanWith(DP), n=c?mkNearWith(DP):-1, st=c?(n>=0?'on':'off'):'';
-  if(st===DP.mkShown) return; DP.mkShown=st;
+  if(st===ST.mkShown) return; ST.mkShown=st;
   const b=DP.$('mark'); b.hidden=!c; b.classList.toggle('on',n>=0);
 }
 /** @param {Port} DP */
@@ -70,7 +70,7 @@ export function mkTapWith(DP){
   if(i>=0){ a.splice(i,1); DP.mkSave(); sfx('tick'); DP.speak('Leuchtmarke aufgehoben. Du hast noch '+(DP.MKMAX-a.length)+'.'); }
   else if(a.length>=DP.MKMAX){ tone([170],'sawtooth'); DP.speak('Alle acht Leuchtmarken sind schon gesetzt. Geh zu einer hin und heb sie auf, dann kannst du sie woanders hinstellen.'); }
   else{ a.push([Math.round(P.x),Math.round(P.y)]); DP.mkSave(); sfx('pop'); DP.spawn(5,P.x,P.y-10,0,-80,.6,2); if(a.length===1) DP.speak('Eine Leuchtmarke! Sie leuchtet im Dunkeln und steht auf der Karte. Du hast acht davon.'); }
-  DP.mkShown=null;
+  ST.mkShown=null;
 }
 /** @param {Port} DP @param {any} m */
 export function matFoundWith(DP,m){
@@ -106,7 +106,7 @@ export function finaleWith(DP,n){
 export function deepIntroWith(DP){
   if(hero.deep) return;
   hero.deep=true; DP.saveHero();
-  if(DP.quest&&!DP.quest.done&&DP.quest.type!=='find'){ hero.quest={type:'pz',goal:1,p:0}; DP.showQuest(false); }
+  if(ST.quest&&!ST.quest.done&&ST.quest.type!=='find'){ hero.quest={type:'pz',goal:1,p:0}; DP.showQuest(false); }
   DP.pulse('btn-lab');
   DP.tell([['Professor Zahnrad','Hallo! Ich bin Professor Zahnrad. Meine Werkstatt steht jetzt bei dir zu Hause.'],
     ['Professor Zahnrad','Unter der Erde geht es jetzt viel tiefer, und der Weltraum ist riesig. Aber dafür brauchst du einen besseren Bohrer und eine stärkere Rakete.'],
@@ -115,7 +115,7 @@ export function deepIntroWith(DP){
 /** @param {Port} DP @param {any} dt */
 export function deepTickWith(DP,dt){
   DP.mhT-=dt;
-  if(DP.mhT<=0){ DP.mhT=.6; const lim=(DP.genF-8)*CELL; for(const m of DP.MACH) if(m.sf&&m.x<lim) m.y=DP.surfaceY(m.x); }
+  if(DP.mhT<=0){ DP.mhT=.6; const lim=(ST.genF-8)*CELL; for(const m of ST.MACH) if(m.sf&&m.x<lim) m.y=DP.surfaceY(m.x); }
   if(P.mode!=='coaster'){
     const z=DP.zoneAt(P.x,P.y-12), R=DP.rlm();
     if(R){
@@ -128,18 +128,18 @@ export function deepTickWith(DP,dt){
   }
   const pts=[[P.x,P.y-16]];
   if(P.mode==='bagger') pts.push(DP.bucket()); else if(P.mode==='loader') pts.push(DP.scoop()); else if(P.mode==='tbm') pts.push(DP.drillHead());
-  for(const m of DP.MATS){
+  for(const m of ST.MATS){
     if(ST.matGot[m.id]||!DP.MATON[m.k]||Math.abs(m.x-P.x)>260||Math.abs(m.y-P.y)>260) continue;
     for(const q of pts) if(Math.hypot(q[0]-m.x,q[1]-m.y)<30){ matFoundWith(DP,m); break; }
   }
-  if(P.on&&P.y<-6000&&DP.SPACE.gate){
+  if(P.on&&P.y<-6000&&ST.SPACE.gate){
     for(const k of ['stn','ice','jun']){
-      const o=DP.SPACE[k];
+      const o=ST.SPACE[k];
       if(ST.orbGot[k]||Math.hypot(P.x-o.x,P.y-o.y)>o.r+40) continue;
       ST.orbGot[k]=1; DP.skyMark(k); ST.lootDirty=true; DP.confetti(P.x,P.y); jingle(); DP.banner('⭐',2400);
       DP.say('',k==='stn'?'Du bist auf der Raumstation gelandet! Ringsum schweben große Felsbrocken.':k==='ice'?'Du bist auf dem Eisplaneten gelandet!':'Du bist auf dem Blubberplaneten gelandet! Hier wohnt Blubb.');
     }
-    if(!(hero.fin&1)&&Math.hypot(P.x-DP.SPACE.gate.x,P.y-DP.SPACE.gate.y)<DP.SPACE.gate.r+40) finaleWith(DP,1);
+    if(!(hero.fin&1)&&Math.hypot(P.x-ST.SPACE.gate.x,P.y-ST.SPACE.gate.y)<ST.SPACE.gate.r+40) finaleWith(DP,1);
   }
   if(!(hero.fin&2)&&!DP.realm&&P.y>9000&&cellAt(P.x,P.y+3)===CORE) finaleWith(DP,2);
   if(!hero.deep&&performance.now()>ST.talkLock&&Math.abs(P.x-WSX)<110&&Math.abs(P.y-DP.ground(WSX))<90) deepIntroWith(DP);

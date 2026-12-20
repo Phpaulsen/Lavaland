@@ -39,7 +39,7 @@ export function chainQuestWith(QP,kind){
   return null;
 }
 /** @param {Port} QP @param {any} type @param {any} n */
-export function qEventWith(QP,type,n){ if(QP.quest&&QP.quest.type===type&&!QP.quest.done) QP.quest.p+=n; }
+export function qEventWith(QP,type,n){ if(ST.quest&&ST.quest.type===type&&!ST.quest.done) ST.quest.p+=n; }
 /** @param {Port} QP */
 export function newQuestWith(QP){
   const n=hero.qn;
@@ -84,41 +84,41 @@ export function prepFindWith(QP){
 }
 /** @param {Port} QP @param {any} talk */
 export function showQuestWith(QP,talk){
-  QP.quest=hero.quest;
-  if(QP.quest.type==='find'&&!QP.quest.prep){ QP.quest.prep=true; prepFindWith(QP); }
-  const d=QP.QDEF[QP.quest.type];
-  QP.$('q-ic').innerHTML=d.ic(QP.quest); QP.$('quest').classList.remove('done'); QP.qShown=''; renderQuestWith(QP);
-  if(talk){ QP.speak(d.say(QP.quest)); QP.pulse(d.hint(QP.quest)); QP.pulse('quest'); }
+  ST.quest=hero.quest;
+  if(ST.quest.type==='find'&&!ST.quest.prep){ ST.quest.prep=true; prepFindWith(QP); }
+  const d=QP.QDEF[ST.quest.type];
+  QP.$('q-ic').innerHTML=d.ic(ST.quest); QP.$('quest').classList.remove('done'); ST.qShown=''; renderQuestWith(QP);
+  if(talk){ QP.speak(d.say(ST.quest)); QP.pulse(d.hint(ST.quest)); QP.pulse('quest'); }
 }
 /** @param {Port} QP */
 export function renderQuestWith(QP){
-  if(!QP.quest) return;
-  const v=Math.min(QP.quest.goal,Math.max(0,Math.floor(QP.quest.p))), txt=v+'/'+QP.quest.goal;
-  if(txt===QP.qShown) return;
-  QP.qShown=txt;
-  QP.$('q-txt').textContent=QP.quest.goal>1?txt:''; QP.$('q-bar').style.width=Math.round(v/QP.quest.goal*100)+'%';
+  if(!ST.quest) return;
+  const v=Math.min(ST.quest.goal,Math.max(0,Math.floor(ST.quest.p))), txt=v+'/'+ST.quest.goal;
+  if(txt===ST.qShown) return;
+  ST.qShown=txt;
+  QP.$('q-txt').textContent=ST.quest.goal>1?txt:''; QP.$('q-bar').style.width=Math.round(v/ST.quest.goal*100)+'%';
 }
 /** @param {Port} QP @param {any} dt */
 export function questTickWith(QP,dt){
-  if(!QP.quest) return;
-  if(QP.quest.done){
-    QP.qDoneT-=dt;
-    if(QP.qDoneT<=0){ hero.quest=newQuestWith(QP); QP.saveHero(); showQuestWith(QP,true); }
+  if(!ST.quest) return;
+  if(ST.quest.done){
+    ST.qDoneT-=dt;
+    if(ST.qDoneT<=0){ hero.quest=newQuestWith(QP); QP.saveHero(); showQuestWith(QP,true); }
     return;
   }
-  const t=QP.quest.type;
-  if(t==='deep') QP.quest.p=Math.max(QP.quest.p,P.y);
-  else if(t==='high') QP.quest.p=Math.max(QP.quest.p,-P.y);
-  else if(t==='moon'){ if((P.on&&P.y<-3000&&P.mode!=='coaster')||QP.realm==='moon') QP.quest.p=1; }
-  else if(t==='drive'){ if(P.mode===QP.quest.veh&&P.on) QP.quest.p+=Math.abs(P.vx)*dt; }
-  else if(t==='ski'){ if(P.mode==='ski'&&P.on&&P.ball<=0&&QP.onSnow()) QP.quest.p+=Math.abs(P.vx)*dt; }
-  else if(t==='zone'){ if(hero.zn>=QP.quest.z) QP.quest.p=1; }
-  else if(t==='orb'){ if(skyDoneWith(QP,QP.quest.k)) QP.quest.p=1; }
-  else if(t==='make'){ if(QP.gearLv(QP.quest.g)>=QP.quest.lv) QP.quest.p=1; }
-  else if(t==='core'){ if(hero.fin&2) QP.quest.p=1; }
+  const t=ST.quest.type;
+  if(t==='deep') ST.quest.p=Math.max(ST.quest.p,P.y);
+  else if(t==='high') ST.quest.p=Math.max(ST.quest.p,-P.y);
+  else if(t==='moon'){ if((P.on&&P.y<-3000&&P.mode!=='coaster')||QP.realm==='moon') ST.quest.p=1; }
+  else if(t==='drive'){ if(P.mode===ST.quest.veh&&P.on) ST.quest.p+=Math.abs(P.vx)*dt; }
+  else if(t==='ski'){ if(P.mode==='ski'&&P.on&&P.ball<=0&&QP.onSnow()) ST.quest.p+=Math.abs(P.vx)*dt; }
+  else if(t==='zone'){ if(hero.zn>=ST.quest.z) ST.quest.p=1; }
+  else if(t==='orb'){ if(skyDoneWith(QP,ST.quest.k)) ST.quest.p=1; }
+  else if(t==='make'){ if(QP.gearLv(ST.quest.g)>=ST.quest.lv) ST.quest.p=1; }
+  else if(t==='core'){ if(hero.fin&2) ST.quest.p=1; }
   renderQuestWith(QP);
-  if(QP.quest.p>=QP.quest.goal){
-    QP.quest.done=true; QP.qDoneT=2.3; hero.qn++; ST.lootDirty=true;
+  if(ST.quest.p>=ST.quest.goal){
+    ST.quest.done=true; ST.qDoneT=2.3; hero.qn++; ST.lootDirty=true;
     QP.$('q-bar').style.width='100%'; QP.$('quest').classList.add('done');
     QP.banner('<svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke="#2f8f4a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',2100);
     QP.confetti(P.x,P.y); jingle(); QP.speak('Auftrag geschafft!'); QP.saveHero();
@@ -126,16 +126,16 @@ export function questTickWith(QP,dt){
 }
 /** @param {Port} QP */
 export function questPointWith(QP){
-  if(!QP.quest||QP.quest.done) return null;
-  if(QP.realm&&(QP.quest.type==='moon'||QP.quest.type==='ski'||QP.quest.type==='salto'||QP.quest.type==='orb'||QP.quest.type==='make'||QP.quest.type==='zone')) return null;
-  if(QP.quest.type==='make') return [WSX,QP.ground(WSX)-70];
-  if(QP.quest.type==='zone'){ const y=QP.stationY(hero.zn); return P.y<y-150?[LIFTX,y-70]:null; }
-  if(QP.quest.type==='orb'){ if(QP.quest.k==='moon') return [MOON.x,MOON.y-MOON.r-26]; const o=QP.SPACE[QP.quest.k]; return o?[o.x,o.y-o.r-26]:null; }
-  if(QP.quest.type==='pz'){ const m=QP.nextMach(); return m?[m.x,m.y-52]:null; }
-  if(QP.quest.type==='moon') return [MOON.x,MOON.y-MOON.r-26];
-  if((QP.quest.type==='ski'||QP.quest.type==='salto')&&P.x<5500) return [QP.LIFT0,QP.surfaceY(QP.LIFT0)-84];
-  if(QP.quest.type==='land'||QP.quest.type==='egg'){ const b=QP.quest.type==='land'?QP.nextLand():QP.eggLand(); return b?[b.x0+240,QP.ground(b.x0+240)-70]:null; }
-  if(QP.quest.type==='find'){
+  if(!ST.quest||ST.quest.done) return null;
+  if(QP.realm&&(ST.quest.type==='moon'||ST.quest.type==='ski'||ST.quest.type==='salto'||ST.quest.type==='orb'||ST.quest.type==='make'||ST.quest.type==='zone')) return null;
+  if(ST.quest.type==='make') return [WSX,QP.ground(WSX)-70];
+  if(ST.quest.type==='zone'){ const y=QP.stationY(hero.zn); return P.y<y-150?[LIFTX,y-70]:null; }
+  if(ST.quest.type==='orb'){ if(ST.quest.k==='moon') return [MOON.x,MOON.y-MOON.r-26]; const o=ST.SPACE[ST.quest.k]; return o?[o.x,o.y-o.r-26]:null; }
+  if(ST.quest.type==='pz'){ const m=QP.nextMach(); return m?[m.x,m.y-52]:null; }
+  if(ST.quest.type==='moon') return [MOON.x,MOON.y-MOON.r-26];
+  if((ST.quest.type==='ski'||ST.quest.type==='salto')&&P.x<5500) return [QP.LIFT0,QP.surfaceY(QP.LIFT0)-84];
+  if(ST.quest.type==='land'||ST.quest.type==='egg'){ const b=ST.quest.type==='land'?QP.nextLand():QP.eggLand(); return b?[b.x0+240,QP.ground(b.x0+240)-70]:null; }
+  if(ST.quest.type==='find'){
     let b=null, bd=1e9;
     for(const h of ST.hidden){ if(h.got) continue; const d=Math.hypot(h.x-P.x,h.y-P.y)*(h.hint?1:3); if(d<bd){bd=d;b=h;} }
     return b?[b.x,b.y]:null;

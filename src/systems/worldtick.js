@@ -15,7 +15,7 @@ import { put } from '../state/sim.js';
 /** @param {Port} WT @param {any} dt */
 export function worldTickWith(WT,dt){
   const far=Math.max(P.x,cam.x);
-  if(far+2600>WT.genF*CELL) WT.grow(Math.min(far+3200,(WT.genF+12)*CELL));
+  if(far+2600>ST.genF*CELL) WT.grow(Math.min(far+3200,(ST.genF+12)*CELL));
   for(const k in WT.FX) if(WT.FX[k]>0) WT.FX[k]-=dt;
   WT.nightA+=((WT.nightOn?1:0)-WT.nightA)*Math.min(1,dt*1.5);
   const bi=bix[clamp(Math.floor(P.x/CELL),0,GX-1)];

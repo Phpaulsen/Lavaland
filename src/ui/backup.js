@@ -2,6 +2,7 @@
 // PR 29g1. Bewegt aus legacy.js. Packen und Laden bleiben in persistence/transfer.js; bakMake, bakIn und die Rückmeldungen kommen über den Port BK,
 // K_BAK_AT, BAK_MAX und bakOk über den Port (Schichtregel). app/wire.js ruft alle Funktionen über Einzeiler.
 import { tone } from '../audio/sound.js';
+import { ST } from '../state/facade.js';
 
 /** @typedef {Record<string, any>} Port */
 
@@ -38,7 +39,7 @@ export function bakPickWith(BK,file){
     let b=null;
     try{ b=JSON.parse(/** @type {any} */ (rd.result)); }catch(_){}
     if(!BK.bakOk(b)){ BK.flash('imp','warn'); tone([170],'sawtooth'); return; }
-    BK.bakIn=b; BK.$('menu').hidden=true; BK.$('imp-ok').hidden=false; BK.speak('Spielstand laden? Die Welt hier wird dann ersetzt.');
+    ST.bakIn=b; BK.$('menu').hidden=true; BK.$('imp-ok').hidden=false; BK.speak('Spielstand laden? Die Welt hier wird dann ersetzt.');
   };
   rd.onerror=function(){ BK.flash('imp','warn'); tone([170],'sawtooth'); };
   rd.readAsText(file);

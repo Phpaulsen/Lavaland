@@ -13,6 +13,7 @@ import { P } from '../state/game.js';
 import { rng } from '../core/rng.js';
 import { SKM, skCands, skDepth, skPlan } from '../core/world/spreng.js';
 import { blocked } from './rohrwand.js';
+import { ST } from '../state/facade.js';
 
 /** @typedef {Record<string, any>} Port */
 
@@ -89,7 +90,7 @@ export function skNextWith(SK){
     const o=sk[k];
     if(o&&(o.no||o.st)) continue;
     if(o) return {x:(o.cx+.5)*CELL,y:TOP+o.cy*CELL,k};
-    const c=skCands(skRand(SK.SEED,k))[0];
+    const c=skCands(skRand(ST.SEED,k))[0];
     return {x:(c.cx+.5)*CELL,y:TOP+skRow(SK,k,c.cx)*CELL,k};
   }
   return null;
@@ -106,9 +107,9 @@ export function skBuildWith(SK,k){
   const pc=Math.floor(P.x/CELL), pr=Math.floor((P.y-2-TOP)/CELL);
   let wait=false;
   /* Je Kandidat auch 30 und 60 Zeilen höher: In manchen Welten liegt die harte Schale genau in der Tiefe eines Ortes. */
-  for(const c of skCands(skRand(SK.SEED,k))) for(const dy of [0,-30,-60]){
+  for(const c of skCands(skRand(ST.SEED,k))) for(const dy of [0,-30,-60]){
     const sp={cx:c.cx,cy:skRow(SK,k,c.cx)+dy,s:c.s}, pl=skPlan(sp);
-    if(pl.x0<1||pl.x1>=SK.genF-8||pl.y0<1||pl.y1>=GY-4) continue;
+    if(pl.x0<1||pl.x1>=ST.genF-8||pl.y0<1||pl.y1>=GY-4) continue;
     if(blocked(SK,{x:-1e9},pl)) continue;
     let ok=true;
     for(let j=0;j<pl.cells.length;j+=2){ const m=grid[pl.cells[j]]; if(m===BED||m===CORE||m===SHELL||m===GLUT){ ok=false; break; } }

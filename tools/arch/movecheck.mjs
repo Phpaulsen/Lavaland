@@ -24,6 +24,9 @@
 //   gathered { neuerName: [lokal, ...] }      Anweisungen auf oberster Ebene (Handler) sind unverändert in den Körper der neuen Funktion
 //                                             neuerName gezogen (mit params/world wie oben); die genannten Deklarationen sind dort lokal (PR 29g2b).
 //                                             Jede Anweisung des Körpers muss einer alten Anweisung bzw. Deklaration entsprechen.
+//   reroute  [{ "param": "QZ", "to": "ST", "names": [...] }]
+//                                             überall außer in app/wire.js: QZ.x wird zu ST.x (Port-Eintrag, der nur an die Fassade weiterreichte,
+//                                             entfällt; das Modul liest die Fassade direkt; Aufräumen B, Ports verkleinern). Für Funktionen mit Parameter QZ.
 //   added, removed [...]                      neue bzw. gelöschte Namen
 //   stmtsChanged N                            so viele Anweisungen ohne Namen ändern sich bewusst (nur verhaltensändernde PRs)
 //   stmtsAdded N                              so viele Anweisungen ohne Namen kommen bewusst dazu (ebenso)
@@ -114,6 +117,7 @@ export function transform(node, moves, own, file) {
   // world darf eine Liste sein (mehrere Ports in einem Stapel, z. B. LP in PR 13 und SV in PR 14e); es gilt der Port, den die Funktion als Parameter bekommt.
   const wo = moved ? [].concat(moves.world || []).find(w => mine.some(e => e.name === w.param)) : null, wn = wo ? new Set(wo.names) : null, wf = wn ? new Set(wo.fromNames || []) : null;
   const mem = (o, p) => ({ type: 'MemberExpression', object: id(o), property: id(p), computed: false, optional: false });
+  const rr = new Map(); if (file !== 'app/wire.js') for (const r of [].concat(moves.reroute || [])) { const o = rr.get(r.param); if (o && o.to !== r.to) throw new Error(`reroute ${r.param} in zwei Schritten verschieden`); rr.set(r.param, { to: r.to, names: new Set([...(o ? o.names : []), ...r.names]) }); }
   // Bezüge auf umbenannte Namen werden nur innerhalb bewegter Funktionen umgeschrieben; legacy.js ruft weiter den alten Namen (Einzeiler).
   const n0 = clone(node);
   // Fassade nur für Bezüge, die nicht auf eine gleichnamige lokale Deklaration zeigen (wie codemod.mjs). sh = verdeckte Namen.
@@ -134,6 +138,7 @@ export function transform(node, moves, own, file) {
     }
     if (x.type === 'Property' && !x.computed) { if (x.shorthand) { x.value = walk(x.value, x, 'value', sh); if (x.value.type !== 'Identifier' || x.value.name !== x.key.name) x.shorthand = false; return x; } x.value = walk(x.value, x, 'value', sh); return x; }
     if (wn && x.type === 'MemberExpression' && !x.computed && x.object.type === 'Identifier' && x.object.name === wo.from && wf.has(x.property.name) && !sh.has(wo.from)) return mem(wo.param, x.property.name);
+    if (rr.size && x.type === 'MemberExpression' && !x.computed && x.object.type === 'Identifier' && rr.has(x.object.name) && rr.get(x.object.name).names.has(x.property.name)) return mem(rr.get(x.object.name).to, x.property.name);
     if (x.type === 'MemberExpression' && !x.computed) { x.object = walk(x.object, x, 'object', sh); return x; }
     if (x.type === 'MethodDefinition' || x.type === 'PropertyDefinition') { if (x.computed) x.key = walk(x.key, x, 'key', sh); x.value = walk(x.value, x, 'value', sh); return x; }
     if (x.type === 'LabeledStatement' || x.type === 'BreakStatement' || x.type === 'ContinueStatement') { if (x.body) x.body = walk(x.body, x, 'body', sh); return x; }
@@ -342,6 +347,11 @@ function selftest() {
     ['Weltobjekt, Bezug vergessen', { 'legacy.js': L('let x=1;\nfunction g(){return x}') },
       { 'legacy.js': L('let x=1;'), 'core/g.js': 'export function gW(WD){return x}' },
       { renames: { gW: 'g' }, params: { gW: ['WD'] }, world: { param: 'WD', names: ['x'] } }, 1],
+    ['Port umgeleitet', { 'legacy.js': L('const QZ={get a(){return ST.a},b:1};'), 'ui/q.js': 'export function fW(QZ){QZ.a++;return QZ.a+QZ.b}' },
+      { 'legacy.js': L('const QZ={b:1};'), 'ui/q.js': 'export function fW(QZ){ST.a++;return ST.a+QZ.b}' },
+      { reroute: [{ param: 'QZ', to: 'ST', names: ['a'] }], changed: ['QZ'] }, 0],
+    ['Port umgeleitet, fremder Name', { 'ui/q.js': 'export function fW(QZ){return QZ.b}' }, { 'ui/q.js': 'export function fW(QZ){return ST.b}' },
+      { reroute: [{ param: 'QZ', to: 'ST', names: ['a'] }] }, 1],
     ['Fassade vergessen', { 'legacy.js': L('let x=1;\nfunction f(){return x}') }, { 'legacy.js': L('let x=1;\nfunction f(){return W.x}') }, {}, 1],
     ['still gelöscht', { 'legacy.js': L('function a(){}\nfunction b(){}') }, { 'legacy.js': L('function a(){}') }, {}, 1],
     ['neu ohne Angabe', { 'legacy.js': L('function a(){}') }, { 'legacy.js': L('function a(){}\nfunction b(){}') }, {}, 1],

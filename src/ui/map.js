@@ -40,15 +40,15 @@ export function renderFogWith(LM){
     const cx=Math.min(GX-1,tx*LM.FGT+(LM.FGT>>1)), gr=(LM.ground(cx*CELL)-TOP)/CELL;
     for(let ty=0;ty<FH;ty++){
       if(!LM.fogHas(a,tx,ty)) continue;
-      const cy=ty*LM.FGT+(LM.FGT>>1); let m=cx<LM.genF?grid[cy*GX+cx]:0;
+      const cy=ty*LM.FGT+(LM.FGT>>1); let m=cx<ST.genF?grid[cy*GX+cx]:0;
       g.fillStyle=m?(LM.FCOL[m]||'#666'):(cy<gr?'#8fcdf0':'#2c2638');
       g.fillRect((tx-c0)*S,ty*S,S,S);
     }
   }
   g.font='12px sans-serif'; g.textAlign='center'; g.textBaseline='middle';
   const mark=/** @param {any} x @param {any} y @param {any} e */ function(x,y,e){ const tx=Math.floor(x/CELL/LM.FGT), ty=LM.fRow(y); if(tx<c0||tx>c1||!LM.fogHas(a,tx,ty)) return; g.fillText(e,(tx-c0+.5)*S,ty*S+S/2-4); };
-  for(const m of LM.MACH) if(!ST.pzGot[m.id]&&!m.gone&&m.y===m.y) mark(m.x,m.y-20,'⚙️');
-  for(const v of LM.VAULTS) if(LM.doorShut(v)) mark(v.x,v.fy-20,'🚪');
+  for(const m of ST.MACH) if(!ST.pzGot[m.id]&&!m.gone&&m.y===m.y) mark(m.x,m.y-20,'⚙️');
+  for(const v of ST.VAULTS) if(LM.doorShut(v)) mark(v.x,v.fy-20,'🚪');
   for(const m of LM.marks()) mark(m[0],m[1]-14,'🔆');
   if(sn){ const tx=Math.floor(sn.x/CELL/LM.FGT); if(tx>=c0&&tx<=c1){ const x=(tx-c0+.5)*S, y=sy*S+S/2; g.fillStyle='#ffd23f55'; g.beginPath(); g.arc(x,y,9,0,TAU); g.fill(); g.fillStyle='#fff'; g.font='15px sans-serif'; g.fillText('💣',x,y); g.font='12px sans-serif'; } }
   if(!LM.realm) mark(WSX,LM.ground(WSX)-30,'🏠'); else mark(LANDX,LM.ground(LANDX)-30,'🚀');
