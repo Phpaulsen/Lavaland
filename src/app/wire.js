@@ -2527,8 +2527,8 @@ register('rohrWand',function(dt){ rwUiTickWith(RQ,dt); },function(c,layer,x0,x1)
 const SK={
   blast,
   steam,
-  get SEED(){ return SEED; }, get genF(){ return genF; }, get realm(){ return realm; }, get MACH(){ return MACH; }, get MATS(){ return MATS; },
-  get VAULTS(){ return VAULTS; }, get ZDEC(){ return ZDEC; }, get FGT(){ return FGT; }, fogArr, fogHas, scanMobile, surfaceY,
+  get SEED(){ return ST.SEED; }, get genF(){ return ST.genF; }, get realm(){ return realm; }, get MACH(){ return ST.MACH; }, get MATS(){ return ST.MATS; },
+  get VAULTS(){ return ST.VAULTS; }, get ZDEC(){ return ST.ZDEC; }, get FGT(){ return FGT; }, fogArr, fogHas, scanMobile, surfaceY,
   spark(/** @type {number} */ x,/** @type {number} */ y){ for(let k=0;k<3;k++) spawn(1,x,y,(Math.random()-.5)*90,-40-Math.random()*70,.35,3); },
 };
 for(const s of sprengWith(SK)) register(s.name,s.tick);
