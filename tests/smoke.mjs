@@ -200,6 +200,26 @@ test('Sprengkammer-Zellen: Pulver im Sprengradius zündet mit (Kette aus Fässer
   await ev('const {c,rr}=__sk; for(let r=rr-6;r<=rr+6;r++) for(let x=c+1;x<=c+48;x++) grid[r*GX+x]=ROCK; 1');
 });
 
+test('Sprengkammer-Orte: Einbau in Grundgestein, im Spielstand gemerkt und wiederhergestellt', async ({ ev }) => {
+  const r = await ev(`(function(){
+    const empty = Object.keys(sk).length ? JSON.stringify(snapshot().sk)===JSON.stringify(sk) : snapshot().sk===undefined;
+    const fa=fogArr(); fa.fill(0); const px=P.x, py=P.y; P.x=30000; P.y=-3500;
+    let got=null, k=-1, tried=[];
+    for(let j=0;j<12&&!got;j++){ const o=skBuild(j); tried.push(o===null?(sk[j]&&sk[j].no?'no':'x'):o); if(o&&o!=='wait'){ got=o; k=j; } }
+    P.x=px; P.y=py;
+    if(!got) return {empty, got:null, tried:JSON.stringify(tried)};
+    const pl=skPlan(got); let bad=0, bed=0, open=0;
+    for(let j=0;j<pl.cells.length;j+=2){ const c=grid[pl.cells[j]]; if(c!==pl.cells[j+1]) bad++; if(c===8) bed++; else open++; }
+    const sv=snapshot(), saved=JSON.stringify(sv.sk[k]); deepRestore({}); const cleared=Object.keys(sk).length; deepRestore(sv);
+    return {empty, got:true, k, bad, bed, open, saved, cleared, back:JSON.stringify(sk[k]), again:skBuild(k)===null&&JSON.stringify(sk[k])===saved, off:!SKON.on};
+  })()`);
+  if (!r.empty) throw new Error('Spielstand passt nicht zu sk');
+  if (!r.got) throw new Error('kein Platz für eine Sprengkammer: ' + r.tried);
+  if (r.bad || !(r.bed > 400) || !(r.open > 1500)) throw new Error('Kammer falsch gebaut: ' + JSON.stringify(r));
+  if (r.cleared !== 0 || r.back !== r.saved || !r.again || !/"st":0/.test(r.saved)) throw new Error('Spielstand: ' + JSON.stringify(r));
+  if (!r.off) throw new Error('Einbau ist eingeschaltet, soll erst mit Schritt 4 an');
+});
+
 test('Rohrwand: Grotte wird eingebaut, im Spielstand gemerkt und wiederhergestellt', async ({ ev }) => {
   const r = await ev(`(function(){
     const empty = Object.keys(rw).length ? JSON.stringify(snapshot().rw)===JSON.stringify(rw) : snapshot().rw===undefined;
@@ -421,7 +441,7 @@ test('Tastenkürzel: F öffnet Fahrzeuge, X steigt aus', async ({ ev, page }) =>
 
 test('Absturzschutz: kaputtes Nebensystem friert das Spiel nicht ein', async ({ ev, page, errs }) => {
   const names = await ev("SIDE.map(s=>s.name).join(' ')");
-  if (names !== 'arrowsTick monTick geyTick metTick wreckTick flyTick harpTick worldTick deepTick winterTick findsTick questTick autosave drain fogTick mkTick rohrTick rohrWand sprengTick') throw new Error('SIDE: ' + names);
+  if (names !== 'arrowsTick monTick geyTick metTick wreckTick flyTick harpTick worldTick deepTick winterTick findsTick questTick autosave drain fogTick mkTick rohrTick rohrWand sprengTick sprengBau') throw new Error('SIDE: ' + names);
   const n = errs.length;
   await ev("OVS.forEach(o=>o.hidden=true); ST.paused=false; setMode('walk'); for(const k in FX) FX[k]=0; teleport(1200); window.__keep=SIDE.slice(); SIDE.push({name:'testKaputt',tick:function(){ throw new Error('Test: absichtlich kaputt'); }})");
   const x0 = await ev('P.x');

@@ -4,6 +4,7 @@
 // Lava und Wasser werden zu Fels. Er prüft, ob eine Belegung der Felder die Zielwand (Sprengfels) ganz wegsprengt.
 // Wo der echte Zellautomat davon abweicht (Wasser fließt zur Seite, Eis schmilzt langsam), sind die Kammern so gebaut, dass es nicht zählt:
 // Flüssiges liegt in Becken oder fällt durch einspurige Schächte. Der Abgleich mit dem echten Zellautomaten kommt mit dem Einbau (Schritt 3).
+import { BED, GX } from './const.js';
 
 /** Kachelarten. */
 export const T={E:0,WALL:1,ROCK:2,ZUND:3,FUSE:4,POW:5,CRACK:6,WATER:7,ICE:8,LAVA:9,WOOD:10,RIESE:11};
@@ -227,4 +228,43 @@ export function solveKammer(k){
   };
   rec([]);
   return {total, wins};
+}
+
+/* ---------- Schritt 3: Orte in der Welt ---------- */
+/** Maße einer Sprengkammer in Zellen. W×H Rätselraum (16×8 Kacheln), V Vorraum für den Helden, D Trennwand, FR Rahmen, DH Türhöhe.
+ * N Kammerorte, Tiefe des ersten unter der Oberfläche (D0, so tief, dass man ihn von oben nicht sieht) und Abstand nach unten (DD), Spalten, zwischen denen die Orte liegen (X0…X1). */
+export const SKM={W:48,H:24,V:14,D:2,FR:3,DH:7,N:12,D0:100,DD:40,X0:120,X1:1100,TRY:12};
+
+/** @typedef {{cx: number, cy: number, s: number}} SkSpot  linke bzw. rechte Außenkante des Vorraums (s +1: Tür links, Raum rechts), Bodenzeile
+ * @typedef {{cells: number[], x0: number, x1: number, y0: number, y1: number, room: {x0: number, y0: number}, door: {x: number, y: number}}} SkPlan */
+
+/**
+ * Kandidaten für Ort k: TRY Spalten aus eigenem Strom, die Bodenzeile rechnet systems/spreng.js aus der Oberfläche plus Tiefe.
+ * @param {() => number} rand eigener Zufallsstrom je Welt und Ort
+ * @returns {{cx: number, s: number}[]}
+ */
+export function skCands(rand){
+  const M=SKM, o=[];
+  for(let k=0;k<M.TRY;k++) o.push({cx:M.X0+Math.floor(rand()*(M.X1-M.X0)),s:rand()<.5?1:-1});
+  return o;
+}
+/** Tiefe von Ort k in Zellen unter der Oberfläche. @param {number} k @returns {number} */
+export function skDepth(k){ return SKM.D0+SKM.DD*k; }
+
+/**
+ * Bauplan: Vorraum mit Tür nach außen, Trennwand, Rätselraum, alles in Grundgestein gefasst. Ohne Zufall.
+ * @param {SkSpot} sp
+ * @returns {SkPlan}
+ */
+export function skPlan(sp){
+  const M=SKM, s=sp.s, bot=sp.cy, top=bot-M.H+1, inner=M.V+M.D+M.W;
+  const cx=/** @param {number} d */ function(d){ return sp.cx+s*d; };
+  const cells=/** @type {number[]} */ ([]);
+  for(let y=top-M.FR;y<=bot+M.FR;y++) for(let d=-M.FR;d<inner+M.FR;d++){
+    const i=y*GX+cx(d), inside=y>=top&&y<=bot&&d>=0&&d<inner;
+    const wall=inside&&d>=M.V&&d<M.V+M.D, door=d<0&&y>bot-M.DH&&y<=bot;
+    cells.push(i,inside&&!wall||door?0:BED);
+  }
+  const a=cx(-M.FR), b=cx(inner+M.FR-1), r0=cx(M.V+M.D), r1=cx(M.V+M.D+M.W-1);
+  return {cells,x0:Math.min(a,b),x1:Math.max(a,b),y0:top-M.FR,y1:bot+M.FR,room:{x0:Math.min(r0,r1),y0:top},door:{x:cx(-1),y:bot}};
 }

@@ -1,0 +1,7 @@
+{
+  "pr": 35.2,
+  "note": "Feature (kein Umzug, Backlog-Idee 7 Schritt 3): Sprengkammer-Orte (Vorraum, Trennwand, leerer Rätselraum in Grundgestein) beim Nähern einbauen, noch ausgeschaltet (SKON); Orte im Spielstand der Welt unter sk",
+  "changed": ["SK", "snapshotWith", "sprengWith", "deepRestoreWith"],
+  "removed": [],
+  "added": ["skBuild", "SKM", "skCands", "skDepth", "skPlan", "sk", "setSk", "SKON", "skT", "skRand", "skRow", "skBuildWith", "skTickWith"]
+}
