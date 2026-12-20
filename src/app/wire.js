@@ -94,7 +94,7 @@ export function wire(){
 const $=id=>document.getElementById(id);
 /* Ports für den Zellautomaten in state/sim.js (PR 9). Getter lesen erst beim Aufruf. */
 const SP={
-  get cam(){ return cam; }, get trees(){ return trees; }, get genF(){ return genF; },
+  get cam(){ return cam; }, get trees(){ return trees; }, get genF(){ return ST.genF; },
   dust, spawn, wc
 };
 /* Port für persistence/transfer.js (Spielstand umziehen): Speichern, Ton, aktuelle Welt, bakIn (setzt bakPick), Herzschlag-Schlüssel aus log/. */
@@ -111,8 +111,8 @@ const TP={
 /* Port für persistence/save.js: was das Speichern vom übrigen Spiel braucht (Rückmeldung, Welt, Lernkern). */
 const SV={
   get FS(){ return ST.FS; },
-  get SEED(){ return SEED; },
-  get genF(){ return genF; },
+  get SEED(){ return ST.SEED; },
+  get genF(){ return ST.genF; },
   get realm(){ return realm; },
   get trees(){ return trees; },
   banner,
@@ -141,18 +141,18 @@ const WD={
   get STR(){ return ST.STR; }, set STR(v){ ST.STR=v; },
   get DROPS(){ return ST.DROPS; }, set DROPS(v){ ST.DROPS=v; },
   get stI(){ return ST.stI; }, set stI(v){ ST.stI=v; },
-  get MACH(){ return MACH; }, set MACH(v){ MACH=v; },
-  get MATS(){ return MATS; }, set MATS(v){ MATS=v; },
-  get OLD_END(){ return OLD_END; }, set OLD_END(v){ OLD_END=v; },
-  get OLD_N(){ return OLD_N; }, set OLD_N(v){ OLD_N=v; },
+  get MACH(){ return ST.MACH; }, set MACH(v){ ST.MACH=v; },
+  get MATS(){ return ST.MATS; }, set MATS(v){ ST.MATS=v; },
+  get OLD_END(){ return ST.OLD_END; }, set OLD_END(v){ ST.OLD_END=v; },
+  get OLD_N(){ return ST.OLD_N; }, set OLD_N(v){ ST.OLD_N=v; },
   get RC0(){ return RC0; },
   get RC1(){ return RC1; },
   get RW(){ return RW; },
-  get SEED(){ return SEED; },
-  get SPACE(){ return SPACE; }, set SPACE(v){ SPACE=v; },
-  get VAULTS(){ return VAULTS; }, set VAULTS(v){ VAULTS=v; },
-  get ZDEC(){ return ZDEC; }, set ZDEC(v){ ZDEC=v; },
-  get genF(){ return genF; }, set genF(v){ genF=v; },
+  get SEED(){ return ST.SEED; },
+  get SPACE(){ return ST.SPACE; }, set SPACE(v){ ST.SPACE=v; },
+  get VAULTS(){ return ST.VAULTS; }, set VAULTS(v){ ST.VAULTS=v; },
+  get ZDEC(){ return ST.ZDEC; }, set ZDEC(v){ ST.ZDEC=v; },
+  get genF(){ return ST.genF; }, set genF(v){ ST.genF=v; },
   get realm(){ return realm; },
   get tracks(){ return ST.tracks; },
   get BUILD(){ return BUILD; },
@@ -188,13 +188,11 @@ function winterCol(cx){ return winterColWith(WD,cx); }
 /* Die Höhle, aus der das Hick kommt */
 function carveCave(){ return carveCaveWith(WD); }
 function migrateSnow(){ return migrateSnowWith(WG); }
-let SEED=1;
 
 function carveCircle(x,y,r){ return carveCircleWith(WD,x,y,r); }
 function fillBlock(bx,by){ return fillBlockWith(WD,bx,by); }
 /* ---------- Große Welt: Hinter dem Schneeberg folgen Länder, die aus der Welt-Nummer berechnet werden.
    Ihre Spalten entstehen erst, wenn der Held in die Nähe kommt. Flüssigkeiten rechnen nur rund um die Kamera. ---------- */
-let genF=0;
 /* ---------- Andere Welten: Der Mond und die Planeten sind ganze Welten mit Ländern, Höhlen und Tiefe, so rund wie die Erde.
    Wer auf einem landet, reist dorthin. Die Erde wird so lange gespeichert. Eine fremde Welt liegt im Gitter ab x=PX0 und ist RW breit;
    wer an einem Ende hinausläuft, kommt am anderen wieder herein. Links und rechts liegt je ein Streifen, der das andere Ende zeigt. ---------- */
@@ -207,14 +205,14 @@ const RLM={
     lk:[0,0,0,ICE,WATER,WATER,LAVA],
     hello:'Du bist auf dem Mond gelandet! Er ist eine ganze Welt mit Bergen, Kratern und tiefen Höhlen. Lauf herum und grab tiefe Löcher. Wenn du heim willst, flieg mit der Rakete ganz hoch hinauf.'}
 };
-RLM.ice={e:'❄️',n:'den Eisplaneten',w:43200,salt:202,lands:[15,16],exit:-2600,orb:function(){ return SPACE.ice||{x:1900,y:-16000,r:420}; },
+RLM.ice={e:'❄️',n:'den Eisplaneten',w:43200,salt:202,lands:[15,16],exit:-2600,orb:function(){ return ST.SPACE.ice||{x:1900,y:-16000,r:420}; },
   pal:{deep:[96,130,170],hot:[150,90,96],z:[[[150,200,230],[220,240,255],[40,70,100]],[[120,96,80],[190,160,130],[44,32,26]],[[60,140,120],[120,230,170],[14,40,44]],[[130,40,30],[210,90,50],[40,10,8]]]},
   zn:[['🧊','das Eisgestein'],['🔥','das warme Gestein'],['❄️','die Frostgrotten'],['🦣','die Mammuthöhlen'],['🌌','die Polarlichtgrotten'],['🌋','das Lavaherz']],
   mat:[['ei',20,0],['fe',8,1],['kn',6,3],['fp',5,6]],
   zc:[null,null,null,['🦭','sit',1,'ORK ORK!','',24],['🦣','walk',1,'TÖRÖÖÖ!','bront',40],['🐧','sit',1,'BRRR!','',22],['🐲','sit',1,'FAUCH!','',26]],
   lk:[0,0,0,ICE,WATER,ICE,LAVA],
   hello:'Du bist auf dem Eisplaneten gelandet! Er ist riesig, mit Gletschern, einem zugefrorenen Meer und Höhlen voller Eis. Wenn du heim willst, flieg mit der Rakete ganz hoch hinauf.'};
-RLM.jun={e:'🫧',n:'den Blubberplaneten',w:36000,salt:303,lands:[17,18],exit:-2600,orb:function(){ return SPACE.jun||{x:6100,y:-19200,r:330}; },
+RLM.jun={e:'🫧',n:'den Blubberplaneten',w:36000,salt:303,lands:[17,18],exit:-2600,orb:function(){ return ST.SPACE.jun||{x:6100,y:-19200,r:330}; },
   pal:{deep:[96,70,120],hot:[150,70,100],z:[[[60,130,70],[120,220,110],[16,44,20]],[[150,90,60],[230,170,110],[50,26,16]],[[190,110,170],[255,190,235],[60,24,54]],[[140,40,60],[230,90,90],[44,10,16]]]},
   zn:[['🟣','das Blubbergestein'],['🔥','das Glutgestein'],['🟢','die Schleimhöhlen'],['🍄','die Riesenpilzgrotten'],['🫧','die Seifenblasenhallen'],['🌋','den Glutkern']],
   mat:[['fe',8,1],['pi',10,3],['kn',6,4],['kr',5,5]],
@@ -229,7 +227,6 @@ function wc(cx){ return wcWith(RM,cx); }
 
 /* Reihenfolge der Länder: Alle Arten kommen einmal dran, dann wird neu gemischt. Am Schluss liegt das Ende der Welt.
    Die Welt ist doppelt so breit wie früher. Die Länder der alten Hälfte bleiben genau so, wie sie waren; wo früher das Ende der Welt lag, geht es mit neuen Ländern weiter. */
-let OLD_N=0, OLD_END=0;
 /* Port für state/realm.js: die Welten (RLM) und die Farben der Welt (setPal). */
 const RM={
   RLM:RLM,
@@ -341,11 +338,10 @@ function planetGen(){ return planetGenWith(WG); }
 function grow(toX){ return growWith(WG,toX); }
 function packRuns(f){ return packRunsWith(grid,f); }
 function unpackRuns(b,f){ return unpackRunsWith(grid,b,f); }
-let cutX=0;
 /* Port für core/world/grow.js: Welt wachsen lassen, Planeten erzeugen, Zellen laden und den Schneeberg nachrüsten. core/ darf state/ nicht importieren, darum kommen Gitter, Held, Fahrzeuge und Fassade über den Port. */
 const WG={
-  get genF(){ return genF; },
-  set genF(v){ genF=v; },
+  get genF(){ return ST.genF; },
+  set genF(v){ ST.genF=v; },
   parked:parked,
   ST:ST,
   P:P,
@@ -353,9 +349,9 @@ const WG={
   grid:grid,
   LIFE:LIFE,
   stamp:stamp,
-  get OLD_END(){ return OLD_END; },
-  get cutX(){ return cutX; },
-  set cutX(v){ cutX=v; },
+  get OLD_END(){ return ST.OLD_END; },
+  get cutX(){ return ST.cutX; },
+  set cutX(v){ ST.cutX=v; },
   build,
   carveCave,
   genCol,
@@ -567,7 +563,7 @@ const MP={
 /* Port für systems/sights.js: Zeit, Welt, Teilchen, Belohnung und Zeichenhelfer für Geysire, Sternschnuppen, Wracks, Glühwürmchen und Harfen. */
 const SY={
   get S(){ return S; },
-  get SEED(){ return SEED; },
+  get SEED(){ return ST.SEED; },
   get W(){ return W; },
   get nightA(){ return nightA; },
   get realm(){ return realm; },
@@ -585,7 +581,7 @@ const SY={
 /* Port für systems/creatures.js: Zeit, Welt, Effekte, Wackeln, Belohnung und Zeichenhelfer für die Tiere. */
 const CR={
   calm: rwCalm,
-  get genF(){ return genF; },
+  get genF(){ return ST.genF; },
   get time(){ return time; },
   get shake(){ return shake; },
   set shake(v){ shake=v; },
@@ -608,7 +604,7 @@ const CR={
 const FP={
   get FX(){ return FX; },
   get time(){ return time; },
-  get genF(){ return genF; },
+  get genF(){ return ST.genF; },
   get EGGSVG(){ return EGGSVG; },
   get WEAR(){ return WEAR; },
   banner,
@@ -629,7 +625,7 @@ const FP={
 };
 /* Port für systems/worldtick.js: Welt, Tag und Nacht, Disco, Wolken, Blitz, UFO und die Ticks der Tiere und Fundsachen. Zustände, die worldTick schreibt, haben einen Setter. */
 const WT={
-  get genF(){ return genF; },
+  get genF(){ return ST.genF; },
   get FX(){ return FX; },
   get nightA(){ return nightA; },
   set nightA(v){ nightA=v; },
@@ -694,7 +690,7 @@ const QP={
   set qShown(v){ ST.qShown=v; },
   get qDoneT(){ return ST.qDoneT; },
   set qDoneT(v){ ST.qDoneT=v; },
-  get SPACE(){ return SPACE; },
+  get SPACE(){ return ST.SPACE; },
   get LIFT0(){ return LIFT0; },
   banner,
   canBuild,
@@ -755,8 +751,8 @@ const DP={
   get nearT(){ return ST.nearT; },
   set nearT(v){ ST.nearT=v; },
   get $(){ return $; },
-  get fogT(){ return fogT; },
-  set fogT(v){ fogT=v; },
+  get fogT(){ return ST.fogT; },
+  set fogT(v){ ST.fogT=v; },
   get FGT(){ return FGT; },
   get mkShown(){ return ST.mkShown; },
   set mkShown(v){ ST.mkShown=v; },
@@ -765,12 +761,12 @@ const DP={
   get quest(){ return ST.quest; },
   get mhT(){ return mhT; },
   set mhT(v){ mhT=v; },
-  get genF(){ return genF; },
-  get MACH(){ return MACH; },
+  get genF(){ return ST.genF; },
+  get MACH(){ return ST.MACH; },
   get ZN(){ return ZN; },
-  get MATS(){ return MATS; },
+  get MATS(){ return ST.MATS; },
   get MATON(){ return MATON; },
-  get SPACE(){ return SPACE; },
+  get SPACE(){ return ST.SPACE; },
   get realm(){ return realm; },
   get guide(){ return guide; },
   set guide(v){ guide=v; },
@@ -832,10 +828,10 @@ const RP={
   get CRYH(){ return CRYH; },
   get CRYC(){ return CRYC; },
   get ZN(){ return ZN; },
-  get ZDEC(){ return ZDEC; },
-  get MACH(){ return MACH; },
-  get VAULTS(){ return VAULTS; },
-  get MATS(){ return MATS; },
+  get ZDEC(){ return ST.ZDEC; },
+  get MACH(){ return ST.MACH; },
+  get VAULTS(){ return ST.VAULTS; },
+  get MATS(){ return ST.MATS; },
   get MATON(){ return MATON; },
   circle,
   doorShut,
@@ -1180,7 +1176,7 @@ const TW={
   get LOG(){ return LOG; },
   trees,
   clouds,
-  get SEED(){ return SEED; },
+  get SEED(){ return ST.SEED; },
   FINDS,
   get $(){ return $; },
   RLM,
@@ -1197,7 +1193,7 @@ const TW={
   bombs,
   get shake(){ return shake; },
   set shake(v){ shake=v; },
-  get genF(){ return genF; },
+  get genF(){ return ST.genF; },
   get discoT(){ return discoT; },
   set discoT(v){ discoT=v; },
   get beatT(){ return beatT; },
@@ -1313,9 +1309,9 @@ const ZO={
   get K_FOG(){ return K_FOG; },
   FOG,
   FGW,
-  get fogDirty(){ return fogDirty; },
-  set fogDirty(v){ fogDirty=v; },
-  get genF(){ return genF; },
+  get fogDirty(){ return ST.fogDirty; },
+  set fogDirty(v){ ST.fogDirty=v; },
+  get genF(){ return ST.genF; },
   get ZN(){ return ZN; },
   get time(){ return time; },
   get klT(){ return klT; },
@@ -1326,7 +1322,7 @@ const ZO={
   set klS(v){ klS=v; },
   get klN(){ return klN; },
   set klN(v){ klN=v; },
-  get VAULTS(){ return VAULTS; },
+  get VAULTS(){ return ST.VAULTS; },
   get DOORPZ(){ return DOORPZ; },
   get $(){ return $; },
   get doorQ(){ return ST.doorQ; },
@@ -1336,13 +1332,13 @@ const ZO={
   set guide(v){ guide=v; },
   get dkA(){ return dkA; },
   set dkA(v){ dkA=v; },
-  get cutX(){ return cutX; },
+  get cutX(){ return ST.cutX; },
   get GEAR(){ return GEAR; },
   get GEARK(){ return GEARK; },
   get labHi(){ return labHi; },
   set labHi(v){ labHi=v; },
-  get MACH(){ return MACH; },
-  get MATS(){ return MATS; },
+  get MACH(){ return ST.MACH; },
+  get MATS(){ return ST.MATS; },
   get K_MARKS(){ return K_MARKS; },
   banner,
   campSoon,
@@ -1362,7 +1358,6 @@ const ZO={
   spawn
 };
 function fRow(y){ return fRowWith(ZO,y); }
-let fogDirty=false, fogT=0;
 function fogKey(){ return fogKeyWith(ZO); }
 function fogArr(){ return fogArrWith(ZO); }
 function fogSet(a,tx,ty){ return fogSetWith(ZO,a,tx,ty); }
@@ -1420,7 +1415,7 @@ GEAR.hs={e:'🛡️',n:'Schutz',art:'den Schutz',rc:[{zr:2},{zr:3},{zr:4}],
 const GEARK=['dr','rk','lp','hs'];
 function gearLv(g){ return gearLvWith(ZO,g); }
 function gearSet(g,v){ return gearSetWith(ZO,g,v); }
-let MATS=[], MACH=[], ZDEC=[], SPACE={}, guide=null, klT=0, klS=0, klN=0, labHi=false, dkA=0, mhT=0, liftBusy=false;
+let guide=null, klT=0, klS=0, klN=0, labHi=false, dkA=0, mhT=0, liftBusy=false;
 const dkc=document.createElement('canvas'), dkx=dkc.getContext('2d');
 
 function stationY(k){ return stationYWith(ZO,k); }
@@ -1429,7 +1424,6 @@ function shellOk(i){ return shellOkWith(ZO,i); }
 
 /* ---------- Wissenstüren: Tief unten liegen Schatzkammern mit fester Wand. Die Tür geht auf, wenn man drei Lernaufgaben richtig löst.
    Sie haben eine eigene Zufallsreihe, damit sich an allem anderen nichts ändert. ---------- */
-let VAULTS=[];
 function doorCols(v){ return doorColsWith(ZO,v); }
 function doorShut(v){ return doorShutWith(ZO,v); }
 function nearDoor(){ return nearDoorWith(ZO); }
@@ -1471,10 +1465,10 @@ const LM={
   get FGW(){ return FGW; },
   get RC1(){ return RC1; },
   get FGH(){ return FGH; },
-  get genF(){ return genF; },
+  get genF(){ return ST.genF; },
   get FCOL(){ return FCOL; },
-  get MACH(){ return MACH; },
-  get VAULTS(){ return VAULTS; },
+  get MACH(){ return ST.MACH; },
+  get VAULTS(){ return ST.VAULTS; },
   get realm(){ return realm; },
   get EGGSVG(){ return EGGSVG; },
   get WEAR(){ return WEAR; },
@@ -1993,11 +1987,11 @@ const SC={
   set dkA(v){ dkA=v; },
   dkc,
   dkx,
-  get MATS(){ return MATS; },
+  get MATS(){ return ST.MATS; },
   MATON,
-  get MACH(){ return MACH; },
-  get VAULTS(){ return VAULTS; },
-  get ZDEC(){ return ZDEC; },
+  get MACH(){ return ST.MACH; },
+  get VAULTS(){ return ST.VAULTS; },
+  get ZDEC(){ return ST.ZDEC; },
   ZN,
   get DPR(){ return DPR; },
   RBC,
@@ -2308,8 +2302,8 @@ parBind();
 let last=0, accum=0, lastIcon='', drawN=0;
 /* Port für app/app.js: Start, Bildschleife, Reisen zwischen den Welten, neue Welt und Laden. Steht vor frame, nach allen Konstanten: Konstanten als Werte, veränderliche Namen (let) als Getter, die die Abläufe schreiben, mit Setter. */
 const APP={
-  get SEED(){ return SEED; },
-  set SEED(v){ SEED=v; },
+  get SEED(){ return ST.SEED; },
+  set SEED(v){ ST.SEED=v; },
   parts:parts,
   get ghost(){ return ghost; },
   set ghost(v){ ghost=v; },
@@ -2532,14 +2526,14 @@ register('drain',drain);
 for(const s of marksWith(DP)) register(s.name,s.tick,s.draw);
 /* Rohrwand (Backlog-Idee 6): Einbau der Grotten neben den Rohr-Maschinen, Lösen öffnet Sperre und Tür (rwSolvedWith). */
 const RWP={
-  get SEED(){ return SEED; }, get genF(){ return genF; }, get realm(){ return realm; }, get MACH(){ return MACH; }, get MATS(){ return MATS; },
-  get VAULTS(){ return VAULTS; }, get ZDEC(){ return ZDEC; }, get FGT(){ return FGT; }, get FINDS(){ return FINDS; }, fogArr, fogHas, scanMobile,
+  get SEED(){ return ST.SEED; }, get genF(){ return ST.genF; }, get realm(){ return realm; }, get MACH(){ return ST.MACH; }, get MATS(){ return ST.MATS; },
+  get VAULTS(){ return ST.VAULTS; }, get ZDEC(){ return ST.ZDEC; }, get FGT(){ return FGT; }, get FINDS(){ return FINDS; }, fogArr, fogHas, scanMobile,
 };
 function rwBuild(m){ return rwBuildWith(RWP,m); }
 for(const s of rohrWith(RWP)) register(s.name,s.tick,s.draw);
 /* Rohrwand im Nah-Modus (ui/rohrwand.js): Zoom, Tippen auf Rohre, Tipp über den Aktionsknopf. */
 const RQ={
-  get MACH(){ return MACH; }, get PZI(){ return PZI; }, get LOG(){ return LOG; }, get PZ(){ return PZ; },
+  get MACH(){ return ST.MACH; }, get PZI(){ return PZI; }, get LOG(){ return LOG; }, get PZ(){ return PZ; },
   get pzc(){ return ST.pzc; }, set pzc(v){ ST.pzc=v; },
   mkRohre, speak, say, uiOpen, rr, circle, emo, doorAt: rwDoorAt,
   got(/** @type {any} */ m){ return !!ST.pzGot[m.id]; },
@@ -2559,8 +2553,8 @@ register('rohrWand',function(dt){ rwUiTickWith(RQ,dt); },function(c,layer,x0,x1)
 const SK={
   blast,
   steam,
-  get SEED(){ return SEED; }, get genF(){ return genF; }, get realm(){ return realm; }, get MACH(){ return MACH; }, get MATS(){ return MATS; },
-  get VAULTS(){ return VAULTS; }, get ZDEC(){ return ZDEC; }, get FGT(){ return FGT; }, fogArr, fogHas, scanMobile, surfaceY,
+  get SEED(){ return ST.SEED; }, get genF(){ return ST.genF; }, get realm(){ return realm; }, get MACH(){ return ST.MACH; }, get MATS(){ return ST.MATS; },
+  get VAULTS(){ return ST.VAULTS; }, get ZDEC(){ return ST.ZDEC; }, get FGT(){ return FGT; }, fogArr, fogHas, scanMobile, surfaceY,
   spark(/** @type {number} */ x,/** @type {number} */ y){ for(let k=0;k<3;k++) spawn(1,x,y,(Math.random()-.5)*90,-40-Math.random()*70,.35,3); },
 };
 for(const s of sprengWith(SK)) register(s.name,s.tick);
