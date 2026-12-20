@@ -1,0 +1,38 @@
+{
+  "pr": 35,
+  "note": "Aufräumen B, Schritt 5: Welt-Zustand (Seed, Generierungsstand, Maschinen, Material, Kammern, Nebel) aus app/wire.js nach state/worldmeta.js (verhaltensneutral)",
+  "facade": {
+    "name": "ST",
+    "names": [
+      "SEED",
+      "genF",
+      "OLD_N",
+      "OLD_END",
+      "cutX",
+      "MATS",
+      "MACH",
+      "ZDEC",
+      "SPACE",
+      "VAULTS",
+      "fogDirty",
+      "fogT"
+    ]
+  },
+  "changed": [
+    "ST"
+  ],
+  "added": [
+    "setSEED",
+    "setGenF",
+    "setOLD_N",
+    "setOLD_END",
+    "setCutX",
+    "setMATS",
+    "setMACH",
+    "setZDEC",
+    "setSPACE",
+    "setVAULTS",
+    "setFogDirty",
+    "setFogT"
+  ]
+}

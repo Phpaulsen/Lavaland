@@ -1,5 +1,5 @@
 {
-  "pr": 34.3,
+  "pr": 35.3,
   "note": "Feature (kein Umzug, Backlog-Idee 7 Schritt 4): Sprengkammer im Nah-Modus spielen (ui/spreng.js, Kachelmodell skSim), Einbau an (SKON), Riesenbombe 375 Akku oder aus dem Vorrat hero.mg (3 je erstmals gelöster Kammer), Protokoll k 'b' je Bombenwurf",
   "changed": [
     "RIESE",
