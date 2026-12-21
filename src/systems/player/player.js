@@ -20,7 +20,7 @@ export function parkWith(PL){ return {x:P.x,y:P.y,vy:P.vy,ang:P.mode==='rocket'?
 export function leaveVehicleWith(PL){
   const m=P.mode;
   if(m==='walk'||m==='coaster'||m==='ski') return;
-  if(m==='heli'&&PL.heliLoad) PL.heliDrop();
+  if(m==='heli'&&ST.heliLoad) PL.heliDrop();
   if(m==='dragon'){ PL.smoke(P.x,P.y-40,10); return; }
   if((m==='plane'||m==='rocket')&&!P.on) PL.ghost={kind:m,x:P.x,y:P.y,vx:m==='plane'?(Math.abs(P.vx)>120?P.vx:P.face*220):P.vx,vy:P.vy};
   else parked[m]=parkWith(PL);
@@ -80,7 +80,7 @@ export function doActionWith(PL){
   else if(P.mode==='ski') PL.skiAct();
   else if(P.mode==='dragon'){ P.digT=0; }
   else if(P.mode==='sub') PL.sonar();
-  else if(P.mode==='heli'&&(!P.on||PL.heliLoad)) PL.heliHook();
+  else if(P.mode==='heli'&&(!P.on||ST.heliLoad)) PL.heliHook();
   else if(P.mode==='boat'&&PL.boatWet()){ blip(220,210,.5,'sawtooth',.06); PL.shout(P.x,P.y-90,'TUUT!'); }
   else setModeWith(PL,'walk');
 }
@@ -204,7 +204,7 @@ export function updateWith(PL,dt){
     if(bm.t<=0){ PL.bombs.splice(i,1); PL.blast(bm.x,bm.y,bm.big); }
   }
   if(hero.pet){ PL.pet.x+=(P.x-P.face*30-PL.pet.x)*Math.min(1,dt*4); PL.pet.y+=(P.y-16-PL.pet.y)*Math.min(1,dt*5); }
-  for(const k in parked) if(parked[k]&&!(k===PL.heliLoad&&P.mode==='heli')) settleWith(PL,parked[k],dt);
+  for(const k in parked) if(parked[k]&&!(k===ST.heliLoad&&P.mode==='heli')) settleWith(PL,parked[k],dt);
   if(parked.rocket) parked.rocket.ang=0;
   if(PL.ghost){
     PL.ghost.vy+=150*dt; PL.ghost.x+=PL.ghost.vx*dt; PL.ghost.y+=PL.ghost.vy*dt;
@@ -308,9 +308,9 @@ export function zipRideWith(PL,dt){
 }
 /** @param {Port} PL @param {any} [wx] @param {any} [wy] */
 export function handDigWith(PL,wx,wy){
-  if(P.mode!=='walk'||P.zip||PL.time<PL.handT) return 0;
+  if(P.mode!=='walk'||P.zip||PL.time<ST.handT) return 0;
   const sh=ST.tool==='shovel', r=(sh?15:12)*(1+.12*hero.up.dig);
-  PL.handT=PL.time+(sh?.14:.22); P.swing=1;
+  ST.handT=PL.time+(sh?.14:.22); P.swing=1;
   if(wx===undefined){
     const hx=(keys.r?1:0)-(keys.l?1:0);
     if(keys.u){ wx=P.x+hx*13; wy=P.y-(hx?36:40); }
@@ -335,7 +335,7 @@ export function handDigWith(PL,wx,wy){
     for(let k=0;k<4;k++) PL.spawn(3,wx+(Math.random()-.5)*16,wy+(Math.random()-.5)*16,(Math.random()-.5)*140-P.face*40,-60-Math.random()*100,.5,2.5+Math.random()*2);
   }else if(hard){
     sfx('tick'); for(let k=0;k<3;k++) PL.spawn(5,wx,wy,(Math.random()-.5)*160,-50-Math.random()*90,.4,2);
-    if(PL.time>PL.handHint){ PL.handHint=PL.time+60; PL.say('','Tock! Das ist zu hart für die Schaufel. Nimm die Spitzhacke.'); PL.pulse('tool-pick'); }
+    if(PL.time>ST.handHint){ ST.handHint=PL.time+60; PL.say('','Tock! Das ist zu hart für die Schaufel. Nimm die Spitzhacke.'); PL.pulse('tool-pick'); }
   }
   return n;
 }

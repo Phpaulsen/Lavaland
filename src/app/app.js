@@ -18,13 +18,13 @@ import { setRw } from '../state/rohrwand.js';
 
 /** @param {Port} APP @param {any} sv */
 export function restoreWith(APP,sv){
-  APP.SEED=sv.seed; APP.shapeWorld(); APP.loadCells(sv); LIFE.clear(); stamp.fill(0);
+  ST.SEED=sv.seed; APP.shapeWorld(); APP.loadCells(sv); LIFE.clear(); stamp.fill(0);
   APP.parts.length=0; APP.ghost=null; APP.stroke=null; APP.strokeId=null;
   APP.trees.forEach(/** @param {any} t @param {any} i */ function(t,i){ t.state=(sv.trees&&sv.trees[i])|0; t.t=0; });
   ST.zips=Array.isArray(sv.zips)?sv.zips.filter(APP.zipOk).slice(-APP.ZIPMAX):[]; P.zip=null; MONS.length=0; METS.length=0; MROCKS.length=0; FLIES.length=0; ARROWS.length=0;
   ST.tracks=[]; (sv.tracks||[]).forEach(/** @param {any} t */ function(t){ const T=APP.makeTrack(t.raw,t.user); if(T){ if(t.rb) T.rb=true; ST.tracks.push(T); } });
   ST.hidden=sv.hidden||[]; ST.props=(sv.props||[]).filter(/** @param {any} o */ function(o){ return o.type==='man'; }); APP.bombs.length=0;
-  for(const k in parked) parked[k]=(sv.parked&&sv.parked[k])||null; APP.heliLoad='';
+  for(const k in parked) parked[k]=(sv.parked&&sv.parked[k])||null; ST.heliLoad='';
   P.mode='walk'; P.x=sv.px; P.y=sv.py; P.vx=0; P.vy=0; P.on=false; P.face=1; P.chute=false; P.soot=0; P.hurt=0; P.turbo=0; P.track=null; P.load=0;
   P.ball=0; P.spin=0; P.rot=0; P.frost=0;
   APP.deepRestore(sv);
@@ -59,7 +59,7 @@ export function travelWith(APP,to){
     }).then(/** @param {any} sv */ function(sv){
       try{
         APP.setRealm(to);
-        if(sv&&runsOk(sv)&&sv.seed===APP.SEED&&(sv.rl||'')===to) restoreWith(APP,sv);
+        if(sv&&runsOk(sv)&&sv.seed===ST.SEED&&(sv.rl||'')===to) restoreWith(APP,sv);
         else if(to) newRealmWith(APP);
         else throw new Error('earth');
       }catch(e){
@@ -81,7 +81,7 @@ export function arriveWith(APP,from,to,m){
     P.x=LANDX; P.y=APP.surfaceY(LANDX)-(P.mode==='walk'?2:260);
     if(!ST.seen.hi){ ST.seen.hi=1; APP.later(1,function(){ APP.say('',R.hello); }); }
     else APP.later(.6,function(){ APP.banner(R.e,1800); APP.speak('Wieder auf '+R.n+'.'); });
-    if(to==='moon'){ APP.skyMark('moon'); if(APP.quest&&APP.quest.type==='moon') APP.quest.p=1; }
+    if(to==='moon'){ APP.skyMark('moon'); if(ST.quest&&ST.quest.type==='moon') ST.quest.p=1; }
     if(to==='disco') APP.disco(12);
   }else{
     const L=APP.orbsOf(from); let o=L[0];
@@ -96,7 +96,7 @@ export function arriveWith(APP,from,to,m){
 }
 /** @param {Port} APP @param {any} seed */
 export function resetWorldWith(APP,seed){
-  APP.SEED=seed||APP.newSeed();
+  ST.SEED=seed||APP.newSeed();
   /* Eine neue Erde: Mond und Planeten werden dann auch neu. */
   APP.setRealm('');
   try{ localStorage.removeItem(K_REALM); for(const k in APP.FOG) delete APP.FOG[k]; for(const k in APP.MKS) delete APP.MKS[k]; Object.keys(localStorage).forEach(function(k){ if(k.indexOf(K_FOG)===0||k.indexOf(K_MARKS)===0) localStorage.removeItem(k); }); }catch(_){}
@@ -109,7 +109,7 @@ export function resetWorldWith(APP,seed){
   ST.tracks=[]; ST.zips=[]; P.zip=null; const d=APP.demoTrack(); if(d) ST.tracks.push(d);
   P.mode='walk'; P.x=820; P.y=APP.surfaceY(820); P.vx=0; P.vy=0; P.on=true; P.face=1; P.chute=false; P.soot=0; P.hurt=0; P.turbo=0; P.track=null; P.load=0; P.arm=.75; P.ball=0; P.spin=0; P.rot=0; P.frost=0;
   for(const k in parked) parked[k]=null;
-  APP.heliLoad='';
+  ST.heliLoad='';
   parked.car={x:720,y:APP.surfaceY(720),vy:0,ang:0,face:1,arm:0,load:0};
   parked.plane={x:630,y:APP.surfaceY(630),vy:0,ang:0,face:1};
   parked.rocket={x:556,y:APP.surfaceY(556),vy:0,ang:0,face:1,load:0};
@@ -152,7 +152,7 @@ export function frameWith(APP,t){
 export function startWith(APP){
   APP.resize();
   const go=function(){
-    ST.ready=true; APP.LOG.start(); APP.renderAlbum(); APP.syncUI(); APP.syncSound(); APP.battShown=-1; APP.renderBatt();
+    ST.ready=true; APP.LOG.start(); APP.renderAlbum(); APP.syncUI(); APP.syncSound(); ST.battShown=-1; APP.renderBatt();
     APP.stEnter(); APP.syncOwn(); APP.zoneGifts(false);
     if(!hero.big) setTimeout(function(){ if(!APP.uiOpen()&&!ST.paused){ hero.big=true; if(APP.nextLand()){ hero.quest={type:'land',goal:1,p:0}; APP.showQuest(false); } APP.saveHero(); APP.say('','Neu! Hinter dem Schneeberg liegen jetzt viele fremde Länder. Fahr hinten am Berg hinunter und entdecke sie!'); APP.pulse('btn-map'); } },2800);
     if(hero.quest&&hero.quest.type==='core'&&hero.dr<3) hero.quest=null;

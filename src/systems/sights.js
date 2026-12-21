@@ -25,7 +25,7 @@ export let geyKey='';
 export function geyPhaseWith(SY,x){ return (SY.time+x*.013)%8; }
 /** @param {Port} SY @param {any} dt */
 export function geyTickWith(SY,dt){
-  const k=SY.realm+SY.SEED+ST.BIO.length; if(k!==geyKey){ geyKey=k; GEYS=geysersWith(SY); }
+  const k=SY.realm+ST.SEED+ST.BIO.length; if(k!==geyKey){ geyKey=k; GEYS=geysersWith(SY); }
   for(const x of GEYS){
     if(Math.abs(x-P.x)>SY.W/SY.S+200) continue;
     const ph=geyPhaseWith(SY,x), gy=SY.ground(x);
@@ -97,7 +97,7 @@ export let WRECKS=[];
 export let wrKey='';
 /** @param {Port} SY @param {any} dt */
 export function wreckTickWith(SY,dt){
-  const k=SY.realm+SY.SEED+ST.BIO.length; if(k!==wrKey){ wrKey=k; WRECKS=wrecksWith(SY); }
+  const k=SY.realm+ST.SEED+ST.BIO.length; if(k!==wrKey){ wrKey=k; WRECKS=wrecksWith(SY); }
   for(const w of WRECKS){
     if(ST.orbGot[w.k]||Math.abs(w.x-P.x)>SY.W/SY.S+200) continue;
     const gy=SY.ground(w.x);
@@ -157,7 +157,7 @@ export let HARPS=[];
 export let harpKey='';
 /** @param {Port} SY @param {any} dt */
 export function harpTickWith(SY,dt){
-  const k=SY.realm+SY.SEED+ST.BIO.length;
+  const k=SY.realm+ST.SEED+ST.BIO.length;
   if(k!==harpKey){ harpKey=k; HARPS=[]; for(const b of ST.BIO) if(b.t===8){ const x0=24*Math.round(b.px/24)-68; HARPS.push({x0:x0,k:'hp'+(SY.realm||'')+b.i,last:-1,seq:[],sh:[0,0,0,0,0]}); } }
   for(const h of HARPS){
     for(let i=0;i<5;i++) h.sh[i]=Math.max(0,h.sh[i]-dt*2);

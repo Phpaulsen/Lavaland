@@ -109,7 +109,7 @@ export function bakMakeWith(TP){
 }
 /** @param {any} TP */
 export function bakLoadWith(TP){
-  const b=TP.bakIn; TP.bakIn=null; if(!b) return;
+  const b=ST.bakIn; ST.bakIn=null; if(!b) return;
   ST.frozen=true;
   const dbs=Object.keys(b.db).filter(/** @param {any} n */ function(n){ return BAK_DBS.indexOf(n)>=0; });
   Promise.all(dbs.map(/** @param {any} n */ function(n){ return dbLoad(n,dec(b.db[n])); })).then(function(){

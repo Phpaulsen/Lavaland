@@ -12,6 +12,7 @@ import { clamp, TAU } from '../core/world/const.js';
 import { rhFlow, rhDone, RMASK } from '../core/puzzles/rohre.js';
 import { sfx } from '../audio/sound.js';
 import { pzWinWith, pzHintMaxWith } from './puzzles.js';
+import { ST } from '../state/facade.js';
 
 /** @typedef {Record<string, any>} Port */
 
@@ -39,7 +40,7 @@ function geo(a,w,h){ return {s:a.s,lx0:-w*RWT/2,top:a.y-46-h*RWT,w:w,h:h}; }
 function rwStartWith(RQ,m,a){
   const lv=clamp((hero.pz.rohre|0)+(m.zb|0)+(a.k?2:0),0,9), st=RQ.mkRohre(lv);
   rwc={m:m,a:a,T:RQ.PZI.rohre,lv:lv,fails:0,hint:0,won:false,busy:false,st:st,wall:true,da:st.ang.slice(),told:false};
-  RQ.pzc=rwc; RQ.LOG.pStart(rwc);
+  ST.pzc=rwc; RQ.LOG.pStart(rwc);
   RQ.speak('Dreh die Rohre, bis das Wasser von der Quelle bis zur Glut fließt. Tippe auf ein Rohr, dann dreht es sich.');
 }
 /** Nah-Modus beginnen, halten oder beenden; Kamera und Zoom nachführen. @param {Port} RQ @param {number} dt */
@@ -49,10 +50,10 @@ export function rwUiTickWith(RQ,dt){
   if(rwc){
     const a=rwc.a;
     if(rwc.won&&!rwc.told){ rwc.told=true; sayNext=RQ.solved(rwc.m,a.k)||''; }
-    if(RQ.pzc!==rwc){ if(rwc.won) rest={m:rwc.m,k:a.k,x:a.x,y:a.y}; rwc=null; cool=2; }
-    else if(!rwc.won&&(Math.abs(P.x-a.x)>70||Math.abs(P.y-a.y)>70||P.mode!=='walk')){ RQ.LOG.pQuit(rwc); RQ.pzc=null; rwc=null; cool=1; }
-  }else if(cool<=0&&!sayNext&&!RQ.pzc&&P.on&&P.mode==='walk'&&!RQ.uiOpen()){
-    out: for(const m of RQ.MACH) if(m.t==='rohre'&&rwHas(m)&&Math.abs(P.x-m.x)<1600) for(const a of wallsOf(RQ,m)) if(Math.abs(P.x-a.x)<40&&Math.abs(P.y-a.y)<52&&!(rest&&rest.m===m&&rest.k===a.k)){ rwStartWith(RQ,m,a); break out; }
+    if(ST.pzc!==rwc){ if(rwc.won) rest={m:rwc.m,k:a.k,x:a.x,y:a.y}; rwc=null; cool=2; }
+    else if(!rwc.won&&(Math.abs(P.x-a.x)>70||Math.abs(P.y-a.y)>70||P.mode!=='walk')){ RQ.LOG.pQuit(rwc); ST.pzc=null; rwc=null; cool=1; }
+  }else if(cool<=0&&!sayNext&&!ST.pzc&&P.on&&P.mode==='walk'&&!RQ.uiOpen()){
+    out: for(const m of ST.MACH) if(m.t==='rohre'&&rwHas(m)&&Math.abs(P.x-m.x)<1600) for(const a of wallsOf(RQ,m)) if(Math.abs(P.x-a.x)<40&&Math.abs(P.y-a.y)<52&&!(rest&&rest.m===m&&rest.k===a.k)){ rwStartWith(RQ,m,a); break out; }
   }
   /* Den Satz zur offenen Grotte erst nach dem Lob der Maschine sagen, sonst schneidet eins das andere ab. */
   if(sayNext&&!rwc&&performance.now()>talkLock){ RQ.say('',sayNext); sayNext=''; }
@@ -104,7 +105,7 @@ function pipe(ctx,t,deg,col){
 /** Zeichnet die Wände in der Ebene 'glow' (über der Dunkelheit). @param {Port} RQ @param {CanvasRenderingContext2D} ctx @param {string} layer @param {number} x0 @param {number} x1 */
 export function rwDrawWith(RQ,ctx,layer,x0,x1){
   if(layer!=='glow') return;
-  for(const m of RQ.MACH) if(m.t==='rohre'&&m.x>x0-1300&&m.x<x1+1300&&rwHas(m)) for(const a of wallsOf(RQ,m)){
+  for(const m of ST.MACH) if(m.t==='rohre'&&m.x>x0-1300&&m.x<x1+1300&&rwHas(m)) for(const a of wallsOf(RQ,m)){
     if(a.x<x0-200||a.x>x1+200) continue;
     const c=rwc&&rwc.m===m&&rwc.a.k===a.k?rwc:null, st=c?c.st:null, w=st?st.w:4, h=st?st.h:3, g=geo(a,w,h);
     const f=st?rhFlow(st):null, done=st?rhDone(st,/** @type {Set<number>} */ (f)):false;
@@ -137,7 +138,7 @@ export function rwDrawWith(RQ,ctx,layer,x0,x1){
 export function rwCalmWith(RQ){
   if(rwc) return true;
   if(P.mode!=='walk') return false;
-  for(const m of RQ.MACH) if(m.t==='rohre'&&Math.abs(P.x-m.x)<1600&&rwHas(m)) for(const a of wallsOf(RQ,m)) if(Math.abs(P.x-a.x)<70&&Math.abs(P.y-a.y)<70) return true;
+  for(const m of ST.MACH) if(m.t==='rohre'&&Math.abs(P.x-m.x)<1600&&rwHas(m)) for(const a of wallsOf(RQ,m)) if(Math.abs(P.x-a.x)<70&&Math.abs(P.y-a.y)<70) return true;
   return false;
 }
 /** Nah-Modus aktiv? (für Tests und den Port) @returns {boolean} */

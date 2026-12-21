@@ -2,6 +2,7 @@
 // PR 27a. Bewegt aus legacy.js. Die Tastenbilder (IC, QI, AI), die Listen der Fahrzeuge und Werkzeuge und alle Handler bleiben in app/wire.js.
 // Was die Bedienung vom übrigen Spiel braucht, kommt über den Port CT.
 import { hero, keys } from '../state/game.js';
+import { ST } from '../state/facade.js';
 
 /** @typedef {Record<string, any>} Port */
 
@@ -39,7 +40,7 @@ export function holdWith(CT,id,k){
   el.addEventListener('pointercancel',up); el.addEventListener('lostpointercapture',up);
 }
 /** @param {Port} CT */
-export function syncHandWith(CT){ document.body.classList.toggle('lefty',CT.lefty); CT.$('hand').innerHTML='<span style="font-size:34px;display:inline-block;transform:scaleX('+(CT.lefty?-1:1)+')" aria-hidden="true">🫲</span>'; CT.$('hand').setAttribute('aria-pressed',String(CT.lefty)); }
+export function syncHandWith(CT){ document.body.classList.toggle('lefty',ST.lefty); CT.$('hand').innerHTML='<span style="font-size:34px;display:inline-block;transform:scaleX('+(ST.lefty?-1:1)+')" aria-hidden="true">🫲</span>'; CT.$('hand').setAttribute('aria-pressed',String(ST.lefty)); }
 /** @param {Port} CT */
 export function fsOnWith(CT){ return !!(document.fullscreenElement||/** @type {any} */ (document).webkitFullscreenElement); }
 /** @param {Port} CT */

@@ -109,6 +109,7 @@ Wurzel: `index.html` (gebaut, nicht im Repo), `sw.js` (Offline-Cache, Version `C
 | `tools/arch/deps.mjs` | Prüft die Schichtregeln aus docs/architecture/target.md Abschnitt 3 auf dem esbuild-Metafile (dieselbe Sicht wie der Bundler). |
 | `tools/arch/doc.mjs` | Erzeugt die maschinell gepflegten Abschnitte von docs/architecture/architecture.md: Dateibaum mit Zweck, Importtabelle der Schichten, Module mit Exporten und eigenem Zustand. |
 | `tools/arch/movecheck.mjs` | Move-Nachweis: Jeder Top-Level-Name aus src/ des Basisstands ist im neuen Stand entweder AST-gleich (gleiche oder andere Datei), mit genau den erlaubten mechanischen … |
+| `tools/arch/reroute.mjs` | Ports verkleinern (Aufräumen B): Port-Einträge in app/wire.js, die nur an die Fassade ST weiterreichen (get x(){ return ST.x; } und set x(v){ ST.x=v; }), fallen weg; die Module … |
 | `tools/arch/samecode.mjs` | Nachweis für PR 1 (und jeden reinen Umbau des Builds): Das Skript im gebauten index.html ist derselbe Code wie das Skript der alten index.html. |
 | `tools/arch/split.mjs` | Einmalig für PR 1: zerlegt eine alte index.html (ein <style>, ein <script>) in src/index.html, src/styles.css und src/legacy.js. |
 | `tools/build.mjs` | Baut aus src/ die eine ausgelieferte Datei index.html (Skript und CSS inline) und den Testbuild dist/index.test.html. |
@@ -158,13 +159,13 @@ Zeile importiert Spalte: Zahl = Importe heute, · = erlaubt und ungenutzt, leer 
 | von \ nach | core | state | persistence | log | audio | systems | render | ui | app | testing |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **core** | 22 |  |  |  |  |  |  |  |  |  |
-| **state** | 13 | 18 |  |  |  |  |  |  |  |  |
+| **state** | 13 | 19 |  |  |  |  |  |  |  |  |
 | **persistence** | 1 | 6 | 4 |  |  |  |  |  |  |  |
 | **log** | 1 |  |  | · |  |  |  |  |  |  |
 | **audio** | · |  |  |  | · |  |  |  |  |  |
-| **systems** | 32 | 60 |  |  | 15 | 3 |  |  |  |  |
+| **systems** | 32 | 61 |  |  | 15 | 3 |  |  |  |  |
 | **render** | 12 | 18 |  |  |  |  | · |  |  |  |
-| **ui** | 17 | 24 |  |  | 9 |  | · | 2 |  |  |
+| **ui** | 17 | 29 |  |  | 9 |  | · | 2 |  |  |
 | **app** | 22 | 17 | 7 | 1 | 2 | 22 | 7 | 18 | 1 |  |
 | **testing** | · | · | · | · | · | · | · | · | · | · |
 | **main** | · | · | · | · | · | · | · | · | 1 | · |
