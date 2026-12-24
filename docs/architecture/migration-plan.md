@@ -386,7 +386,7 @@ Danach folgt der Schluss als 29g. Ports zwischen Modulen aufzulösen ist dort Um
 
 **Umgesetzt B6 (moves 35.7, Ports verkleinern):** Port-Einträge in `app/wire.js`, die nur an die Fassade weiterreichten (`get x(){ return ST.x; }`, `set x(v){ ST.x=v; }`), sind aus 34 Ports entfernt; die Module lesen und schreiben `ST.x` direkt. Werkzeug `tools/arch/reroute.mjs`, Nachweis über die neue movecheck-Umschreibung `reroute` (`QZ.x` → `ST.x`). Ausgenommen sind Ports, deren Module `state/` nicht importieren dürfen (`WD`, `WG` für `core/`, `AP` für `audio/`, `LP` für `log/`) sowie `RWP`. Bundle −3,4 KB.
 
-**Umgesetzt B7 (moves 35.8):** `@ts-nocheck` aus `app/wire.js` entfernt. Nur Kommentare und Klammern: JSDoc `@param {any}` an den Einzeilern, `/** @type {any} */ (…)` an Variablen und Objekt-Konstanten, deren Typ tsc nicht ableiten kann, zwei begründete `@ts-ignore` und ein `@ts-expect-error` (Fund R12). Damit ist Aufräumen B abgeschlossen.
+**Umgesetzt B7 (moves 35.8):** `@ts-nocheck` aus `app/wire.js` entfernt. Nur Kommentare und Klammern: JSDoc `@param {any}` an den Einzeilern, `/** @type {any} */ (…)` an Variablen und Objekt-Konstanten, deren Typ tsc nicht ableiten kann, zwei begründete `@ts-ignore` und ein `@ts-expect-error` (Fund R12, inzwischen behoben und entfernt). Damit ist Aufräumen B abgeschlossen.
 
 ### PR 29g: Schluss
 

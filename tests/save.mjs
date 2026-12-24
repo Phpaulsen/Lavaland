@@ -1,7 +1,8 @@
 // Spielstand-Test: Der Spielstand des Kindes darf nie verloren gehen.
 // 1. Ein Stand, der sich nicht laden lässt, wird gerettet statt überschrieben.
 // 2. Ist die Datenbank beim Start nicht lesbar, schreibt das Spiel nichts hinein; beim nächsten Start ist der alte Stand wieder da.
-// 3. Sichern und Laden über die Datei bringt alles zurück (Welt, Held, Lernstand, Protokoll, Karte).
+// 3. Ein alter Lernstand ohne Meistersteine (FS.mg) startet und bekommt sie nachgerüstet (Fund R12).
+// 4. Sichern und Laden über die Datei bringt alles zurück (Welt, Held, Lernstand, Protokoll, Karte).
 // Aufruf: node tests/save.mjs
 import { serve } from './server.mjs';
 import { launch, phone, FIREFOX } from './browser.mjs';
@@ -69,6 +70,19 @@ test('Datenbank beim Start kurz nicht lesbar: nichts wird überschrieben', async
   const after = await raw('world2');
   if (after.seed !== before.seed || await ev('SEED') !== before.seed) throw new Error('Alter Stand weg: Seed ' + before.seed + ' -> ' + after.seed);
   await ev('localStorage.removeItem(ERRK)');
+});
+
+// Fund R12: Die Meisterstein-Nachrüstung las MBOX vor seiner Deklaration. Ein alter Stand mit Fakten, aber ohne FS.mg, brach wire() ab.
+test('Alter Lernstand ohne Meistersteine startet und bekommt sie nachgerüstet', async () => {
+  await page.goto(url); await ready();
+  await page.evaluate(() => localStorage.setItem('lavaland-facts', JSON.stringify({ v: 1, u: { m: 1, l: 1 }, f: { 'm:2+2': [4, 1], 'm:3+1': [5, 1], 'm:1+1': [2, 1] }, nd: 0, nn: { m: 0, l: 0 }, ft: { m: 0, l: 0 } })));
+  const ms0 = await ev('hero.mat.ms|0');
+  await page.reload(); await ready();
+  const mg = await ev('JSON.stringify(ST.FS.mg)');
+  if (mg !== JSON.stringify({ 'm:2+2': 1, 'm:3+1': 1 })) throw new Error('Nachrüstung falsch: ' + mg);
+  const ms = await ev('hero.mat.ms|0');
+  if (ms !== ms0 + 2) throw new Error('Meistersteine ' + ms0 + ' → ' + ms + ', erwartet +2');
+  await page.evaluate(() => localStorage.removeItem('lavaland-facts'));
 });
 
 test('Sichern und Laden bringt alles zurück', async () => {

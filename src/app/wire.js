@@ -1760,8 +1760,9 @@ const LK={
 function loadFacts(){ return loadFactsWith(LK); }
 function saveFacts(){ return saveFactsWith(SV); }
 loadFacts();
+/* Meisterschaft: Sitzt ein Fakt in Fach 4 (also an verschiedenen Tagen richtig), gibt es einmal einen Meisterstein. Fach 5 leuchtet auf der Rechentafel golden. */
+const MBOX=4;
 /* Wer schon Fakten in Fach 4 oder 5 hat, bekommt die Meistersteine dafür beim ersten Start nachträglich. */
-// @ts-expect-error MBOX steht weiter unten (Fund R12 in findings.md)
 (function(){ if(ST.FS.mg) return; ST.FS.mg={}; let n=0; for(const k in ST.FS.f) if(ST.FS.f[k][0]>=MBOX){ ST.FS.mg[k]=1; n++; } if(n){ hero.mat.ms=(hero.mat.ms|0)+n; hero.mk.ms=1; saveHero(); } saveFacts(); })();
 /* Schulstand: Eltern stellen ein, welcher Zahlenraum und welche Buchstaben in der Schule schon dran waren. Neue Fakten kommen dann nur daraus.
    Schon Geübtes wird weiter wiederholt. Ohne Eintrag gilt alles wie bisher. */
@@ -1776,8 +1777,6 @@ function pickFact(){ return pickFactWith(LK); }
 function pickFact0(){ return pickFact0With(LK); }
 /** @param {any} k @param {any} today */ function fParked(k,today){ return fParkedWith(ST.FS,k,today); }
 /** @param {any} q @param {any} how @param {any} fast */ function factDone(q,how,fast){ return factDoneWith(LK,q,how,fast); }
-/* Meisterschaft: Sitzt ein Fakt in Fach 4 (also an verschiedenen Tagen richtig), gibt es einmal einen Meisterstein. Fach 5 leuchtet auf der Rechentafel golden. */
-const MBOX=4;
 /** @param {any} k */ function masterGive(k){ return masterGiveWith(LK,k); }
 /** @param {any} k */ function mkQ(k){ return mkQWith(Math.random,IC,QI,k); }
 function mkSeq(){ return mkSeqWith(Math.random,ST.FS); }
