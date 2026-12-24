@@ -1,0 +1,4 @@
+{
+ "pr": 35.8,
+ "note": "Aufräumen B7 (verhaltensneutral): @ts-nocheck aus app/wire.js entfernt; nur JSDoc-Kommentare und Klammern um Ausdrücke (AST gleich)"
+}
