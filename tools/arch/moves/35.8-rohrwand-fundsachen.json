@@ -1,0 +1,7 @@
+{
+  "pr": 35.8,
+  "note": "Fehlerbehebung (kein Umzug): An einer Rohrwand bleiben Fundsachen liegen (Schale ließ den Helden wegrutschen, Ballon hochschweben) (FP.calm = rwCalm)",
+  "changed": ["FP", "pickTickWith"],
+  "removed": [],
+  "added": []
+}

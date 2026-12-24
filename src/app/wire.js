@@ -592,6 +592,7 @@ const CR={
 };
 /* Port für systems/finds.js: Zeit, Welt, Effekte, Belohnung, Oberfläche und Werkzeugspitzen für Fundsachen, Sprungpilze, goldene Eier und Schätze. */
 const FP={
+  calm: rwCalm,
   get FX(){ return FX; },
   get time(){ return time; },
   get EGGSVG(){ return EGGSVG; },

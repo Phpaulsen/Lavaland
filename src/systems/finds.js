@@ -27,16 +27,18 @@ export function grabWith(FP,q){
 export function pickTickWith(FP,dt){
   if(P.mode==='coaster') return;
   const foot=P.mode==='walk'||P.mode==='ski';
+  /* An einer Rohrwand (FP.calm) bleiben Sachen liegen: Schale (rutschen) oder Ballon (schweben) würden den Helden aus dem Rätsel tragen. */
+  const calm=FP.calm();
   for(const q of ST.PICKS){
     if(q.t>FP.time||Math.abs(q.x-P.x)>500) continue;
     if(q.y!==q.y){ if(q.x>(ST.genF-6)*CELL) continue; q.y=FP.surfaceY(q.x)-14; }
-    if(Math.abs(q.x-P.x)<17&&Math.abs(q.y-(P.y-14))<30&&(foot||q.ty==='food')){ q.t=FP.time+25; grabWith(FP,q); }
+    if(Math.abs(q.x-P.x)<17&&Math.abs(q.y-(P.y-14))<30&&(foot||q.ty==='food')&&!calm){ q.t=FP.time+25; grabWith(FP,q); }
   }
   for(let i=ST.DROPS.length-1;i>=0;i--){
     const d=ST.DROPS[i]; d.life-=dt;
     if(!FP.solidW(d.x,d.y+9)){ d.vy=Math.min((d.vy||0)+G*dt,500); d.y+=d.vy*dt; } else d.vy=0;
     if(d.life<=0||d.y>TOP+GY*CELL){ ST.DROPS.splice(i,1); continue; }
-    if(Math.abs(d.x-P.x)<17&&Math.abs(d.y-(P.y-14))<30&&(foot||d.ty==='food')){ ST.DROPS.splice(i,1); grabWith(FP,d); }
+    if(Math.abs(d.x-P.x)<17&&Math.abs(d.y-(P.y-14))<30&&(foot||d.ty==='food')&&!calm){ ST.DROPS.splice(i,1); grabWith(FP,d); }
   }
   for(let i=throws.length-1;i>=0;i--){
     const t=throws[i], oy=t.y; t.vy+=700*dt; t.x+=t.vx*dt; t.y+=t.vy*dt;
